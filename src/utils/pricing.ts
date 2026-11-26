@@ -1,6 +1,47 @@
 import { ContactFormData, FormErrors } from '../types';
 
 export const WHATSAPP_DEFAULT_NUMBER = '4915730225786';
+export const LEAD_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbzSpczjp8QNbRBWC9c5thp7AaIcz07KoMrnoWfEyINJnWRv4eKCvHfOjto7vAz6BLqB/exec';
+
+export interface LeadWebhookPayload {
+  name: string;
+  contact: string;
+  package: string;
+  addons: string[];
+  total: number;
+  monthlyTotal?: number;
+  timeline?: string;
+  budget?: string;
+  message?: string;
+  source?: 'contact_form' | 'calculator';
+}
+
+export async function submitLeadToWebhook(payload: LeadWebhookPayload): Promise<void> {
+  const cleanPayload: LeadWebhookPayload = {
+    name: payload.name.trim(),
+    contact: payload.contact.trim(),
+    package: payload.package.trim(),
+    addons: Array.isArray(payload.addons) ? payload.addons.map((a) => a.trim()).filter(Boolean) : [],
+    total: Number.isFinite(payload.total) ? Math.max(0, Math.round(payload.total)) : 0,
+    ...(typeof payload.monthlyTotal === 'number' && payload.monthlyTotal > 0
+      ? { monthlyTotal: Math.round(payload.monthlyTotal) }
+      : {}),
+    ...(payload.timeline ? { timeline: payload.timeline.trim() } : {}),
+    ...(payload.budget ? { budget: payload.budget.trim() } : {}),
+    ...(payload.message ? { message: payload.message.trim() } : {}),
+    ...(payload.source ? { source: payload.source } : {}),
+  };
+
+  await fetch(LEAD_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(cleanPayload),
+  });
+}
 
 export interface EstimateOptions {
   serviceType: 'landingpage' | 'website_ads' | 'shopify';
@@ -97,6 +138,8 @@ export interface WhatsAppInquiryParams {
   monthlyOptions?: Array<{ label: string; cost: string }>;
   totalOneTime?: number;
   monthlyTotal?: number;
+  customerName?: string;
+  customerContact?: string;
   customNote?: string;
 }
 
@@ -108,6 +151,12 @@ export function buildWhatsAppInquiryUrl(params: WhatsAppInquiryParams): string {
   if (lang === 'de') {
     lines.push('Hallo Milky BOSS Team, ich möchte folgendes Projekt anfragen:');
     lines.push('');
+    if (params.customerName?.trim()) {
+      lines.push(`• Name: ${params.customerName.trim()}`);
+    }
+    if (params.customerContact?.trim()) {
+      lines.push(`• Kontakt: ${params.customerContact.trim()}`);
+    }
     lines.push(
       `• Basis-Paket: ${params.basePackageLabel}${params.basePriceLabel ? ` (${params.basePriceLabel})` : ''}`
     );
@@ -137,6 +186,12 @@ export function buildWhatsAppInquiryUrl(params: WhatsAppInquiryParams): string {
   } else {
     lines.push('Hello Milky BOSS Team, I would like to inquire about the following project:');
     lines.push('');
+    if (params.customerName?.trim()) {
+      lines.push(`• Name: ${params.customerName.trim()}`);
+    }
+    if (params.customerContact?.trim()) {
+      lines.push(`• Contact: ${params.customerContact.trim()}`);
+    }
     lines.push(
       `• Base Package: ${params.basePackageLabel}${params.basePriceLabel ? ` (${params.basePriceLabel})` : ''}`
     );
@@ -173,6 +228,24 @@ export function suggestBudgetTier(amount: number): string {
   if (amount <= 3000) return '1.500 € – 3.000 €';
   if (amount <= 5000) return '3.000 € – 5.000 €';
   return 'Über 5.000 €';
+}
+
+export function inferPackageTotalEur(serviceName: string, budget?: string): number {
+  const normalized = serviceName.toLowerCase();
+  if (normalized.includes('website + google ads')) return 750;
+  if (normalized.includes('web-start') || normalized.includes('websites & landingpage')) return 500;
+  if (normalized.includes('shopify')) return 950;
+  if (normalized.includes('foto') || normalized.includes('photo') || normalized.includes('google & meta ads')) return 350;
+  if (normalized.includes('social media')) return 450;
+
+  if (budget) {
+    const match = budget.replace(/\./g, '').match(/\d+/);
+    if (match) {
+      const parsed = Number(match[0]);
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    }
+  }
+  return 500;
 }
 
 export interface RoiInputs {

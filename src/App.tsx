@@ -40,6 +40,8 @@ function MainApplication() {
   const [contactService, setContactService] = useState<string>('High-Converting Websites & Landingpages');
   const [contactMessage, setContactMessage] = useState<string>('');
   const [contactBudget, setContactBudget] = useState<string>('500 € – 1.500 €');
+  const [contactAddons, setContactAddons] = useState<string[]>([]);
+  const [contactTotal, setContactTotal] = useState<number | undefined>(undefined);
 
   const scrollToContact = () => {
     const el = document.getElementById('contact');
@@ -57,6 +59,8 @@ function MainApplication() {
 
   const handleSelectService = (serviceTitle: string) => {
     setContactService(serviceTitle);
+    setContactAddons([]);
+    setContactTotal(undefined);
     if (language === 'de') {
       setContactMessage(`Hallo Milky BOSS Team, ich interessiere mich für das Leistungsfeld "${serviceTitle}". Bitte kontaktieren Sie mich für ein unverbindliches Erstgespräch.`);
     } else {
@@ -65,11 +69,19 @@ function MainApplication() {
     scrollToContact();
   };
 
-  const handleSelectPlan = (planName: string, estimateDetails?: string, suggestedBudget?: string) => {
+  const handleSelectPlan = (
+    planName: string,
+    estimateDetails?: string,
+    suggestedBudget?: string,
+    addons?: string[],
+    total?: number
+  ) => {
     setContactService(planName);
     if (suggestedBudget) {
       setContactBudget(suggestedBudget);
     }
+    setContactAddons(addons || []);
+    setContactTotal(total);
     if (language === 'de') {
       if (estimateDetails) {
         setContactMessage(`Hallo Milky BOSS Team, ich möchte folgende Auswahl anfragen:\n${estimateDetails}\n\nBitte melden Sie sich für ein kurzes Erstgespräch.`);
@@ -152,6 +164,8 @@ function MainApplication() {
             prefilledService={contactService}
             prefilledMessage={contactMessage}
             prefilledBudget={contactBudget}
+            prefilledAddons={contactAddons}
+            prefilledTotal={contactTotal}
           />
         </SectionReveal>
       </motion.main>

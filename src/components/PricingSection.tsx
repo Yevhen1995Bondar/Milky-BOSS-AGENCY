@@ -3,9 +3,10 @@ import {
   buildWhatsAppInquiryUrl,
   calculateProjectEstimate,
   getEffectiveAddOns,
+  submitLeadToWebhook,
   suggestBudgetTier,
 } from '../utils/pricing';
-import { Check, ArrowRight, Sliders, ShieldCheck, Info, MessageCircle, ArrowDown } from 'lucide-react';
+import { Check, ArrowRight, Sliders, ShieldCheck, Info, MessageCircle, ArrowDown, Send, CheckCircle2, X } from 'lucide-react';
 import { PricingPlan, AddonServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useCms } from '../context/CmsContext';
@@ -13,7 +14,13 @@ import { CONTACT_PHONE } from '../data/content';
 import { EditableText } from './EditableText';
 
 interface PricingSectionProps {
-  onSelectPlan: (planName: string, estimateDetails?: string, suggestedBudget?: string) => void;
+  onSelectPlan: (
+    planName: string,
+    estimateDetails?: string,
+    suggestedBudget?: string,
+    addons?: string[],
+    total?: number
+  ) => void;
 }
 
 interface CalculatorTooltipProps {
@@ -107,7 +114,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
   const [withMaintenance, setWithMaintenance] = useState<boolean>(false);
   const [withAds, setWithAds] = useState<boolean>(false);
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
+  const [calcName, setCalcName] = useState<string>('');
+  const [calcContact, setCalcContact] = useState<string>('');
+  const [calcErrors, setCalcErrors] = useState<{ name?: string; contact?: string }>({});
+  const [calcSubmitting, setCalcSubmitting] = useState<boolean>(false);
+  const [calcSubmitted, setCalcSubmitted] = useState<boolean>(false);
+  const [calcSubmitError, setCalcSubmitError] = useState<string | null>(null);
+  const [showCalcToast, setShowCalcToast] = useState<boolean>(false);
   const calculatorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showCalcToast) return;
+    const timer = setTimeout(() => setShowCalcToast(false), 6000);
+    return () => clearTimeout(timer);
+  }, [showCalcToast]);
 
   useEffect(() => {
     if (!activeTooltip) return;
@@ -386,7 +406,60 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
     monthlyOptions: selectedMonthlyItems.map((item) => ({ label: item.label, cost: item.cost })),
     totalOneTime: estimate.totalOneTime,
     monthlyTotal: estimate.monthlyRetainer,
+    customerName: calcName,
+    customerContact: calcContact,
   });
+
+  const selectedAddonsForWebhook = [
+    ...selectedAddOnItems.map((item) => `${item.label} (${item.cost})`),
+    ...selectedMonthlyItems.map((item) => `${item.label} (${item.cost})`),
+  ];
+
+  const handleCalculatorSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextErrors: { name?: string; contact?: string } = {};
+    if (calcName.trim().length < 2) {
+      nextErrors.name =
+        language === 'de' ? 'Bitte geben Sie Ihren Namen an.' : 'Please enter your name.';
+    }
+    if (calcContact.trim().length < 5) {
+      nextErrors.contact =
+        language === 'de'
+          ? 'Bitte geben Sie E-Mail oder Telefon/WhatsApp an.'
+          : 'Please enter an email address or phone/WhatsApp number.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setCalcErrors(nextErrors);
+      return;
+    }
+
+    setCalcErrors({});
+    setCalcSubmitError(null);
+    setCalcSubmitting(true);
+
+    try {
+      await submitLeadToWebhook({
+        name: calcName.trim(),
+        contact: calcContact.trim(),
+        package: `${selectedBasePkg.label} (${selectedBasePkg.price})`,
+        addons: selectedAddonsForWebhook,
+        total: estimate.totalOneTime,
+        monthlyTotal: estimate.monthlyRetainer,
+        source: 'calculator',
+      });
+      setCalcSubmitted(true);
+      setShowCalcToast(true);
+    } catch {
+      setCalcSubmitError(
+        language === 'de'
+          ? 'Übermittlung fehlgeschlagen. Bitte versuchen Sie es erneut oder senden Sie direkt per WhatsApp.'
+          : 'Submission failed. Please try again or send directly via WhatsApp.'
+      );
+    } finally {
+      setCalcSubmitting(false);
+    }
+  };
 
   const buildItemizedFormSummary = () => {
     const lines: string[] = [];
@@ -420,6 +493,35 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
 
   return (
     <section id="pricing" className="py-20 sm:py-24 bg-[#090a0f] relative overflow-x-clip">
+      {showCalcToast && (
+        <div
+          role="status"
+          data-testid="calculator-success-toast"
+          className="fixed top-8 left-1/2 -translate-x-1/2 z-[120] max-w-md w-[92%] sm:w-auto p-4 rounded-xl bg-[#141824]/95 backdrop-blur-xl border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-start gap-3.5"
+        >
+          <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/30">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 pr-2">
+            <div className="text-xs font-bold text-white tracking-wide">
+              {language === 'de' ? 'Anfrage erfolgreich übermittelt!' : 'Inquiry Successfully Submitted!'}
+            </div>
+            <div className="text-xs text-zinc-300 mt-0.5 leading-relaxed">
+              {language === 'de'
+                ? 'Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns in Kürze bei Ihnen.'
+                : 'Thank you! Your inquiry has been submitted successfully. We will get back to you shortly.'}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowCalcToast(false)}
+            className="text-zinc-400 hover:text-white p-1 rounded-md hover:bg-white/10 shrink-0 transition-colors cursor-pointer"
+            aria-label={language === 'de' ? 'Benachrichtigung schließen' : 'Close notification'}
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
@@ -553,13 +655,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                   <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        const planNumericPrice =
+                          plan.id === 'web-start' ? 500 : plan.id === 'website-google-ads-start' ? 750 : 950;
                         onSelectPlan(
                           plan.name,
                           `${plan.name} (${plan.price} · ${plan.priceNote || 'Endpreis gem. § 19 UStG'})`,
-                          planBudgetTier
-                        )
-                      }
+                          planBudgetTier,
+                          [],
+                          planNumericPrice
+                        );
+                      }}
                       className={`flex-1 py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                         isFeatured
                           ? 'bg-[#c81e32] hover:bg-[#b01829] text-white shadow-lg shadow-[#c81e32]/25'
@@ -645,7 +751,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                   </a>
                   <button
                     type="button"
-                    onClick={() => onSelectPlan(addon.name, `${addon.name} (${addon.price})`, '500 € – 1.500 €')}
+                    onClick={() =>
+                      onSelectPlan(
+                        addon.name,
+                        `${addon.name} (${addon.price})`,
+                        '500 € – 1.500 €',
+                        [`${addon.name} (${addon.price})`],
+                        addon.id === 'onsite-shooting' ? 350 : 450
+                      )
+                    }
                     className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-md bg-white/5 hover:bg-[#c81e32] text-zinc-200 hover:text-white border border-white/10 hover:border-[#c81e32] transition-all cursor-pointer"
                   >
                     <span>{dict.pricing.addon_cta}</span>
@@ -964,31 +1078,138 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                 </div>
               </div>
 
-              <div className="space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectPlan(
-                      getServiceLabel(selectedService),
-                      buildItemizedFormSummary(),
-                      suggestBudgetTier(estimate.totalOneTime)
-                    );
-                  }}
-                  className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/20"
-                >
-                  <span>{language === 'de' ? 'In Anfrage übernehmen' : 'Apply to Project Inquiry'}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-                <a
-                  href={calculatorWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>{language === 'de' ? 'Direkt per WhatsApp senden' : 'Send Directly via WhatsApp'}</span>
-                </a>
-              </div>
+              {calcSubmitted ? (
+                <div className="space-y-3 pt-2">
+                  <div
+                    data-testid="calculator-confirmation"
+                    className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 space-y-1.5"
+                  >
+                    <div className="flex items-center gap-2 font-bold text-emerald-300">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <span>{language === 'de' ? 'Anfrage übermittelt' : 'Inquiry Submitted'}</span>
+                    </div>
+                    <p className="leading-relaxed text-zinc-200">
+                      {language === 'de'
+                        ? 'Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns in Kürze bei Ihnen.'
+                        : 'Thank you! Your inquiry has been submitted successfully. We will get back to you shortly.'}
+                    </p>
+                  </div>
+
+                  <a
+                    href={calculatorWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>{language === 'de' ? 'Zusätzlich per WhatsApp öffnen' : 'Also Open in WhatsApp'}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setCalcSubmitted(false)}
+                    className="w-full text-center text-[11px] text-zinc-400 hover:text-white underline cursor-pointer pt-1"
+                  >
+                    {language === 'de' ? 'Neue Kalkulation absenden' : 'Submit another estimate'}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleCalculatorSubmit} className="space-y-3 pt-2 border-t border-white/10">
+                  <div>
+                    <label htmlFor="calc-name" className="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 block mb-1">
+                      {language === 'de' ? 'Ihr Name *' : 'Your Name *'}
+                    </label>
+                    <input
+                      id="calc-name"
+                      type="text"
+                      maxLength={120}
+                      placeholder={language === 'de' ? 'z.B. Markus Weber' : 'e.g. Markus Weber'}
+                      value={calcName}
+                      onChange={(e) => {
+                        setCalcName(e.target.value);
+                        if (calcErrors.name) setCalcErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      className={`w-full bg-[#151822] border rounded-md px-3 py-2 text-xs text-white focus:outline-none ${
+                        calcErrors.name ? 'border-red-500' : 'border-white/10 focus:border-[#c81e32]'
+                      }`}
+                    />
+                    {calcErrors.name && <p className="text-red-400 text-[11px] mt-1">{calcErrors.name}</p>}
+                  </div>
+
+                  <div>
+                    <label htmlFor="calc-contact" className="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 block mb-1">
+                      {language === 'de' ? 'E-Mail oder Telefon / WhatsApp *' : 'Email or Phone / WhatsApp *'}
+                    </label>
+                    <input
+                      id="calc-contact"
+                      type="text"
+                      maxLength={160}
+                      placeholder={language === 'de' ? 'name@firma.de oder +49 170 ...' : 'name@company.com or +49 ...'}
+                      value={calcContact}
+                      onChange={(e) => {
+                        setCalcContact(e.target.value);
+                        if (calcErrors.contact) setCalcErrors((prev) => ({ ...prev, contact: undefined }));
+                      }}
+                      className={`w-full bg-[#151822] border rounded-md px-3 py-2 text-xs text-white focus:outline-none ${
+                        calcErrors.contact ? 'border-red-500' : 'border-white/10 focus:border-[#c81e32]'
+                      }`}
+                    />
+                    {calcErrors.contact && <p className="text-red-400 text-[11px] mt-1">{calcErrors.contact}</p>}
+                  </div>
+
+                  {calcSubmitError && (
+                    <div className="p-2.5 rounded-md bg-red-500/10 border border-red-500/30 text-[11px] text-red-200">
+                      {calcSubmitError}
+                    </div>
+                  )}
+
+                  <div className="space-y-2 pt-1">
+                    <button
+                      type="submit"
+                      disabled={calcSubmitting}
+                      className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/20 disabled:opacity-50"
+                    >
+                      <Send className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        {calcSubmitting
+                          ? language === 'de'
+                            ? 'Wird gesendet...'
+                            : 'Sending...'
+                          : language === 'de'
+                            ? 'Anfrage direkt absenden'
+                            : 'Submit Estimate Inquiry'}
+                      </span>
+                    </button>
+
+                    <a
+                      href={calculatorWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-2.5 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>{language === 'de' ? 'Direkt per WhatsApp senden' : 'Send Directly via WhatsApp'}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelectPlan(
+                          getServiceLabel(selectedService),
+                          buildItemizedFormSummary(),
+                          suggestBudgetTier(estimate.totalOneTime),
+                          selectedAddonsForWebhook,
+                          estimate.totalOneTime
+                        );
+                      }}
+                      className="w-full py-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <span>{language === 'de' ? 'In Anfrage übernehmen (Kontaktformular)' : 'Apply to Contact Form'}</span>
+                      <ArrowRight className="w-3 h-3 shrink-0" />
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>

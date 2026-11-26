@@ -5,6 +5,9 @@ import {
   calculateConversionUplift,
   validateContactForm,
   buildWhatsAppInquiryUrl,
+  submitLeadToWebhook,
+  inferPackageTotalEur,
+  LEAD_WEBHOOK_URL,
 } from './pricing';
 
 test('calculateProjectEstimate computes baseline landingpage correctly', () => {
@@ -68,6 +71,53 @@ test('buildWhatsAppInquiryUrl generates URL-encoded German summary with base pac
   assert.ok(decoded.includes('Technische Pflege & Text-Updates (+90 €/Monat)'));
   assert.ok(decoded.includes('1.100 €'));
   assert.ok(decoded.includes('§ 19 UStG'));
+});
+
+test('inferPackageTotalEur returns numeric EUR amounts for known packages and budget strings', () => {
+  assert.equal(inferPackageTotalEur('Web-Start Landingpage'), 500);
+  assert.equal(inferPackageTotalEur('Website + Google Ads Start'), 750);
+  assert.equal(inferPackageTotalEur('Shopify Onlineshop'), 950);
+  assert.equal(inferPackageTotalEur('Foto- & Videoshooting im Betrieb'), 350);
+  assert.equal(inferPackageTotalEur('Social Media Strategie & 30-Tage-Plan'), 450);
+  assert.equal(inferPackageTotalEur('Custom Project', '1.500 € – 3.000 €'), 1500);
+});
+
+test('submitLeadToWebhook sends POST no-cors JSON payload with name, contact, package, addons and numeric total', async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedUrl = '';
+  let capturedInit: RequestInit | undefined;
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    capturedUrl = String(input);
+    capturedInit = init;
+    return { type: 'opaque', ok: false, status: 0 } as Response;
+  }) as typeof fetch;
+
+  try {
+    await submitLeadToWebhook({
+      name: '  Markus Weber ',
+      contact: ' markus@weber.de · +49 170 123456 ',
+      package: 'Website + Google Ads Start (750 €)',
+      addons: ['Foto- & Videoshooting im Betrieb (NRW) (+350 €)'],
+      total: 1100.4,
+      source: 'calculator',
+    });
+
+    assert.equal(capturedUrl, LEAD_WEBHOOK_URL);
+    assert.equal(capturedInit?.method, 'POST');
+    assert.equal(capturedInit?.mode, 'no-cors');
+    assert.deepEqual(capturedInit?.headers, { 'Content-Type': 'application/json' });
+
+    const body = JSON.parse(String(capturedInit?.body));
+    assert.equal(body.name, 'Markus Weber');
+    assert.equal(body.contact, 'markus@weber.de · +49 170 123456');
+    assert.equal(body.package, 'Website + Google Ads Start (750 €)');
+    assert.deepEqual(body.addons, ['Foto- & Videoshooting im Betrieb (NRW) (+350 €)']);
+    assert.equal(body.total, 1100);
+    assert.equal(typeof body.total, 'number');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('calculateConversionUplift accurately calculates revenue growth and uplift', () => {

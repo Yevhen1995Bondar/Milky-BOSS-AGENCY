@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { validateContactForm, buildWhatsAppInquiryUrl } from '../utils/pricing';
+import {
+  validateContactForm,
+  buildWhatsAppInquiryUrl,
+  submitLeadToWebhook,
+  inferPackageTotalEur,
+} from '../utils/pricing';
 import { buildSanitizedLeadPayload } from '../utils/cmsUtils';
 import { ContactFormData, FormErrors } from '../types';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../data/content';
@@ -16,12 +21,16 @@ interface ContactSectionProps {
   prefilledService?: string;
   prefilledMessage?: string;
   prefilledBudget?: string;
+  prefilledAddons?: string[];
+  prefilledTotal?: number;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   prefilledService = 'High-Converting Websites & Landingpages',
   prefilledMessage = '',
   prefilledBudget = '500 € – 1.500 €',
+  prefilledAddons = [],
+  prefilledTotal,
 }) => {
   const { dict, language } = useLanguage();
   const { user } = useFirebase();
@@ -112,23 +121,71 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     const leadRef = doc(collection(db, 'leads'));
     const path = `leads/${leadRef.id}`;
 
+    const contactSummary = [
+      formData.email.trim(),
+      formData.phone.trim(),
+      formData.company.trim()
+        ? `${language === 'de' ? 'Firma' : 'Company'}: ${formData.company.trim()}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+    const resolvedAddons =
+      prefilledAddons.length > 0
+        ? prefilledAddons
+        : [
+            `Budget: ${formData.budget}`,
+            `${language === 'de' ? 'Zeitplan' : 'Timeline'}: ${formData.timeline}`,
+            ...(formData.crmInterest
+              ? [language === 'de' ? 'WhatsApp- & Anfragen-Weiterleitung' : 'WhatsApp & Inquiry Routing']
+              : []),
+          ];
+
+    const resolvedTotal =
+      typeof prefilledTotal === 'number' && prefilledTotal > 0
+        ? prefilledTotal
+        : inferPackageTotalEur(formData.service, formData.budget);
+
     try {
       const payload = buildSanitizedLeadPayload(formData, language, user?.uid);
-      await setDoc(leadRef, {
-        ...payload,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-      setReferenceId(leadRef.id);
-      setIsSuccess(true);
-      setShowToast(true);
-    } catch (error) {
-      setSubmitError(c.submit_error);
-      try {
-        handleFirestoreError(error, OperationType.CREATE, path);
-      } catch {
-        // Error already logged with structured context via handleFirestoreError; keep inline UI message visible
+      const [webhookResult, firestoreResult] = await Promise.allSettled([
+        submitLeadToWebhook({
+          name: formData.name.trim(),
+          contact: contactSummary,
+          package: formData.service,
+          addons: resolvedAddons,
+          total: resolvedTotal,
+          budget: formData.budget,
+          timeline: formData.timeline,
+          message: formData.message.trim(),
+          source: 'contact_form',
+        }),
+        setDoc(leadRef, {
+          ...payload,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }),
+      ]);
+
+      if (firestoreResult.status === 'fulfilled') {
+        setReferenceId(leadRef.id);
+      } else {
+        try {
+          handleFirestoreError(firestoreResult.reason, OperationType.CREATE, path);
+        } catch {
+          // Structured context logged via handleFirestoreError
+        }
       }
+
+      if (webhookResult.status === 'fulfilled' || firestoreResult.status === 'fulfilled') {
+        setIsSuccess(true);
+        setShowToast(true);
+      } else {
+        setSubmitError(c.submit_error);
+      }
+    } catch {
+      setSubmitError(c.submit_error);
     } finally {
       setIsSubmitting(false);
     }
@@ -364,26 +421,39 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div><span className="text-zinc-200">{language === 'de' ? 'Budget:' : 'Budget:'}</span> {formData.budget}</div>
                   </div>
 
-                  <button
-                    onClick={() => {
-                      setIsSuccess(false);
-                      setReferenceId('');
-                      setFormData({
-                        service: 'High-Converting Websites & Landingpages',
-                        budget: '500 € – 1.500 €',
-                        timeline: 'Sofort / Schnellstmöglich',
-                        name: '',
-                        email: '',
-                        phone: '',
-                        company: '',
-                        message: '',
-                        crmInterest: true,
-                      });
-                    }}
-                    className="text-xs text-zinc-400 hover:text-white underline cursor-pointer"
-                  >
-                    {language === 'de' ? 'Weitere Anfrage senden' : 'Send another inquiry'}
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a
+                      href={directWhatsAppFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>{language === 'de' ? 'Zusätzlich per WhatsApp öffnen' : 'Also Open in WhatsApp'}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsSuccess(false);
+                        setReferenceId('');
+                        setFormData({
+                          service: 'High-Converting Websites & Landingpages',
+                          budget: '500 € – 1.500 €',
+                          timeline: 'Sofort / Schnellstmöglich',
+                          name: '',
+                          email: '',
+                          phone: '',
+                          company: '',
+                          message: '',
+                          crmInterest: true,
+                        });
+                      }}
+                      className="text-xs text-zinc-400 hover:text-white underline cursor-pointer py-2 px-3"
+                    >
+                      {language === 'de' ? 'Weitere Anfrage senden' : 'Send another inquiry'}
+                    </button>
+                  </div>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">

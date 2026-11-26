@@ -224,8 +224,8 @@ export const Footer: React.FC = () => {
                       </a>
                       <br />
                       E-Mail:{' '}
-                      <a href="mailto:yevhen.bondar.2023@gmail.com" className="text-white hover:underline">
-                        yevhen.bondar.2023@gmail.com
+                      <a href="mailto:agency@milkyboss.de" className="text-white hover:underline">
+                        agency@milkyboss.de
                       </a>
                       <br />
                       Website: https://agency.milkyboss.de/
@@ -265,8 +265,8 @@ export const Footer: React.FC = () => {
                       Hirtsieferstraße 11, 51067 Köln, Deutschland<br />
                       Telefon / WhatsApp: +49 157 302 257 86<br />
                       E-Mail:{' '}
-                      <a href="mailto:yevhen.bondar.2023@gmail.com" className="text-white hover:underline">
-                        yevhen.bondar.2023@gmail.com
+                      <a href="mailto:agency@milkyboss.de" className="text-white hover:underline">
+                        agency@milkyboss.de
                       </a>
                     </p>
                   </div>

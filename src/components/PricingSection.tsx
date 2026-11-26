@@ -1,12 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { calculateProjectEstimate } from '../utils/pricing';
-import { Check, ArrowRight, Sliders, ShieldCheck, Info } from 'lucide-react';
+import {
+  buildWhatsAppInquiryUrl,
+  calculateProjectEstimate,
+  getEffectiveAddOns,
+  suggestBudgetTier,
+} from '../utils/pricing';
+import { Check, ArrowRight, Sliders, ShieldCheck, Info, MessageCircle, ArrowDown } from 'lucide-react';
 import { PricingPlan, AddonServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { useCms } from '../context/CmsContext';
+import { CONTACT_PHONE } from '../data/content';
 import { EditableText } from './EditableText';
 
 interface PricingSectionProps {
-  onSelectPlan: (planName: string, estimateDetails?: string) => void;
+  onSelectPlan: (planName: string, estimateDetails?: string, suggestedBudget?: string) => void;
 }
 
 interface CalculatorTooltipProps {
@@ -70,7 +77,7 @@ const CalculatorInfoButton: React.FC<CalculatorTooltipProps> = ({
       {isOpen && (
         <div
           role="tooltip"
-          className={`absolute bottom-full mb-2.5 w-64 sm:w-72 p-3.5 rounded-xl bg-[#090a0f] border border-white/15 shadow-2xl shadow-black/70 text-left z-50 pointer-events-auto ${
+          className={`absolute bottom-full mb-2.5 w-[min(17.5rem,calc(100vw-3rem))] p-3.5 rounded-xl bg-[#090a0f] border border-white/15 shadow-2xl shadow-black/70 text-left z-50 pointer-events-auto ${
             align === 'left' ? 'right-0 sm:right-auto sm:left-0' : 'right-0'
           }`}
         >
@@ -91,6 +98,8 @@ const CalculatorInfoButton: React.FC<CalculatorTooltipProps> = ({
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) => {
   const { pricingPlans, addonServices, dict, language } = useLanguage();
+  const { getText } = useCms();
+  const whatsappPhone = getText('contact.phone', CONTACT_PHONE, true);
 
   // Interactive estimator state
   const [selectedService, setSelectedService] = useState<'landingpage' | 'website_ads' | 'shopify'>('website_ads');
@@ -120,17 +129,25 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
     };
   }, [activeTooltip]);
 
-  const toggleFeature = (id: string) => {
-    if (features.includes(id)) {
-      setFeatures(features.filter((f) => f !== id));
-    } else {
-      setFeatures([...features, id]);
+  const handleSelectBasePackage = (id: 'landingpage' | 'website_ads' | 'shopify') => {
+    setSelectedService(id);
+    if (id === 'website_ads') {
+      setFeatures((prev) => prev.filter((f) => f !== 'google_ads_setup'));
     }
   };
 
+  const toggleFeature = (id: string) => {
+    if (selectedService === 'website_ads' && id === 'google_ads_setup') {
+      return;
+    }
+    setFeatures((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+  };
+
+  const effectiveFeatures = getEffectiveAddOns(selectedService, features);
+
   const estimate = calculateProjectEstimate({
     serviceType: selectedService,
-    additionalFeatures: features,
+    additionalFeatures: effectiveFeatures,
     maintenanceRetainer: withMaintenance,
     adsManagement: withAds,
   });
@@ -199,13 +216,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
               'Individuelles Shopdesign & bis zu 15 Produkte',
               'Zahlungen (PayPal, Klarna, Stripe) & Versand',
               'Google Merchant Center & Instagram Shopping',
-              'Rechtssicheres DE-Setup & 30 Tage Support (7–12 Werktage)',
+              'Technisches DE-Setup (AGB, Widerruf, DSGVO) & Support',
             ]
           : [
               'Custom Shopify design & up to 15 products',
               'Payment integration (PayPal, Klarna, Stripe) & shipping',
               'Google Merchant Center & Instagram Shopping',
-              'Compliant German legal setup & 30 days support',
+              'Technical German legal setup & 30 days support',
             ],
     },
   ];
@@ -356,8 +373,53 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
     },
   ];
 
+  const selectedBasePkg = basePackages.find((pkg) => pkg.id === selectedService) || basePackages[0];
+  const selectedAddOnItems = addOnModules.filter((mod) => effectiveFeatures.includes(mod.id));
+  const selectedMonthlyItems = monthlyOptions.filter((opt) => opt.checked);
+
+  const calculatorWhatsAppUrl = buildWhatsAppInquiryUrl({
+    phone: whatsappPhone,
+    language,
+    basePackageLabel: selectedBasePkg.label,
+    basePriceLabel: selectedBasePkg.price,
+    addOns: selectedAddOnItems.map((item) => ({ label: item.label, cost: item.cost })),
+    monthlyOptions: selectedMonthlyItems.map((item) => ({ label: item.label, cost: item.cost })),
+    totalOneTime: estimate.totalOneTime,
+    monthlyTotal: estimate.monthlyRetainer,
+  });
+
+  const buildItemizedFormSummary = () => {
+    const lines: string[] = [];
+    if (language === 'de') {
+      lines.push(`• Basis-Paket: ${selectedBasePkg.label} (${selectedBasePkg.price})`);
+      if (selectedAddOnItems.length > 0) {
+        lines.push(`• Zusatz-Leistungen: ${selectedAddOnItems.map((a) => `${a.label} (${a.cost})`).join(', ')}`);
+      }
+      if (selectedMonthlyItems.length > 0) {
+        lines.push(`• Laufende Betreuung: ${selectedMonthlyItems.map((m) => `${m.label} (${m.cost})`).join(', ')}`);
+      }
+      lines.push(`• Gesamtpreis einmalig: ${estimate.totalOneTime.toLocaleString(locale)} € (Endpreis gem. § 19 UStG)`);
+      if (estimate.monthlyRetainer > 0) {
+        lines.push(`• Monatlich optional: ${estimate.monthlyRetainer.toLocaleString(locale)} €/Monat`);
+      }
+    } else {
+      lines.push(`• Base Package: ${selectedBasePkg.label} (${selectedBasePkg.price})`);
+      if (selectedAddOnItems.length > 0) {
+        lines.push(`• Add-Ons: ${selectedAddOnItems.map((a) => `${a.label} (${a.cost})`).join(', ')}`);
+      }
+      if (selectedMonthlyItems.length > 0) {
+        lines.push(`• Monthly Support: ${selectedMonthlyItems.map((m) => `${m.label} (${m.cost})`).join(', ')}`);
+      }
+      lines.push(`• Total One-Time Price: €${estimate.totalOneTime.toLocaleString(locale)} (final price § 19 UStG)`);
+      if (estimate.monthlyRetainer > 0) {
+        lines.push(`• Optional Monthly: €${estimate.monthlyRetainer.toLocaleString(locale)}/month`);
+      }
+    }
+    return lines.join('\n');
+  };
+
   return (
-    <section id="pricing" className="py-24 bg-[#090a0f] relative overflow-hidden">
+    <section id="pricing" className="py-20 sm:py-24 bg-[#090a0f] relative overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
@@ -386,13 +448,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
         </div>
 
         {/* 3 Core Package Cards */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 items-stretch">
           {pricingPlans.map((plan: PricingPlan) => {
             const isFeatured = !!plan.recommended;
+            const planBudgetTier = plan.id === 'shopify-onlineshop' ? '500 € – 1.500 €' : '500 € – 1.500 €';
+            const planWhatsappUrl = buildWhatsAppInquiryUrl({
+              phone: whatsappPhone,
+              language,
+              basePackageLabel: plan.name,
+              basePriceLabel: plan.price,
+            });
             return (
               <div
                 key={plan.id}
-                className={`rounded-2xl border transition-all duration-300 p-8 flex flex-col justify-between relative ${
+                className={`rounded-2xl border transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between relative ${
                   isFeatured
                     ? 'bg-[#141824] border-[#c81e32] shadow-2xl shadow-[#c81e32]/10 scale-100 lg:-translate-y-2'
                     : 'bg-[#10131b] border-white/10 hover:border-white/20'
@@ -481,17 +550,36 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                     label={`Кому подходит тариф ${plan.name}`}
                     className="text-[11px] text-zinc-400 mb-4 block"
                   />
-                  <button
-                    onClick={() => onSelectPlan(plan.name)}
-                    className={`w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                      isFeatured
-                        ? 'bg-[#c81e32] hover:bg-[#b01829] text-white shadow-lg shadow-[#c81e32]/25'
-                        : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'
-                    }`}
-                  >
-                    <span>{dict.pricing.select_plan_btn}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSelectPlan(
+                          plan.name,
+                          `${plan.name} (${plan.price} · ${plan.priceNote || 'Endpreis gem. § 19 UStG'})`,
+                          planBudgetTier
+                        )
+                      }
+                      className={`flex-1 py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                        isFeatured
+                          ? 'bg-[#c81e32] hover:bg-[#b01829] text-white shadow-lg shadow-[#c81e32]/25'
+                          : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'
+                      }`}
+                    >
+                      <span>{dict.pricing.select_plan_btn}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
+                    <a
+                      href={planWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-3.5 rounded-md text-xs font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all inline-flex items-center justify-center gap-1.5 shrink-0"
+                      aria-label={`WhatsApp: ${plan.name}`}
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             );
@@ -500,59 +588,77 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
 
         {/* 2 Symmetrical Add-On Service Cards */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {addonServices.map((addon: AddonServiceItem) => (
-            <div
-              key={addon.id}
-              className="p-6 sm:p-7 rounded-2xl border border-white/10 bg-[#0e1118] hover:border-white/20 transition-colors flex flex-col justify-between gap-5 h-full"
-            >
-              <div>
-                <EditableText
-                  as="span"
-                  contentKey={`pricing.addon.${addon.id}.badge`}
-                  defaultValue={addon.badge}
-                  label={`Бейдж доп-услуги ${addon.id}`}
-                  className="text-[10px] font-mono uppercase tracking-wider text-[#c81e32] font-semibold block"
-                />
-                <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
+          {addonServices.map((addon: AddonServiceItem) => {
+            const addonWhatsappUrl = buildWhatsAppInquiryUrl({
+              phone: whatsappPhone,
+              language,
+              basePackageLabel: addon.name,
+              basePriceLabel: addon.price,
+            });
+            return (
+              <div
+                key={addon.id}
+                className="p-6 sm:p-7 rounded-2xl border border-white/10 bg-[#0e1118] hover:border-white/20 transition-colors flex flex-col justify-between gap-5 h-full"
+              >
+                <div>
                   <EditableText
-                    as="h4"
-                    contentKey={`pricing.addon.${addon.id}.name`}
-                    defaultValue={addon.name}
-                    label={`Название доп-услуги ${addon.id}`}
-                    className="text-lg font-bold text-white font-display"
+                    as="span"
+                    contentKey={`pricing.addon.${addon.id}.badge`}
+                    defaultValue={addon.badge}
+                    label={`Бейдж доп-услуги ${addon.id}`}
+                    className="text-[10px] font-mono uppercase tracking-wider text-[#c81e32] font-semibold block"
                   />
+                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
+                    <EditableText
+                      as="h4"
+                      contentKey={`pricing.addon.${addon.id}.name`}
+                      defaultValue={addon.name}
+                      label={`Название доп-услуги ${addon.id}`}
+                      className="text-lg font-bold text-white font-display"
+                    />
+                    <EditableText
+                      contentKey={`pricing.addon.${addon.id}.price`}
+                      defaultValue={addon.price}
+                      label={`Цена доп-услуги ${addon.name}`}
+                      className="text-sm font-bold text-white font-mono whitespace-nowrap"
+                    />
+                  </div>
                   <EditableText
-                    contentKey={`pricing.addon.${addon.id}.price`}
-                    defaultValue={addon.price}
-                    label={`Цена доп-услуги ${addon.name}`}
-                    className="text-sm font-bold text-white font-mono whitespace-nowrap"
+                    as="p"
+                    contentKey={`pricing.addon.${addon.id}.desc`}
+                    defaultValue={addon.description}
+                    multiline
+                    label={`Описание доп-услуги ${addon.id}`}
+                    className="text-xs sm:text-[13px] text-zinc-400 mt-2.5 leading-relaxed block"
                   />
                 </div>
-                <EditableText
-                  as="p"
-                  contentKey={`pricing.addon.${addon.id}.desc`}
-                  defaultValue={addon.description}
-                  multiline
-                  label={`Описание доп-услуги ${addon.id}`}
-                  className="text-xs sm:text-[13px] text-zinc-400 mt-2.5 leading-relaxed block"
-                />
-              </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center justify-end">
-                <button
-                  onClick={() => onSelectPlan(addon.name)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-md bg-white/5 hover:bg-[#c81e32] text-zinc-200 hover:text-white border border-white/10 hover:border-[#c81e32] transition-all cursor-pointer"
-                >
-                  <span>{dict.pricing.addon_cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="pt-4 border-t border-white/5 flex flex-wrap items-center justify-end gap-2.5">
+                  <a
+                    href={addonWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-md bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-300 border border-emerald-500/30 transition-all"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onSelectPlan(addon.name, `${addon.name} (${addon.price})`, '500 € – 1.500 €')}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-md bg-white/5 hover:bg-[#c81e32] text-zinc-200 hover:text-white border border-white/10 hover:border-[#c81e32] transition-all cursor-pointer"
+                  >
+                    <span>{dict.pricing.addon_cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Interactive Custom Budget Estimator */}
-        <div ref={calculatorRef} className="mt-16 rounded-2xl border border-white/10 bg-[#11141c] p-6 sm:p-10">
+        <div ref={calculatorRef} className="mt-16 rounded-2xl border border-white/10 bg-[#11141c] p-5 sm:p-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[#c81e32]/20 text-[#c81e32] flex items-center justify-center shrink-0">
@@ -575,6 +681,30 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                 {language === 'de' ? 'Verbindliche Festpreis-Garantie' : 'Guaranteed Fixed Price Agreement'}
               </span>
             </div>
+          </div>
+
+          {/* Mobile Live Price Jump Bar */}
+          <div className="mt-6 lg:hidden flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#0c0e15] border border-white/10">
+            <div>
+              <div className="text-[11px] text-zinc-400">
+                {language === 'de' ? 'Aktueller Paketpreis:' : 'Current Package Total:'}
+              </div>
+              <div className="text-xl font-bold font-display text-white tabular-nums">
+                {estimate.totalOneTime.toLocaleString(locale)} €{' '}
+                {estimate.monthlyRetainer > 0 && (
+                  <span className="text-xs font-mono text-emerald-400">
+                    + {estimate.monthlyRetainer.toLocaleString(locale)} €/{language === 'de' ? 'Mo.' : 'mo'}
+                  </span>
+                )}
+              </div>
+            </div>
+            <a
+              href="#calculator-summary"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#c81e32] hover:bg-[#b01829] text-white text-xs font-semibold shrink-0 transition-colors"
+            >
+              <span>{language === 'de' ? 'Zur Übersicht' : 'Summary'}</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -602,7 +732,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                       >
                         <button
                           type="button"
-                          onClick={() => setSelectedService(s.id)}
+                          onClick={() => handleSelectBasePackage(s.id)}
                           className="flex-1 p-3.5 pr-1 text-left cursor-pointer focus:outline-none"
                         >
                           <div className="text-xs font-semibold leading-snug">{s.label}</div>
@@ -639,7 +769,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {addOnModules.map((feat, idx) => {
-                    const isChecked = features.includes(feat.id);
+                    const isIncludedInBase = selectedService === 'website_ads' && feat.id === 'google_ads_setup';
+                    const isChecked = !isIncludedInBase && effectiveFeatures.includes(feat.id);
                     const tooltipId = `addon-${feat.id}`;
                     return (
                       <div
@@ -647,27 +778,50 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                         className={`relative rounded-lg border transition-all flex items-center justify-between gap-2 ${
                           activeTooltip === tooltipId ? 'z-30' : 'z-0'
                         } ${
-                          isChecked
-                            ? 'bg-[#181d2a] border-[#c81e32] text-white'
-                            : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'
+                          isIncludedInBase
+                            ? 'bg-emerald-950/20 border-emerald-500/30 text-zinc-300 opacity-85'
+                            : isChecked
+                              ? 'bg-[#181d2a] border-[#c81e32] text-white'
+                              : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'
                         }`}
                       >
                         <button
                           type="button"
+                          disabled={isIncludedInBase}
+                          aria-disabled={isIncludedInBase}
                           onClick={() => toggleFeature(feat.id)}
-                          className="flex-1 p-3 pr-1 text-left flex items-center justify-between gap-2 cursor-pointer focus:outline-none min-w-0"
+                          className={`flex-1 p-3 pr-1 text-left flex items-center justify-between gap-2 focus:outline-none min-w-0 ${
+                            isIncludedInBase ? 'cursor-not-allowed' : 'cursor-pointer'
+                          }`}
                         >
-                          <div className="flex items-center gap-2 min-w-0">
+                          <div className="flex items-start gap-2 min-w-0">
                             <div
-                              className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                                isChecked ? 'bg-[#c81e32] border-[#c81e32] text-white' : 'border-zinc-600'
+                              className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                                isIncludedInBase
+                                  ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-400'
+                                  : isChecked
+                                    ? 'bg-[#c81e32] border-[#c81e32] text-white'
+                                    : 'border-zinc-600'
                               }`}
                             >
-                              {isChecked && <Check className="w-3 h-3" />}
+                              {(isChecked || isIncludedInBase) && <Check className="w-3 h-3" />}
                             </div>
-                            <span className="text-xs font-medium text-zinc-200">{feat.label}</span>
+                            <div className="min-w-0">
+                              <span className="text-xs font-medium text-zinc-200 block leading-snug">{feat.label}</span>
+                              {isIncludedInBase && (
+                                <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-400">
+                                  {language === 'de' ? 'Bereits im Paket enthalten' : 'Already included in package'}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <span className="text-[11px] font-mono text-zinc-400 shrink-0">{feat.cost}</span>
+                          <span
+                            className={`text-[11px] font-mono shrink-0 ${
+                              isIncludedInBase ? 'text-emerald-400 font-semibold' : 'text-zinc-400'
+                            }`}
+                          >
+                            {isIncludedInBase ? (language === 'de' ? 'Inklusive' : 'Included') : feat.cost}
+                          </span>
                         </button>
                         <div className="pr-2.5 flex items-center shrink-0">
                           <CalculatorInfoButton
@@ -749,31 +903,48 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
             </div>
 
             {/* Right Summary Card */}
-            <div className="lg:col-span-4 p-6 rounded-xl bg-[#0c0e15] border border-white/10 space-y-5">
+            <div
+              id="calculator-summary"
+              className="lg:col-span-4 p-5 sm:p-6 rounded-xl bg-[#0c0e15] border border-white/10 space-y-5 scroll-mt-24"
+            >
               <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                 {language === 'de' ? 'Kalkulationsübersicht:' : 'Estimate Summary:'}
               </h4>
 
               <div className="space-y-3 text-xs">
-                <div className="flex justify-between pb-2 border-b border-white/5">
-                  <span className="text-zinc-400">{language === 'de' ? 'Basis' : 'Base'} ({getServiceLabel(selectedService)}):</span>
-                  <span className="text-white font-mono">{estimate.basePrice.toLocaleString(locale)} €</span>
-                </div>
-                <div className="flex justify-between pb-2 border-b border-white/5">
+                <div className="flex justify-between gap-2 pb-2 border-b border-white/5">
                   <span className="text-zinc-400">
-                    {language === 'de' ? 'Zusatzmodule' : 'Add-On Modules'} ({features.length}):
+                    {language === 'de' ? 'Basis' : 'Base'} ({getServiceLabel(selectedService)}):
                   </span>
-                  <span className="text-white font-mono">+{estimate.addOnPrice.toLocaleString(locale)} €</span>
+                  <span className="text-white font-mono shrink-0">{estimate.basePrice.toLocaleString(locale)} €</span>
                 </div>
+                <div className="flex justify-between gap-2 pb-2 border-b border-white/5">
+                  <span className="text-zinc-400">
+                    {language === 'de' ? 'Zusatzmodule' : 'Add-On Modules'} ({effectiveFeatures.length}):
+                  </span>
+                  <span className="text-white font-mono shrink-0">+{estimate.addOnPrice.toLocaleString(locale)} €</span>
+                </div>
+                {selectedAddOnItems.length > 0 && (
+                  <ul className="space-y-1 text-[11px] text-zinc-400 pb-2 border-b border-white/5">
+                    {selectedAddOnItems.map((item) => (
+                      <li key={item.id} className="flex items-center justify-between gap-2">
+                        <span className="truncate">+ {item.label}</span>
+                        <span className="font-mono shrink-0 text-zinc-300">{item.cost}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {estimate.monthlyRetainer > 0 && (
-                  <div className="flex justify-between pb-2 border-b border-white/5 text-emerald-400">
+                  <div className="flex justify-between gap-2 pb-2 border-b border-white/5 text-emerald-400">
                     <span>{language === 'de' ? 'Laufende Betreuung:' : 'Monthly Retainer:'}</span>
-                    <span className="font-mono">{estimate.monthlyRetainer.toLocaleString(locale)} € / {language === 'de' ? 'Monat' : 'month'}</span>
+                    <span className="font-mono shrink-0">
+                      {estimate.monthlyRetainer.toLocaleString(locale)} € / {language === 'de' ? 'Monat' : 'month'}
+                    </span>
                   </div>
                 )}
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between gap-2 text-zinc-400">
                   <span>{language === 'de' ? 'Geschätzte Umsetzungszeit:' : 'Estimated Timeline:'}</span>
-                  <span className="text-white font-mono">
+                  <span className="text-white font-mono shrink-0">
                     {language === 'de'
                       ? `ca. ${estimate.estimatedWeeks} ${estimate.estimatedWeeks === 1 ? 'Woche' : 'Wochen'}`
                       : `approx. ${estimate.estimatedWeeks} ${estimate.estimatedWeeks === 1 ? 'week' : 'weeks'}`}
@@ -793,18 +964,31 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                 </div>
               </div>
 
-              <button
-                onClick={() => {
-                  const summary = `${getServiceLabel(selectedService)} (${language === 'de' ? 'Kalkulation' : 'Estimate'}: ca. ${estimate.totalOneTime} € ${language === 'de' ? 'Endpreis gem. § 19 UStG' : 'Final price § 19 UStG'}${
-                    estimate.monthlyRetainer > 0 ? ` + ${estimate.monthlyRetainer} €/${language === 'de' ? 'Monat' : 'mo'}` : ''
-                  })`;
-                  onSelectPlan(getServiceLabel(selectedService), summary);
-                }}
-                className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/20"
-              >
-                <span>{language === 'de' ? 'In Anfrage übernehmen' : 'Apply to Project Inquiry'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectPlan(
+                      getServiceLabel(selectedService),
+                      buildItemizedFormSummary(),
+                      suggestBudgetTier(estimate.totalOneTime)
+                    );
+                  }}
+                  className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/20"
+                >
+                  <span>{language === 'de' ? 'In Anfrage übernehmen' : 'Apply to Project Inquiry'}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+                <a
+                  href={calculatorWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>{language === 'de' ? 'Direkt per WhatsApp senden' : 'Send Directly via WhatsApp'}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

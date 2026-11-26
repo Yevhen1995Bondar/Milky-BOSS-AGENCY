@@ -1,10 +1,22 @@
 import { ContactFormData, FormErrors } from '../types';
 
+export const WHATSAPP_DEFAULT_NUMBER = '4915730225786';
+
 export interface EstimateOptions {
   serviceType: 'landingpage' | 'website_ads' | 'shopify';
   additionalFeatures: string[];
   maintenanceRetainer: boolean;
   adsManagement: boolean;
+}
+
+export function getEffectiveAddOns(
+  serviceType: EstimateOptions['serviceType'],
+  additionalFeatures: string[]
+): string[] {
+  if (serviceType === 'website_ads') {
+    return additionalFeatures.filter((feature) => feature !== 'google_ads_setup');
+  }
+  return additionalFeatures;
 }
 
 export function calculateProjectEstimate(options: EstimateOptions): {
@@ -32,8 +44,9 @@ export function calculateProjectEstimate(options: EstimateOptions): {
       break;
   }
 
+  const effectiveFeatures = getEffectiveAddOns(options.serviceType, options.additionalFeatures);
   let addOnPrice = 0;
-  for (const feature of options.additionalFeatures) {
+  for (const feature of effectiveFeatures) {
     switch (feature) {
       case 'photo_video_nrw':
         addOnPrice += 350;
@@ -75,6 +88,93 @@ export function calculateProjectEstimate(options: EstimateOptions): {
   };
 }
 
+export interface WhatsAppInquiryParams {
+  phone?: string;
+  language?: 'de' | 'en';
+  basePackageLabel: string;
+  basePriceLabel?: string;
+  addOns?: Array<{ label: string; cost: string }>;
+  monthlyOptions?: Array<{ label: string; cost: string }>;
+  totalOneTime?: number;
+  monthlyTotal?: number;
+  customNote?: string;
+}
+
+export function buildWhatsAppInquiryUrl(params: WhatsAppInquiryParams): string {
+  const cleanPhone = (params.phone || WHATSAPP_DEFAULT_NUMBER).replace(/[^\d]/g, '') || WHATSAPP_DEFAULT_NUMBER;
+  const lang = params.language === 'en' ? 'en' : 'de';
+
+  const lines: string[] = [];
+  if (lang === 'de') {
+    lines.push('Hallo Milky BOSS Team, ich möchte folgendes Projekt anfragen:');
+    lines.push('');
+    lines.push(
+      `• Basis-Paket: ${params.basePackageLabel}${params.basePriceLabel ? ` (${params.basePriceLabel})` : ''}`
+    );
+    if (params.addOns && params.addOns.length > 0) {
+      lines.push('• Zusatz-Leistungen:');
+      for (const addon of params.addOns) {
+        lines.push(`  - ${addon.label} (${addon.cost})`);
+      }
+    }
+    if (params.monthlyOptions && params.monthlyOptions.length > 0) {
+      lines.push('• Laufende Betreuung (optional):');
+      for (const opt of params.monthlyOptions) {
+        lines.push(`  - ${opt.label} (${opt.cost})`);
+      }
+    }
+    if (typeof params.totalOneTime === 'number') {
+      lines.push('');
+      lines.push(`• Gesamtpreis einmalig: ${params.totalOneTime.toLocaleString('de-DE')} € (Endpreis gem. § 19 UStG)`);
+    }
+    if (typeof params.monthlyTotal === 'number' && params.monthlyTotal > 0) {
+      lines.push(`• Monatlich optional: ${params.monthlyTotal.toLocaleString('de-DE')} €/Monat (gem. § 19 UStG)`);
+    }
+    if (params.customNote && params.customNote.trim()) {
+      lines.push('');
+      lines.push(`Hinweis: ${params.customNote.trim()}`);
+    }
+  } else {
+    lines.push('Hello Milky BOSS Team, I would like to inquire about the following project:');
+    lines.push('');
+    lines.push(
+      `• Base Package: ${params.basePackageLabel}${params.basePriceLabel ? ` (${params.basePriceLabel})` : ''}`
+    );
+    if (params.addOns && params.addOns.length > 0) {
+      lines.push('• Add-On Modules:');
+      for (const addon of params.addOns) {
+        lines.push(`  - ${addon.label} (${addon.cost})`);
+      }
+    }
+    if (params.monthlyOptions && params.monthlyOptions.length > 0) {
+      lines.push('• Optional Monthly Support:');
+      for (const opt of params.monthlyOptions) {
+        lines.push(`  - ${opt.label} (${opt.cost})`);
+      }
+    }
+    if (typeof params.totalOneTime === 'number') {
+      lines.push('');
+      lines.push(`• Total One-Time Price: €${params.totalOneTime.toLocaleString('en-US')} (final price § 19 UStG)`);
+    }
+    if (typeof params.monthlyTotal === 'number' && params.monthlyTotal > 0) {
+      lines.push(`• Optional Monthly: €${params.monthlyTotal.toLocaleString('en-US')}/month (§ 19 UStG)`);
+    }
+    if (params.customNote && params.customNote.trim()) {
+      lines.push('');
+      lines.push(`Note: ${params.customNote.trim()}`);
+    }
+  }
+
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function suggestBudgetTier(amount: number): string {
+  if (amount <= 1500) return '500 € – 1.500 €';
+  if (amount <= 3000) return '1.500 € – 3.000 €';
+  if (amount <= 5000) return '3.000 € – 5.000 €';
+  return 'Über 5.000 €';
+}
+
 export interface RoiInputs {
   monthlyVisitors: number;
   conversionRate: number; // in percentage, e.g. 1.8%
@@ -114,30 +214,45 @@ export function calculateConversionUplift(inputs: RoiInputs): {
   };
 }
 
-export function validateContactForm(data: Partial<ContactFormData>): {
+export function validateContactForm(
+  data: Partial<ContactFormData>,
+  language: 'de' | 'en' = 'de'
+): {
   isValid: boolean;
   errors: FormErrors;
 } {
   const errors: FormErrors = {};
 
   if (!data.name || data.name.trim().length < 2) {
-    errors.name = 'Bitte geben Sie Ihren vollständigen Namen an.';
+    errors.name =
+      language === 'en'
+        ? 'Please enter your full name.'
+        : 'Bitte geben Sie Ihren vollständigen Namen an.';
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!data.email || !emailRegex.test(data.email.trim())) {
-    errors.email = 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
+    errors.email =
+      language === 'en'
+        ? 'Please enter a valid email address.'
+        : 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
   }
 
   if (data.phone && data.phone.trim().length > 0) {
     const phoneClean = data.phone.replace(/[\s\-\+\(\)]/g, '');
     if (phoneClean.length < 6 || !/^\d+$/.test(phoneClean)) {
-      errors.phone = 'Bitte geben Sie eine gültige Telefonnummer ein.';
+      errors.phone =
+        language === 'en'
+          ? 'Please enter a valid phone number.'
+          : 'Bitte geben Sie eine gültige Telefonnummer ein.';
     }
   }
 
   if (!data.message || data.message.trim().length < 10) {
-    errors.message = 'Bitte beschreiben Sie kurz Ihr Vorhaben (mind. 10 Zeichen).';
+    errors.message =
+      language === 'en'
+        ? 'Please briefly describe your project (min. 10 characters).'
+        : 'Bitte beschreiben Sie kurz Ihr Vorhaben (mind. 10 Zeichen).';
   }
 
   return {

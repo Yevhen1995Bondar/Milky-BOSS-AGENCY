@@ -2,14 +2,14 @@ import React from 'react';
 
 export const Marquee: React.FC = () => {
   const items = [
-    'SHOPIFY EXPERTE',
-    'GOOGLE AI STUDIO WORKFLOWS',
-    'HIGH-CONVERTING LANDINGPAGES',
-    'GOOGLE & INSTAGRAM ADS',
-    'CRM-AUTOMATISIERUNG',
-    'HUBSPOT & KLAVIYO SYNC',
-    'KMU WEBSITES KÖLN',
-    'PERFORMANCE FIRST (<1.2s)',
+    'WEBSITES AB 500 €',
+    'SHOPIFY ONLINESHOPS',
+    'LOKALE GOOGLE ADS',
+    'INSTAGRAM & FACEBOOK ADS',
+    'VOR-ORT FOTO & REELS',
+    '1-KLICK WHATSAPP-ANFRAGEN',
+    'KÖLN & GANZ NRW',
+    'FESTPREISE GEM. § 19 USTG',
   ];
 
   return (

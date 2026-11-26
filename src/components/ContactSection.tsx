@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { validateContactForm } from '../utils/pricing';
+import { validateContactForm, buildWhatsAppInquiryUrl } from '../utils/pricing';
 import { buildSanitizedLeadPayload } from '../utils/cmsUtils';
 import { ContactFormData, FormErrors } from '../types';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../data/content';
@@ -15,11 +15,13 @@ import { db, handleFirestoreError, OperationType } from '../firebase';
 interface ContactSectionProps {
   prefilledService?: string;
   prefilledMessage?: string;
+  prefilledBudget?: string;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
-  prefilledService = 'Shopify E-Commerce Pro',
+  prefilledService = 'High-Converting Websites & Landingpages',
   prefilledMessage = '',
+  prefilledBudget = '500 € – 1.500 €',
 }) => {
   const { dict, language } = useLanguage();
   const { user } = useFirebase();
@@ -33,8 +35,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const [formData, setFormData] = useState<ContactFormData>({
     service: prefilledService,
-    budget: language === 'de' ? '3.000 € – 6.000 €' : '€3,000 – €6,000',
-    timeline: language === 'de' ? 'Schnellstmöglich (in 2–4 Wochen)' : 'ASAP (within 2–4 weeks)',
+    budget: prefilledBudget || '500 € – 1.500 €',
+    timeline: 'Sofort / Schnellstmöglich',
     name: '',
     email: '',
     phone: '',
@@ -73,9 +75,30 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   }, [prefilledMessage]);
 
+  React.useEffect(() => {
+    if (prefilledBudget) {
+      setFormData((prev) => ({ ...prev, budget: prefilledBudget }));
+    }
+  }, [prefilledBudget]);
+
+  const directWhatsAppFormUrl = buildWhatsAppInquiryUrl({
+    phone: whatsappNumber,
+    language,
+    basePackageLabel: formData.service,
+    customNote: [
+      formData.name.trim() ? `${language === 'de' ? 'Name' : 'Name'}: ${formData.name.trim()}` : '',
+      formData.company.trim() ? `${language === 'de' ? 'Betrieb' : 'Company'}: ${formData.company.trim()}` : '',
+      `${language === 'de' ? 'Budget' : 'Budget'}: ${formData.budget}`,
+      `${language === 'de' ? 'Start' : 'Timeline'}: ${formData.timeline}`,
+      formData.message.trim() ? `\n${formData.message.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validation = validateContactForm(formData);
+    const validation = validateContactForm(formData, language);
 
     if (!validation.isValid) {
       setErrors(validation.errors);
@@ -346,9 +369,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       setIsSuccess(false);
                       setReferenceId('');
                       setFormData({
-                        service: 'Shopify Onlineshop (Neubau oder Relaunch)',
-                        budget: language === 'de' ? '3.000 € – 6.000 €' : '€3,000 – €6,000',
-                        timeline: language === 'de' ? 'Schnellstmöglich (in 2–4 Wochen)' : 'ASAP (within 2–4 weeks)',
+                        service: 'High-Converting Websites & Landingpages',
+                        budget: '500 € – 1.500 €',
+                        timeline: 'Sofort / Schnellstmöglich',
                         name: '',
                         email: '',
                         phone: '',
@@ -434,10 +457,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                         className="w-full bg-[#181c26] border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c81e32]"
                       >
+                        <option value="500 € – 1.500 €">500 € – 1.500 €</option>
                         <option value="1.500 € – 3.000 €">1.500 € – 3.000 €</option>
-                        <option value="3.000 € – 6.000 €">3.000 € – 6.000 €</option>
-                        <option value="6.000 € – 12.000 €">6.000 € – 12.000 €</option>
-                        <option value="Über 12.000 €">{language === 'de' ? 'Über 12.000 €' : 'Over €12,000'}</option>
+                        <option value="3.000 € – 5.000 €">3.000 € – 5.000 €</option>
+                        <option value="Über 5.000 €">{language === 'de' ? 'Über 5.000 €' : 'Over €5,000'}</option>
                       </select>
                     </div>
 
@@ -588,30 +611,59 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
 
                   {submitError && (
-                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-300 flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{submitError}</span>
+                    <div className="p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-200 space-y-2">
+                      <div className="flex items-start gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                        <span>{submitError}</span>
+                      </div>
+                      <div className="pl-6">
+                        <a
+                          href={directWhatsAppFormUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 hover:underline"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>
+                            {language === 'de'
+                              ? 'Anfrage direkt per WhatsApp absenden →'
+                              : 'Send inquiry directly via WhatsApp →'}
+                          </span>
+                        </a>
+                      </div>
                     </div>
                   )}
 
-                  {/* Submit Button */}
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 px-6 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/25 disabled:opacity-50"
-                    >
-                      {isSubmitting ? (
-                        <span>{c.submitting_btn}</span>
-                      ) : (
-                        <>
-                          <Send className="w-4 h-4" />
-                          <span>{c.submit_btn}</span>
-                        </>
-                      )}
-                    </button>
-                    <div className="text-center mt-3 text-[11px] text-zinc-500 flex items-center justify-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  {/* Submit Buttons */}
+                  <div className="pt-2 space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/25 disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <span>{c.submitting_btn}</span>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4 shrink-0" />
+                            <span>{c.submit_btn}</span>
+                          </>
+                        )}
+                      </button>
+
+                      <a
+                        href={directWhatsAppFormUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2 text-center"
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" />
+                        <span>{language === 'de' ? 'Per WhatsApp senden' : 'Send via WhatsApp'}</span>
+                      </a>
+                    </div>
+                    <div className="text-center mt-3 text-[11px] text-zinc-400 flex items-center justify-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <span>
                         {language === 'de'
                           ? '100% DSGVO-konform. Ihre Daten werden streng vertraulich behandelt.'

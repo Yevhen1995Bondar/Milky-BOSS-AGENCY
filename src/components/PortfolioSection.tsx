@@ -101,12 +101,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                   wrapperClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141c] via-transparent to-black/30" />
-                <div className="absolute top-3.5 inset-x-3.5 flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/65 backdrop-blur-md text-white border border-white/10 truncate max-w-full">
-                      {project.categoryLabel}
-                    </span>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141c] via-transparent to-black/35" />
+                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/70 backdrop-blur-md text-white border border-white/10 truncate max-w-[65%]">
+                    {project.categoryLabel}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -135,29 +135,28 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                       </a>
                     )}
                   </div>
-
-                  <div className="shrink-0 text-[11px] font-mono text-zinc-200 bg-black/55 backdrop-blur-md px-2 py-1 rounded border border-white/10 whitespace-nowrap">
-                    {project.location}
-                  </div>
                 </div>
               </div>
 
               {/* Content Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <EditableText
-                    as="div"
-                    contentKey={`project.${project.id}.client`}
-                    defaultValue={project.client}
-                    label="Клиент кейса"
-                    className="text-xs text-zinc-400 uppercase tracking-wider font-mono"
-                  />
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-400 uppercase tracking-wider font-mono">
+                    <EditableText
+                      as="span"
+                      contentKey={`project.${project.id}.client`}
+                      defaultValue={project.client}
+                      label="Клиент кейса"
+                    />
+                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-400 normal-case">{project.location}</span>
+                  </div>
                   <EditableText
                     as="h3"
                     contentKey={`project.${project.id}.title`}
                     defaultValue={project.title}
                     label="Заголовок кейса"
-                    className="text-lg font-bold text-white font-display mt-1 group-hover:text-red-400 transition-colors block"
+                    className="text-lg font-bold text-white font-display mt-1.5 group-hover:text-red-400 transition-colors block"
                   />
                   <EditableText
                     as="p"
@@ -194,15 +193,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-5 flex items-center justify-between gap-2">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
                     <button
                       onClick={() => setActiveModalProject(project)}
-                      className="text-xs font-semibold text-zinc-300 hover:text-white hover:underline underline-offset-4 cursor-pointer inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-zinc-300 hover:text-white hover:underline underline-offset-4 cursor-pointer inline-flex items-center gap-1 shrink-0"
                     >
                       <span>{language === 'de' ? 'Details & Metriken' : 'Case Study & Stack'}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -232,7 +231,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                         {language === 'de' ? 'Anfragen' : 'Inquire'}
                       </button>
                     </div>
-
                   </div>
                 </div>
               </div>

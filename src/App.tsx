@@ -7,7 +7,7 @@ import { Marquee } from './components/Marquee';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { WorkflowSection } from './components/WorkflowSection';
+import { AboutSection } from './components/AboutSection';
 import { PricingSection } from './components/PricingSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
@@ -20,25 +20,17 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { FirebaseProvider } from './context/FirebaseContext';
 import { CmsProvider } from './context/CmsContext';
 
-// Reusable viewport-triggered reveal container with Framer Motion
+// Section container ensuring immediate content availability across all viewport heights (prevents mobile IntersectionObserver stalls on tall sections)
 interface SectionRevealProps {
   children: React.ReactNode;
   id?: string;
-  delay?: number;
 }
 
-const SectionReveal: React.FC<SectionRevealProps> = ({ children, id, delay = 0 }) => {
+const SectionReveal: React.FC<SectionRevealProps> = ({ children, id }) => {
   return (
-    <motion.div
-      id={id}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12, margin: '-50px' }}
-      transition={{ duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full"
-    >
+    <div id={id} className="w-full">
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -47,6 +39,7 @@ function MainApplication() {
   const { language } = useLanguage();
   const [contactService, setContactService] = useState<string>('High-Converting Websites & Landingpages');
   const [contactMessage, setContactMessage] = useState<string>('');
+  const [contactBudget, setContactBudget] = useState<string>('500 € – 1.500 €');
 
   const scrollToContact = () => {
     const el = document.getElementById('contact');
@@ -72,17 +65,20 @@ function MainApplication() {
     scrollToContact();
   };
 
-  const handleSelectPlan = (planName: string, estimateDetails?: string) => {
+  const handleSelectPlan = (planName: string, estimateDetails?: string, suggestedBudget?: string) => {
     setContactService(planName);
+    if (suggestedBudget) {
+      setContactBudget(suggestedBudget);
+    }
     if (language === 'de') {
       if (estimateDetails) {
-        setContactMessage(`Hallo Milky BOSS Team, ich habe den Projekt-Kalkulator genutzt:\n${estimateDetails}\n\nBitte prüfen Sie dieses Vorhaben.`);
+        setContactMessage(`Hallo Milky BOSS Team, ich möchte folgende Auswahl anfragen:\n${estimateDetails}\n\nBitte melden Sie sich für ein kurzes Erstgespräch.`);
       } else {
         setContactMessage(`Hallo Milky BOSS Team, ich interessiere mich für das Paket "${planName}".`);
       }
     } else {
       if (estimateDetails) {
-        setContactMessage(`Hello Milky BOSS Team, I configured my project using the estimator:\n${estimateDetails}\n\nPlease review this scope.`);
+        setContactMessage(`Hello Milky BOSS Team, I would like to inquire about this selection:\n${estimateDetails}\n\nPlease get in touch for a quick discovery call.`);
       } else {
         setContactMessage(`Hello Milky BOSS Team, I am interested in the package "${planName}".`);
       }
@@ -135,9 +131,9 @@ function MainApplication() {
           <TestimonialsSection />
         </SectionReveal>
 
-        {/* 7. Google AI Studio & CRM Workflow */}
+        {/* 7. About Us / Local Cologne Team */}
         <SectionReveal>
-          <WorkflowSection />
+          <AboutSection />
         </SectionReveal>
 
         {/* 8. Pricing & Custom Budget Estimator */}
@@ -155,6 +151,7 @@ function MainApplication() {
           <ContactSection
             prefilledService={contactService}
             prefilledMessage={contactMessage}
+            prefilledBudget={contactBudget}
           />
         </SectionReveal>
       </motion.main>

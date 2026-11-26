@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, CheckCircle, ArrowRight, MapPin, Calendar, Clock, ExternalLink, FileText } from 'lucide-react';
+import { X, CheckCircle, ArrowRight, MapPin, Calendar, Clock, ExternalLink, FileText, MessageCircle } from 'lucide-react';
 import { ProjectCaseStudy } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useCms } from '../context/CmsContext';
 import { resolveAssetUrl } from '../utils/assets';
+import { buildWhatsAppInquiryUrl } from '../utils/pricing';
+import { CONTACT_PHONE } from '../data/content';
 
 interface ProjectModalProps {
   project: ProjectCaseStudy | null;
@@ -23,6 +25,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   const displayTitle = getText(`project.${project.id}.title`, project.title);
   const displayImage = getText(`project.${project.id}.image`, project.image, true);
+  const phone = getText('contact.phone', CONTACT_PHONE, true);
+  const whatsappUrl = buildWhatsAppInquiryUrl({
+    phone,
+    language,
+    basePackageLabel: `${language === 'de' ? 'Ähnliches Projekt wie' : 'Similar project to'}: ${displayTitle}`,
+  });
 
   return (
     <AnimatePresence>
@@ -45,16 +53,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           className="relative w-full max-w-4xl bg-[#11141c] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0c0e15]">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#c81e32]/20 text-[#c81e32]">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 border-b border-white/10 bg-[#0c0e15]">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#c81e32]/20 text-[#c81e32] truncate max-w-full">
                 {project.categoryLabel}
               </span>
-              <span className="text-sm text-zinc-400 font-mono">Case Study #{project.id}</span>
+              <span className="text-xs sm:text-sm text-zinc-400 font-mono truncate hidden sm:inline">
+                Case Study #{project.id}
+              </span>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               aria-label="Modal schließen"
             >
               <X className="w-5 h-5" />
@@ -206,25 +216,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {/* Footer Action */}
-          <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[#0c0e15]">
-            <span className="text-xs text-zinc-400 hidden sm:inline">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-white/10 bg-[#0c0e15]">
+            <span className="text-xs text-zinc-400 hidden lg:inline">
               {language === 'de'
                 ? 'Möchten Sie ein vergleichbares Ergebnis für Ihr Unternehmen?'
                 : 'Looking for comparable results for your business?'}
             </span>
-            <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+            <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
               <button
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
               >
                 {language === 'de' ? 'Schließen' : 'Close'}
               </button>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 rounded-md transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
               <button
                 onClick={() => {
                   onRequestSimilar(project.title);
                   onClose();
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors cursor-pointer"
               >
                 <span>{language === 'de' ? 'Ähnliches Projekt anfragen' : 'Inquire Similar Project'}</span>
                 <ArrowRight className="w-4 h-4" />

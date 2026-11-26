@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
               />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display leading-[1.1] text-balance">
+            <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display leading-[1.12] text-balance">
               <EditableText
                 contentKey="hero.title_part1"
                 defaultValue={h.title_part1}
@@ -170,21 +170,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
                       contentKey="hero.step1_desc"
                       defaultValue={h.step1_desc}
                       label="Карточка Hero шаг 1 текст"
-                      className="text-sm font-semibold text-white truncate"
+                      className="text-sm font-semibold text-white leading-snug break-words"
                     />
                   </div>
                   <EditableText
                     contentKey="hero.step1_badge"
                     defaultValue={h.step1_badge}
                     label="Карточка Hero шаг 1 метрика"
-                    className="text-xs font-mono text-[#c81e32] font-semibold shrink-0"
+                    className="text-xs font-mono text-[#c81e32] font-semibold shrink-0 whitespace-nowrap"
                   />
                 </motion.div>
 
                 {/* Step 2: Conversion Engine */}
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.03] border border-white/5 transition-colors hover:border-[#c81e32]/40"
+                  className="flex items-center gap-3.5 sm:gap-4 p-3 rounded-xl bg-white/[0.03] border border-white/5 transition-colors hover:border-[#c81e32]/40"
                 >
                   <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
                     <ShoppingBag className="w-5 h-5" />
@@ -202,21 +202,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
                       contentKey="hero.step2_desc"
                       defaultValue={h.step2_desc}
                       label="Карточка Hero шаг 2 текст"
-                      className="text-sm font-semibold text-white truncate"
+                      className="text-sm font-semibold text-white leading-snug break-words"
                     />
                   </div>
                   <EditableText
                     contentKey="hero.step2_badge"
                     defaultValue={h.step2_badge}
                     label="Карточка Hero шаг 2 метрика"
-                    className="text-xs font-mono text-emerald-400 font-semibold shrink-0"
+                    className="text-xs font-mono text-emerald-400 font-semibold shrink-0 whitespace-nowrap"
                   />
                 </motion.div>
 
-                {/* Step 3: Google AI Studio CRM */}
+                {/* Step 3: Direct Inquiries */}
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-4 p-3 rounded-xl bg-[#c81e32]/10 border border-[#c81e32]/30 transition-colors"
+                  className="flex items-center gap-3.5 sm:gap-4 p-3 rounded-xl bg-[#c81e32]/10 border border-[#c81e32]/30 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#c81e32] flex items-center justify-center text-white shrink-0">
                     <Bot className="w-5 h-5" />
@@ -234,22 +234,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
                       contentKey="hero.step3_desc"
                       defaultValue={h.step3_desc}
                       label="Карточка Hero шаг 3 текст"
-                      className="text-sm font-semibold text-white truncate"
+                      className="text-sm font-semibold text-white leading-snug break-words"
                     />
                   </div>
                   <EditableText
                     contentKey="hero.step3_badge"
                     defaultValue={h.step3_badge}
                     label="Карточка Hero шаг 3 метрика"
-                    className="text-xs font-mono text-white font-semibold shrink-0"
+                    className="text-xs font-mono text-white font-semibold shrink-0 whitespace-nowrap"
                   />
                 </motion.div>
               </div>
 
               {/* Bottom Result Highlight */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#c81e32]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#c81e32] shrink-0" />
                   <EditableText
                     contentKey="hero.flow_footer_left"
                     defaultValue={h.flow_footer_left}
@@ -260,7 +260,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
                   contentKey="hero.flow_footer_right"
                   defaultValue={h.flow_footer_right}
                   label="Подпись карточки роста (справа)"
-                  className="text-zinc-200 font-semibold"
+                  className="text-zinc-200 font-semibold whitespace-nowrap"
                 />
               </div>
             </div>
@@ -268,51 +268,56 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onScrollToPricing }) 
         </div>
 
         {/* 4-Column Proof & KPI Strip Below Hero Split */}
-        <div className="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div className="mt-14 sm:mt-16 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           <div>
-            <div className="text-3xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
-              <EditableText contentKey="hero.kpi1_val" defaultValue="+185%" shared label="KPI 1 значение" />
+            <div className="text-2xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
+              <EditableText
+                contentKey="hero.kpi1_val"
+                defaultValue={language === 'de' ? '5–7 Tage' : '5–7 Days'}
+                shared={false}
+                label="KPI 1 значение"
+              />
             </div>
             <EditableText
               as="div"
               contentKey="hero.kpi1_label"
-              defaultValue={language === 'de' ? 'Ø Mehr Umsatz bei E-Commerce' : 'Avg. E-Commerce Growth'}
+              defaultValue={language === 'de' ? 'Startklar bis Launch' : 'Fast Launch Timeline'}
               label="KPI 1 подпись"
               className="text-xs text-zinc-400 mt-1 uppercase tracking-wider"
             />
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
-              <EditableText contentKey="hero.kpi2_val" defaultValue="3.4x" shared label="KPI 2 значение" />
+            <div className="text-2xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
+              <EditableText contentKey="hero.kpi2_val" defaultValue="ab 500 €" shared label="KPI 2 значение" />
             </div>
             <EditableText
               as="div"
               contentKey="hero.kpi2_label"
-              defaultValue={language === 'de' ? 'Durchschnittlicher ROAS bei Ads' : 'Average Campaign ROAS'}
+              defaultValue={language === 'de' ? 'Festpreise gem. § 19 UStG' : 'Fixed Prices (§ 19 UStG)'}
               label="KPI 2 подпись"
               className="text-xs text-zinc-400 mt-1 uppercase tracking-wider"
             />
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
-              <EditableText contentKey="hero.kpi3_val" defaultValue="< 1.2s" shared label="KPI 3 значение" />
+            <div className="text-2xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
+              <EditableText contentKey="hero.kpi3_val" defaultValue="< 1.0s" shared label="KPI 3 значение" />
             </div>
             <EditableText
               as="div"
               contentKey="hero.kpi3_label"
-              defaultValue={language === 'de' ? 'Ladezeit auf mobilen Endgeräten' : 'Mobile Load Speed'}
+              defaultValue={language === 'de' ? 'Ladezeit auf Smartphones' : 'Mobile Load Speed'}
               label="KPI 3 подпись"
               className="text-xs text-zinc-400 mt-1 uppercase tracking-wider"
             />
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
-              <EditableText contentKey="hero.kpi4_val" defaultValue="Köln NRW" shared label="KPI 4 значение" />
+            <div className="text-2xl sm:text-4xl font-bold font-display text-white tabular-nums tracking-tight">
+              <EditableText contentKey="hero.kpi4_val" defaultValue="Köln & NRW" shared label="KPI 4 значение" />
             </div>
             <EditableText
               as="div"
               contentKey="hero.kpi4_label"
-              defaultValue={language === 'de' ? 'Lokale Betreuung & Termine' : 'Cologne HQ & Global Delivery'}
+              defaultValue={language === 'de' ? 'Persönlich vor Ort' : 'Local On-Site Support'}
               label="KPI 4 подпись"
               className="text-xs text-zinc-400 mt-1 uppercase tracking-wider"
             />

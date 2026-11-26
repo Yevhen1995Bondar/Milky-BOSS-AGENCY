@@ -4,6 +4,7 @@ import {
   calculateProjectEstimate,
   calculateConversionUplift,
   validateContactForm,
+  buildWhatsAppInquiryUrl,
 } from './pricing';
 
 test('calculateProjectEstimate computes baseline landingpage correctly', () => {
@@ -36,10 +37,10 @@ test('calculateProjectEstimate calculates Shopify with photo/video and social st
   assert.equal(result.estimatedWeeks, 2);
 });
 
-test('calculateProjectEstimate calculates Website + Google Ads Start with Meta Ads and CRM add-ons', () => {
+test('calculateProjectEstimate calculates Website + Google Ads Start with Meta Ads and CRM add-ons and excludes duplicate google_ads_setup', () => {
   const result = calculateProjectEstimate({
     serviceType: 'website_ads',
-    additionalFeatures: ['meta_ads_setup', 'crm_integration'],
+    additionalFeatures: ['google_ads_setup', 'meta_ads_setup', 'crm_integration'],
     maintenanceRetainer: false,
     adsManagement: false,
   });
@@ -47,6 +48,26 @@ test('calculateProjectEstimate calculates Website + Google Ads Start with Meta A
   assert.equal(result.basePrice, 750);
   assert.equal(result.addOnPrice, 350 + 290);
   assert.equal(result.totalOneTime, 750 + 640);
+});
+
+test('buildWhatsAppInquiryUrl generates URL-encoded German summary with base package, add-ons, monthly options and total', () => {
+  const url = buildWhatsAppInquiryUrl({
+    language: 'de',
+    basePackageLabel: 'Website + Google Ads Start',
+    basePriceLabel: '750 €',
+    addOns: [{ label: 'Foto- & Videoshooting im Betrieb (NRW)', cost: '+350 €' }],
+    monthlyOptions: [{ label: 'Technische Pflege & Text-Updates', cost: '+90 €/Monat' }],
+    totalOneTime: 1100,
+    monthlyTotal: 90,
+  });
+
+  assert.ok(url.startsWith('https://wa.me/4915730225786?text='));
+  const decoded = decodeURIComponent(url.split('?text=')[1]);
+  assert.ok(decoded.includes('Website + Google Ads Start (750 €)'));
+  assert.ok(decoded.includes('Foto- & Videoshooting im Betrieb (NRW) (+350 €)'));
+  assert.ok(decoded.includes('Technische Pflege & Text-Updates (+90 €/Monat)'));
+  assert.ok(decoded.includes('1.100 €'));
+  assert.ok(decoded.includes('§ 19 UStG'));
 });
 
 test('calculateConversionUplift accurately calculates revenue growth and uplift', () => {

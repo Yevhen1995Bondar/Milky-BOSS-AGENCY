@@ -18,7 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     { label: dict.nav.services, href: '#services' },
     { label: dict.nav.projects, href: '#projects' },
     { label: dict.nav.pricing, href: '#pricing' },
-    { label: dict.nav.crm_ai, href: '#automation' },
+    { label: dict.nav.about, href: '#about' },
     { label: dict.nav.faq, href: '#faq' },
   ];
 
@@ -28,14 +28,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         isAdmin ? 'top-[45px]' : 'top-0'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 md:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Zone 1: Milky BOSS Agency Wordmark & Emblem */}
         <a href="#" className="flex items-center shrink-0 group" aria-label="Milky BOSS Agency Home">
           <MilkyBossLogo size="md" className="group-hover:opacity-90 transition-opacity" />
         </a>
 
         {/* Zone 2: Concise nav links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-zinc-300">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-zinc-300">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </nav>
 
         {/* Zone 3: Language Switcher & Primary Action */}
-        <div className="hidden sm:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <LanguageSwitcher />
 
           <button
@@ -60,12 +60,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           </button>
         </div>
 
-        {/* Mobile Controls (Lang Switcher + Hamburger) */}
-        <div className="flex sm:hidden items-center gap-2">
+        {/* Tablet & Mobile Controls (Lang Switcher + Hamburger) */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
           <LanguageSwitcher />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-zinc-400 hover:text-white rounded-md border border-white/10"
+            className="p-2 text-zinc-400 hover:text-white rounded-md border border-white/10 cursor-pointer"
             aria-label="Navigation umschalten"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -73,9 +73,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Tablet & Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-white/10 bg-[#0c0e15] px-4 pt-3 pb-6 space-y-4">
+        <div className="lg:hidden border-b border-white/10 bg-[#0c0e15] px-4 pt-3 pb-6 space-y-4">
           <div className="flex flex-col space-y-2.5">
             {navLinks.map((link) => (
               <a
@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 setMobileMenuOpen(false);
                 onOpenContact();
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#c81e32] rounded-md hover:bg-[#b01829] transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#c81e32] rounded-md hover:bg-[#b01829] transition-colors cursor-pointer"
             >
               <span>{dict.nav.mobile_cta}</span>
               <ArrowUpRight className="w-4 h-4" />

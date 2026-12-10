@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle, ArrowRight, MapPin, Calendar, Clock, ExternalLink, FileText, MessageCircle } from 'lucide-react';
 import { ProjectCaseStudy } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { useCms } from '../context/CmsContext';
 import { resolveAssetUrl } from '../utils/assets';
 import { buildWhatsAppInquiryUrl } from '../utils/pricing';
 import { CONTACT_PHONE } from '../data/content';
@@ -20,16 +19,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onRequestSimilar,
 }) => {
   const { language } = useLanguage();
-  const { getText } = useCms();
   if (!project) return null;
 
-  const displayTitle = getText(`project.${project.id}.title`, project.title);
-  const displayImage = getText(`project.${project.id}.image`, project.image, true);
-  const phone = getText('contact.phone', CONTACT_PHONE, true);
   const whatsappUrl = buildWhatsAppInquiryUrl({
-    phone,
+    phone: CONTACT_PHONE,
     language,
-    basePackageLabel: `${language === 'de' ? 'Ähnliches Projekt wie' : 'Similar project to'}: ${displayTitle}`,
+    basePackageLabel: `${language === 'de' ? 'Ähnliches Projekt wie' : 'Similar project to'}: ${project.title}`,
   });
 
   return (
@@ -41,7 +36,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/80"
         />
 
         {/* Modal Window */}
@@ -49,13 +44,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.25 }}
           className="relative w-full max-w-4xl bg-[#11141c] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 border-b border-white/10 bg-[#0c0e15]">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#c81e32]/20 text-[#c81e32] truncate max-w-full">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#f43f5e]/15 text-[#f43f5e] truncate max-w-full">
                 {project.categoryLabel}
               </span>
               <span className="text-xs sm:text-sm text-zinc-400 font-mono truncate hidden sm:inline">
@@ -63,6 +58,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </span>
             </div>
             <button
+              type="button"
               onClick={onClose}
               className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               aria-label="Modal schließen"
@@ -77,21 +73,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-bold font-display text-white">
-                  {displayTitle}
+                  {project.title}
                 </h3>
                 <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-zinc-400">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#c81e32]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#f43f5e]" aria-hidden="true" />
                     <span>{project.location}</span>
                   </span>
-                  <span>·</span>
+                  <span aria-hidden="true">·</span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                    <Calendar className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                     <span>{project.year}</span>
                   </span>
-                  <span>·</span>
+                  <span aria-hidden="true">·</span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                    <Clock className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                     <span>{language === 'de' ? `Umsetzung: ${project.duration}` : `Timeline: ${project.duration}`}</span>
                   </span>
                 </div>
@@ -103,11 +99,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={resolveAssetUrl(project.pdfUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`PDF Case Study: ${project.client}`}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#c81e32] to-[#e5253e] hover:from-[#b01829] hover:to-[#c81e32] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#c81e32]/30 transition-all cursor-pointer"
                   >
-                    <FileText className="w-4 h-4" />
-                    <span>{language === 'de' ? 'Original PDF Case Study' : 'Original PDF Case Study'}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <FileText className="w-4 h-4" aria-hidden="true" />
+                    <span>Original PDF Case Study</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 )}
                 {project.liveUrl && (
@@ -115,22 +112,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Live-Website öffnen: ${project.client}`}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all cursor-pointer"
                   >
-                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-white" aria-hidden="true" />
                     <span>{language === 'de' ? 'Live-Website öffnen' : 'Open Live Website'}</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}
               </div>
             </div>
 
-
             {/* Visual Media Showcase */}
             <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black aspect-[16/9] max-h-96">
               <img
-                src={resolveAssetUrl(displayImage)}
-                alt={displayTitle}
+                src={resolveAssetUrl(project.image)}
+                alt={project.title}
                 className="w-full h-full object-cover object-center"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -160,7 +157,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-5 rounded-xl bg-red-950/15 border border-red-900/30">
                 <h5 className="text-sm font-bold text-red-200 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#c81e32]" />
+                  <span className="w-2 h-2 rounded-full bg-[#f43f5e]" aria-hidden="true" />
                   {language === 'de' ? 'Ausgangslage & Herausforderung' : 'Initial Problem & Challenge'}
                 </h5>
                 <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -170,7 +167,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               <div className="p-5 rounded-xl bg-emerald-950/15 border border-emerald-900/30">
                 <h5 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                   {language === 'de' ? 'Milky BOSS Lösung & Umsetzung' : 'Milky BOSS Solution & Architecture'}
                 </h5>
                 <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -179,7 +176,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             </div>
 
-            {/* Performance Analytics Showcase (e.g. 60-Day Report Infographic) */}
+            {/* Performance Analytics Showcase */}
             {project.metricsImage && (
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
@@ -224,6 +221,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </span>
             <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
               <button
+                type="button"
                 onClick={onClose}
                 className="px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
               >
@@ -235,10 +233,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 rounded-md transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
               <button
+                type="button"
                 onClick={() => {
                   onRequestSimilar(project.title);
                   onClose();
@@ -246,7 +245,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors cursor-pointer"
               >
                 <span>{language === 'de' ? 'Ähnliches Projekt anfragen' : 'Inquire Similar Project'}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>

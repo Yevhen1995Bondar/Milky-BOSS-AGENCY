@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShoppingBag, Target, BarChart3, Bot, Check, ArrowRight, Megaphone, Share2, Compass, Camera } from 'lucide-react';
 import { ServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { EditableText } from './EditableText';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
@@ -41,28 +40,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <EditableText
-            as="div"
-            contentKey="services.tag"
-            defaultValue={dict.services_section.tag}
-            label="Тег секции услуг"
-            className="text-xs font-semibold uppercase tracking-wider text-[#c81e32]"
-          />
-          <EditableText
-            as="h2"
-            contentKey="services.heading"
-            defaultValue={dict.services_section.heading}
-            label="Заголовок секции услуг"
-            className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight"
-          />
-          <EditableText
-            as="p"
-            contentKey="services.subtext"
-            defaultValue={dict.services_section.subtext}
-            multiline
-            label="Подзаголовок секции услуг"
-            className="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed block"
-          />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#f43f5e]">
+            {dict.services_section.tag}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight">
+            {dict.services_section.heading}
+          </h2>
+          <p className="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed block">
+            {dict.services_section.subtext}
+          </p>
         </div>
 
         {/* Interactive Service Switcher & Bento Presentation */}
@@ -74,6 +60,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               return (
                 <button
                   key={service.id}
+                  type="button"
                   onClick={() => setActiveServiceId(service.id)}
                   className={`w-full text-left p-5 rounded-xl border transition-all duration-200 flex items-start gap-4 cursor-pointer relative overflow-hidden ${
                     isActive
@@ -82,7 +69,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   }`}
                 >
                   {isActive && (
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#c81e32]" />
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#f43f5e]" />
                   )}
                   <div
                     className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
@@ -99,23 +86,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                         {service.number}
                       </span>
                     </div>
-                    <EditableText
-                      as="div"
-                      contentKey={`service.${service.id}.title`}
-                      defaultValue={service.title}
-                      label={`Название услуги ${service.number}`}
+                    <div
                       className={`text-base font-semibold mt-1 transition-colors block ${
                         isActive ? 'text-white' : 'text-zinc-200'
                       }`}
-                    />
-                    <EditableText
-                      as="p"
-                      contentKey={`service.${service.id}.shortDesc`}
-                      defaultValue={service.shortDescription}
-                      multiline
-                      label={`Краткое описание услуги ${service.number}`}
-                      className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed block"
-                    />
+                    >
+                      {service.title}
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed block">
+                      {service.shortDescription}
+                    </p>
                   </div>
                 </button>
               );
@@ -130,36 +110,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
                 className="rounded-2xl border border-white/10 bg-[#11141c] p-6 sm:p-9 shadow-2xl relative min-w-0"
               >
                 {/* Metric Highlight Header */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c81e32]/10 border border-[#c81e32]/30 text-xs font-semibold text-[#ff3852] mb-6 max-w-full">
-                  <span className="shrink-0">●</span>
-                  <EditableText
-                    contentKey={`service.${activeService.id}.metrics`}
-                    defaultValue={activeService.metricsHighlight}
-                    label="Метрика услуги"
-                    className="break-words"
-                  />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f43f5e]/10 border border-[#f43f5e]/30 text-xs font-semibold text-[#f43f5e] mb-6 max-w-full">
+                  <span className="shrink-0" aria-hidden="true">●</span>
+                  <span className="break-words">{activeService.metricsHighlight}</span>
                 </div>
 
                 <div>
-                  <EditableText
-                    as="h3"
-                    contentKey={`service.${activeService.id}.title`}
-                    defaultValue={activeService.title}
-                    label={`Заголовок услуги ${activeService.number}`}
-                    className="text-2xl sm:text-3xl font-bold font-display text-white mb-4 block"
-                  />
-                  <EditableText
-                    as="p"
-                    contentKey={`service.${activeService.id}.fullDesc`}
-                    defaultValue={activeService.fullDescription}
-                    multiline
-                    label={`Полное описание услуги ${activeService.number}`}
-                    className="text-zinc-300 leading-relaxed text-base block"
-                  />
+                  <h3 className="text-2xl sm:text-3xl font-bold font-display text-white mb-4 block">
+                    {activeService.title}
+                  </h3>
+                  <p className="text-zinc-300 leading-relaxed text-base block">
+                    {activeService.fullDescription}
+                  </p>
                 </div>
 
                 {/* Deliverables */}
@@ -170,12 +136,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activeService.deliverables.map((item, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                        <Check className="w-4 h-4 text-[#c81e32] shrink-0 mt-0.5" />
-                        <EditableText
-                          contentKey={`service.${activeService.id}.deliv.${idx}`}
-                          defaultValue={item}
-                          label={`Пункт услуги ${activeService.number} #${idx + 1}`}
-                        />
+                        <Check className="w-4 h-4 text-[#f43f5e] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{item}</span>
                       </div>
                     ))}
                   </div>
@@ -200,6 +162,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => onSelectService(activeService.title)}
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-all shrink-0 whitespace-nowrap self-start sm:self-auto cursor-pointer"
                   >

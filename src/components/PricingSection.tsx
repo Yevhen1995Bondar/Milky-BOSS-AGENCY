@@ -9,9 +9,7 @@ import {
 import { Check, ArrowRight, Sliders, ShieldCheck, Info, MessageCircle, ArrowDown, Send, CheckCircle2, X } from 'lucide-react';
 import { PricingPlan, AddonServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { useCms } from '../context/CmsContext';
 import { CONTACT_PHONE } from '../data/content';
-import { EditableText } from './EditableText';
 
 interface PricingSectionProps {
   onSelectPlan: (
@@ -92,7 +90,7 @@ const CalculatorInfoButton: React.FC<CalculatorTooltipProps> = ({
           <ul className="space-y-1.5">
             {items.map((line, i) => (
               <li key={i} className="flex items-start gap-1.5 text-[11px] text-zinc-300 leading-relaxed">
-                <Check className="w-3 h-3 text-[#c81e32] shrink-0 mt-0.5" />
+                <Check className="w-3 h-3 text-[#f43f5e] shrink-0 mt-0.5" />
                 <span>{line}</span>
               </li>
             ))}
@@ -105,8 +103,7 @@ const CalculatorInfoButton: React.FC<CalculatorTooltipProps> = ({
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) => {
   const { pricingPlans, addonServices, dict, language } = useLanguage();
-  const { getText } = useCms();
-  const whatsappPhone = getText('contact.phone', CONTACT_PHONE, true);
+  const whatsappPhone = CONTACT_PHONE;
 
   // Interactive estimator state
   const [selectedService, setSelectedService] = useState<'landingpage' | 'website_ads' | 'shopify'>('website_ads');
@@ -497,7 +494,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
         <div
           role="status"
           data-testid="calculator-success-toast"
-          className="fixed top-8 left-1/2 -translate-x-1/2 z-[120] max-w-md w-[92%] sm:w-auto p-4 rounded-xl bg-[#141824]/95 backdrop-blur-xl border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-start gap-3.5"
+          className="fixed top-8 left-1/2 -translate-x-1/2 z-[120] max-w-md w-[92%] sm:w-auto p-4 rounded-xl bg-[#141824] border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-start gap-3.5"
         >
           <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/30">
             <CheckCircle2 className="w-4 h-4" />
@@ -525,28 +522,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <EditableText
-            as="div"
-            contentKey="pricing.tag"
-            defaultValue={dict.pricing.tag}
-            label="Тег секции цен"
-            className="text-xs font-semibold uppercase tracking-wider text-[#c81e32]"
-          />
-          <EditableText
-            as="h2"
-            contentKey="pricing.heading"
-            defaultValue={dict.pricing.heading}
-            label="Заголовок секции цен"
-            className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight"
-          />
-          <EditableText
-            as="p"
-            contentKey="pricing.subtext"
-            defaultValue={dict.pricing.subtext}
-            multiline
-            label="Подзаголовок секции цен"
-            className="text-zinc-400 mt-3 text-base sm:text-lg block"
-          />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#f43f5e]">
+            {dict.pricing.tag}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight">
+            {dict.pricing.heading}
+          </h2>
+          <p className="text-zinc-400 mt-3 text-base sm:text-lg block">
+            {dict.pricing.subtext}
+          </p>
         </div>
 
         {/* 3 Core Package Cards */}
@@ -579,39 +563,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <EditableText
-                      as="h3"
-                      contentKey={`pricing.plan.${plan.id}.name`}
-                      defaultValue={plan.name}
-                      label={`Название тарифа ${plan.id}`}
-                      className="text-xl font-bold font-display text-white"
-                    />
+                    <h3 className="text-xl font-bold font-display text-white">{plan.name}</h3>
                   </div>
-                  <EditableText
-                    as="p"
-                    contentKey={`pricing.plan.${plan.id}.subtitle`}
-                    defaultValue={plan.subtitle}
-                    label={`Подзаголовок тарифа ${plan.id}`}
-                    className="text-xs text-zinc-400 mt-1 block"
-                  />
+                  <p className="text-xs text-zinc-400 mt-1 block">{plan.subtitle}</p>
 
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <EditableText
-                      contentKey={`pricing.plan.${plan.id}.price`}
-                      defaultValue={plan.price}
-                      shared
-                      label={`Цена тарифа ${plan.name}`}
-                      className="text-4xl font-bold font-display text-white tabular-nums tracking-tight"
-                    />
+                    <span className="text-4xl font-bold font-display text-white tabular-nums tracking-tight">
+                      {plan.price}
+                    </span>
                     {plan.monthlyPrice ? (
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-sm font-semibold text-zinc-400">+</span>
-                        <EditableText
-                          contentKey={`pricing.plan.${plan.id}.monthlyPrice`}
-                          defaultValue={plan.monthlyPrice}
-                          label={`Ежемесячная цена тарифа ${plan.name}`}
-                          className="text-xl font-bold font-display text-[#ff4d63] tabular-nums"
-                        />
+                        <span className="text-xl font-bold font-display text-[#ff4d63] tabular-nums">
+                          {plan.monthlyPrice}
+                        </span>
                       </div>
                     ) : (
                       <span className="text-xs font-medium text-zinc-400">
@@ -620,38 +585,21 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                     )}
                   </div>
 
-                  <EditableText
-                    as="div"
-                    contentKey={`pricing.plan.${plan.id}.delivery`}
-                    defaultValue={plan.deliveryTime}
-                    label={`Срок / условия тарифа ${plan.name}`}
-                    className="mt-2 text-xs font-mono text-zinc-400"
-                  />
+                  <div className="mt-2 text-xs font-mono text-zinc-400">{plan.deliveryTime}</div>
 
                   {/* Feature Checklist */}
                   <div className="mt-8 space-y-3.5 pt-6 border-t border-white/10">
                     {plan.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                        <Check className="w-4 h-4 text-[#c81e32] shrink-0 mt-0.5" />
-                        <EditableText
-                          contentKey={`pricing.plan.${plan.id}.feat.${idx}`}
-                          defaultValue={feat}
-                          label={`Пункт тарифа ${plan.name} #${idx + 1}`}
-                        />
+                        <Check className="w-4 h-4 text-[#f43f5e] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-white/10">
-                  <EditableText
-                    as="div"
-                    contentKey={`pricing.plan.${plan.id}.suitable`}
-                    defaultValue={plan.suitableFor}
-                    multiline
-                    label={`Кому подходит тариф ${plan.name}`}
-                    className="text-[11px] text-zinc-400 mb-4 block"
-                  />
+                  <div className="text-[11px] text-zinc-400 mb-4 block">{plan.suitableFor}</div>
                   <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
                     <button
                       type="button"
@@ -707,36 +655,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                 className="p-6 sm:p-7 rounded-2xl border border-white/10 bg-[#0e1118] hover:border-white/20 transition-colors flex flex-col justify-between gap-5 h-full"
               >
                 <div>
-                  <EditableText
-                    as="span"
-                    contentKey={`pricing.addon.${addon.id}.badge`}
-                    defaultValue={addon.badge}
-                    label={`Бейдж доп-услуги ${addon.id}`}
-                    className="text-[10px] font-mono uppercase tracking-wider text-[#c81e32] font-semibold block"
-                  />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#f43f5e] font-semibold block">
+                    {addon.badge}
+                  </span>
                   <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
-                    <EditableText
-                      as="h4"
-                      contentKey={`pricing.addon.${addon.id}.name`}
-                      defaultValue={addon.name}
-                      label={`Название доп-услуги ${addon.id}`}
-                      className="text-lg font-bold text-white font-display"
-                    />
-                    <EditableText
-                      contentKey={`pricing.addon.${addon.id}.price`}
-                      defaultValue={addon.price}
-                      label={`Цена доп-услуги ${addon.name}`}
-                      className="text-sm font-bold text-white font-mono whitespace-nowrap"
-                    />
+                    <h4 className="text-lg font-bold text-white font-display">{addon.name}</h4>
+                    <span className="text-sm font-bold text-white font-mono whitespace-nowrap">{addon.price}</span>
                   </div>
-                  <EditableText
-                    as="p"
-                    contentKey={`pricing.addon.${addon.id}.desc`}
-                    defaultValue={addon.description}
-                    multiline
-                    label={`Описание доп-услуги ${addon.id}`}
-                    className="text-xs sm:text-[13px] text-zinc-400 mt-2.5 leading-relaxed block"
-                  />
+                  <p className="text-xs sm:text-[13px] text-zinc-400 mt-2.5 leading-relaxed block">
+                    {addon.description}
+                  </p>
                 </div>
 
                 <div className="pt-4 border-t border-white/5 flex flex-wrap items-center justify-end gap-2.5">
@@ -775,7 +703,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
         <div ref={calculatorRef} className="mt-16 rounded-2xl border border-white/10 bg-[#11141c] p-5 sm:p-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#c81e32]/20 text-[#c81e32] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#c81e32]/20 text-[#f43f5e] flex items-center justify-center shrink-0">
                 <Sliders className="w-5 h-5" />
               </div>
               <div>
@@ -1216,14 +1144,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
 
         {/* Bottom Pricing Footnote */}
         <div className="mt-10 pt-6 border-t border-white/5 max-w-4xl mx-auto text-center">
-          <EditableText
-            as="p"
-            contentKey="pricing.footnote"
-            defaultValue={dict.pricing.footnote}
-            multiline
-            label="Сноска секции цен"
-            className="text-xs text-zinc-400 leading-relaxed block"
-          />
+          <p className="text-xs text-zinc-400 leading-relaxed block">{dict.pricing.footnote}</p>
         </div>
       </div>
     </section>

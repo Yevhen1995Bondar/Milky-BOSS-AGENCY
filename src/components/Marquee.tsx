@@ -19,7 +19,7 @@ export const Marquee: React.FC = () => {
         {[...items, ...items, ...items].map((text, idx) => (
           <div key={idx} className="flex items-center space-x-8">
             <span className="hover:text-white transition-colors">{text}</span>
-            <span className="text-[#c81e32]">◆</span>
+            <span className="text-[#f43f5e]" aria-hidden="true">◆</span>
           </div>
         ))}
       </div>

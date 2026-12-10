@@ -3,7 +3,6 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { MilkyBossLogo } from './MilkyBossLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
-import { useFirebase } from '../context/FirebaseContext';
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -12,7 +11,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { dict } = useLanguage();
-  const { isAdmin } = useFirebase();
 
   const navLinks = [
     { label: dict.nav.services, href: '#services' },
@@ -23,11 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   ];
 
   return (
-    <header
-      className={`sticky z-50 w-full backdrop-blur-md bg-[#090a0f]/90 border-b border-white/10 transition-colors ${
-        isAdmin ? 'top-[45px]' : 'top-0'
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full bg-[#090a0f]/95 border-b border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Zone 1: Milky BOSS Agency Wordmark & Emblem */}
         <a href="#" className="flex items-center shrink-0 group" aria-label="Milky BOSS Agency Home">
@@ -40,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-white transition-colors relative py-1 hover:underline underline-offset-8 decoration-[#c81e32] whitespace-nowrap shrink-0"
+              className="hover:text-white transition-colors relative py-1 hover:underline underline-offset-8 decoration-[#f43f5e] whitespace-nowrap shrink-0"
             >
               {link.label}
             </a>
@@ -52,8 +46,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           <LanguageSwitcher />
 
           <button
+            type="button"
             onClick={onOpenContact}
-            className="inline-flex items-center gap-2 px-4.5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-all duration-200 shadow-sm hover:shadow-[#c81e32]/25 hover:shadow-lg whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4.5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>{dict.nav.cta_button}</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -64,8 +59,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         <div className="flex lg:hidden items-center gap-2 shrink-0">
           <LanguageSwitcher />
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-zinc-400 hover:text-white rounded-md border border-white/10 cursor-pointer"
+            className="p-2 text-zinc-300 hover:text-white rounded-md border border-white/10 cursor-pointer"
             aria-label="Navigation umschalten"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -91,6 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
           <div className="pt-2 space-y-2.5">
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenContact();

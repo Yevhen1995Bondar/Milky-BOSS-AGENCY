@@ -2,14 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import { ChevronLeft, ChevronRight, Star, Quote, Pause, Play, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { EditableText } from './EditableText';
 
 export const TestimonialsSection: React.FC = () => {
   const { testimonials, dict, language } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [direction, setDirection] = useState<number>(1);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const total = testimonials.length;
 
@@ -28,7 +27,6 @@ export const TestimonialsSection: React.FC = () => {
     setCurrentIndex(idx);
   };
 
-  // Auto-play timer
   useEffect(() => {
     if (isPaused) return;
 
@@ -46,21 +44,21 @@ export const TestimonialsSection: React.FC = () => {
 
   const variants: Variants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 50 : -50,
+      x: dir > 0 ? 40 : -40,
       opacity: 0,
     }),
     center: {
       x: 0,
       opacity: 1,
       transition: {
-        duration: 0.45,
+        duration: 0.35,
       },
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -50 : 50,
+      x: dir > 0 ? -40 : 40,
       opacity: 0,
       transition: {
-        duration: 0.3,
+        duration: 0.25,
       },
     }),
   };
@@ -72,60 +70,50 @@ export const TestimonialsSection: React.FC = () => {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background ambient lighting */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-[#c81e32]/10 blur-[130px] rounded-full pointer-events-none" />
+      {/* Lightweight CSS radial lighting */}
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(200, 30, 50, 0.12) 0%, rgba(9, 10, 15, 0) 70%)',
+        }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <EditableText
-            as="div"
-            contentKey="testimonials.tag"
-            defaultValue={dict.testimonials.tag}
-            label="Тег отзывов"
-            className="text-xs font-semibold uppercase tracking-wider text-[#c81e32]"
-          />
-          <EditableText
-            as="h2"
-            contentKey="testimonials.heading"
-            defaultValue={dict.testimonials.heading}
-            label="Заголовок отзывов"
-            className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight"
-          />
-          <EditableText
-            as="p"
-            contentKey="testimonials.subtext"
-            defaultValue={dict.testimonials.subtext}
-            multiline
-            label="Подзаголовок отзывов"
-            className="text-zinc-400 mt-3 text-base block"
-          />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#f43f5e]">
+            {dict.testimonials.tag}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight">
+            {dict.testimonials.heading}
+          </h2>
+          <p className="text-zinc-400 mt-3 text-base block">
+            {dict.testimonials.subtext}
+          </p>
         </div>
 
         {/* Testimonial Slider Card */}
         <div className="mt-12 relative">
-          <div className="rounded-2xl border border-white/10 bg-[#11141c]/95 backdrop-blur-xl p-8 sm:p-12 shadow-2xl relative min-h-[340px] flex flex-col justify-between">
+          <div className="rounded-2xl border border-white/10 bg-[#11141c] p-8 sm:p-12 shadow-2xl relative min-h-[340px] flex flex-col justify-between">
             {/* Top decorative quote icon & rating stars */}
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#c81e32]/15 text-[#c81e32] flex items-center justify-center">
-                  <Quote className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-lg bg-[#f43f5e]/15 text-[#f43f5e] flex items-center justify-center">
+                  <Quote className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center gap-1 text-amber-400" aria-label={`${current.rating || 5} von 5 Sternen`}>
                   {[...Array(current.rating || 5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" aria-hidden="true" />
                   ))}
                 </div>
               </div>
 
               {/* Metric tag */}
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold font-mono">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <EditableText
-                  contentKey={`testimonial.${current.id}.metric`}
-                  defaultValue={current.metricsResult}
-                  label="Метрика отзыва"
-                />
+                <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{current.metricsResult}</span>
               </div>
             </div>
 
@@ -142,50 +130,24 @@ export const TestimonialsSection: React.FC = () => {
                   className="w-full space-y-4"
                 >
                   <p className="text-lg sm:text-xl md:text-2xl font-medium text-zinc-100 leading-relaxed font-display">
-                    &bdquo;
-                    <EditableText
-                      contentKey={`testimonial.${current.id}.quote`}
-                      defaultValue={current.quote}
-                      multiline
-                      label="Текст отзыва"
-                    />
-                    &ldquo;
+                    &bdquo;{current.quote}&ldquo;
                   </p>
 
                   <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/5">
                     <div>
-                      <EditableText
-                        as="div"
-                        contentKey={`testimonial.${current.id}.name`}
-                        defaultValue={current.name}
-                        shared
-                        label="Имя автора отзыва"
-                        className="text-base font-bold text-white font-display"
-                      />
+                      <div className="text-base font-bold text-white font-display">
+                        {current.name}
+                      </div>
                       <div className="text-xs text-zinc-400">
-                        <EditableText
-                          contentKey={`testimonial.${current.id}.role`}
-                          defaultValue={current.role}
-                          label="Должность автора"
-                        />{' '}
-                        ·{' '}
-                        <EditableText
-                          contentKey={`testimonial.${current.id}.company`}
-                          defaultValue={current.company}
-                          shared
-                          label="Компания автора"
-                          className="text-zinc-200"
-                        />
+                        <span>{current.role}</span>{' '}
+                        <span aria-hidden="true">·</span>{' '}
+                        <span className="text-zinc-200">{current.company}</span>
                       </div>
                     </div>
 
-                    <EditableText
-                      as="div"
-                      contentKey={`testimonial.${current.id}.projectType`}
-                      defaultValue={current.projectType}
-                      label="Тип проекта в отзыве"
-                      className="text-xs font-mono text-[#c81e32] font-semibold bg-[#c81e32]/10 px-2.5 py-1 rounded-md self-start sm:self-auto"
-                    />
+                    <div className="text-xs font-mono text-[#f43f5e] font-semibold bg-[#f43f5e]/10 px-2.5 py-1 rounded-md self-start sm:self-auto">
+                      {current.projectType}
+                    </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -193,34 +155,45 @@ export const TestimonialsSection: React.FC = () => {
 
             {/* Slider Bottom Navigation Bar */}
             <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-              {/* Pagination Dots */}
-              <div className="flex items-center gap-2">
-                {testimonials.map((t, idx) => (
-                  <button
-                    key={t.id}
-                    onClick={() => goToSlide(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      currentIndex === idx
-                        ? 'w-7 bg-[#c81e32]'
-                        : 'w-2 bg-white/20 hover:bg-white/40'
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
+              {/* Accessible Pagination Dots: >=24x24px touch target (p-2) and compositor-only transform/opacity */}
+              <div className="flex items-center gap-1">
+                {testimonials.map((t, idx) => {
+                  const isActive = currentIndex === idx;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => goToSlide(idx)}
+                      className="p-2 flex items-center justify-center min-w-[28px] min-h-[28px] rounded-full cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f43f5e]"
+                      aria-label={`Go to slide ${idx + 1}`}
+                      aria-current={isActive ? 'true' : undefined}
+                    >
+                      <span className="relative block w-6 h-2 rounded-full bg-white/20 overflow-hidden group-hover:bg-white/35 transition-opacity">
+                        <span
+                          className={`absolute inset-0 rounded-full bg-[#f43f5e] origin-left transition-[transform,opacity] duration-300 ${
+                            isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Prev / Next & Pause Controls */}
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setIsPaused(!isPaused)}
                   className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer mr-1"
                   aria-label={isPaused ? dict.testimonials.autoplay : dict.testimonials.paused}
                   title={isPaused ? dict.testimonials.autoplay : dict.testimonials.paused}
                 >
-                  {isPaused ? <Play className="w-4 h-4 text-[#c81e32]" /> : <Pause className="w-4 h-4" />}
+                  {isPaused ? <Play className="w-4 h-4 text-[#f43f5e]" /> : <Pause className="w-4 h-4" />}
                 </button>
 
                 <button
+                  type="button"
                   onClick={prevSlide}
                   className="p-2 text-zinc-300 hover:text-white rounded-lg border border-white/10 hover:border-white/20 hover:bg-white/5 transition-colors cursor-pointer"
                   aria-label="Previous"
@@ -229,6 +202,7 @@ export const TestimonialsSection: React.FC = () => {
                 </button>
 
                 <button
+                  type="button"
                   onClick={nextSlide}
                   className="p-2 text-zinc-300 hover:text-white rounded-lg border border-white/10 hover:border-white/20 hover:bg-white/5 transition-colors cursor-pointer"
                   aria-label="Next"

@@ -1,21 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   validateContactForm,
   buildWhatsAppInquiryUrl,
   submitLeadToWebhook,
   inferPackageTotalEur,
 } from '../utils/pricing';
-import { buildSanitizedLeadPayload } from '../utils/cmsUtils';
 import { ContactFormData, FormErrors } from '../types';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../data/content';
 import { Mail, Phone, MapPin, Send, Clock, ShieldCheck, X, AlertCircle, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useFirebase } from '../context/FirebaseContext';
-import { useCms } from '../context/CmsContext';
-import { EditableText } from './EditableText';
-import { db, handleFirestoreError, OperationType } from '../firebase';
 
 interface ContactSectionProps {
   prefilledService?: string;
@@ -33,12 +27,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   prefilledTotal,
 }) => {
   const { dict, language } = useLanguage();
-  const { user } = useFirebase();
-  const { getText } = useCms();
   const c = dict.contact;
 
-  const email = getText('contact.email', CONTACT_EMAIL, true);
-  const phone = getText('contact.phone', CONTACT_PHONE, true);
+  const email = CONTACT_EMAIL;
+  const phone = CONTACT_PHONE;
   const cleanPhoneHref = phone.replace(/[^\d+]/g, '');
   const whatsappNumber = cleanPhoneHref.replace(/^\+/, '');
 
@@ -56,7 +48,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [referenceId, setReferenceId] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [showToast, setShowToast] = useState<boolean>(false);
@@ -118,9 +109,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSubmitError(null);
     setIsSubmitting(true);
 
-    const leadRef = doc(collection(db, 'leads'));
-    const path = `leads/${leadRef.id}`;
-
     const contactSummary = [
       formData.email.trim(),
       formData.phone.trim(),
@@ -148,42 +136,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         : inferPackageTotalEur(formData.service, formData.budget);
 
     try {
-      const payload = buildSanitizedLeadPayload(formData, language, user?.uid);
-      const [webhookResult, firestoreResult] = await Promise.allSettled([
-        submitLeadToWebhook({
-          name: formData.name.trim(),
-          contact: contactSummary,
-          package: formData.service,
-          addons: resolvedAddons,
-          total: resolvedTotal,
-          budget: formData.budget,
-          timeline: formData.timeline,
-          message: formData.message.trim(),
-          source: 'contact_form',
-        }),
-        setDoc(leadRef, {
-          ...payload,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        }),
-      ]);
-
-      if (firestoreResult.status === 'fulfilled') {
-        setReferenceId(leadRef.id);
-      } else {
-        try {
-          handleFirestoreError(firestoreResult.reason, OperationType.CREATE, path);
-        } catch {
-          // Structured context logged via handleFirestoreError
-        }
-      }
-
-      if (webhookResult.status === 'fulfilled' || firestoreResult.status === 'fulfilled') {
-        setIsSuccess(true);
-        setShowToast(true);
-      } else {
-        setSubmitError(c.submit_error);
-      }
+      await submitLeadToWebhook({
+        name: formData.name.trim(),
+        contact: contactSummary,
+        package: formData.service,
+        addons: resolvedAddons,
+        total: resolvedTotal,
+        budget: formData.budget,
+        timeline: formData.timeline,
+        message: formData.message.trim(),
+        source: 'contact_form',
+      });
+      setIsSuccess(true);
+      setShowToast(true);
     } catch {
       setSubmitError(c.submit_error);
     } finally {
@@ -201,7 +166,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -30, scale: 0.9 }}
             transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-            className="fixed top-8 left-1/2 -translate-x-1/2 z-[120] max-w-md w-[92%] sm:w-auto p-4 rounded-xl bg-[#141824]/95 backdrop-blur-xl border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-start gap-3.5 pointer-events-auto"
+            className="fixed top-8 left-1/2 -translate-x-1/2 z-[120] max-w-md w-[92%] sm:w-auto p-4 rounded-xl bg-[#141824] border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-start gap-3.5 pointer-events-auto"
             data-testid="success-toast"
           >
             {/* Animated Check Icon */}
@@ -248,28 +213,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           {/* Left Column: Direct Info & Trust in Cologne */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <EditableText
-                as="div"
-                contentKey="contact.tag"
-                defaultValue={c.tag}
-                label="Тег контактов"
-                className="text-xs font-semibold uppercase tracking-wider text-[#c81e32]"
-              />
-              <EditableText
-                as="h2"
-                contentKey="contact.heading"
-                defaultValue={c.heading}
-                label="Заголовок контактов"
-                className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight"
-              />
-              <EditableText
-                as="p"
-                contentKey="contact.subtext"
-                defaultValue={c.subtext}
-                multiline
-                label="Описание контактов"
-                className="text-zinc-400 mt-4 text-base leading-relaxed"
-              />
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#f43f5e]">
+                {c.tag}
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-2 tracking-tight">
+                {c.heading}
+              </h2>
+              <p className="text-zinc-400 mt-4 text-base leading-relaxed">
+                {c.subtext}
+              </p>
             </div>
 
             {/* Direct Contact Cards */}
@@ -278,19 +230,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={`mailto:${email}`}
                 className="flex items-center gap-4 p-4 rounded-xl bg-[#11141c] border border-white/10 hover:border-[#c81e32]/40 transition-colors group"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#c81e32]/10 text-[#c81e32] flex items-center justify-center shrink-0 group-hover:bg-[#c81e32] group-hover:text-white transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-[#c81e32]/15 text-[#f43f5e] flex items-center justify-center shrink-0 group-hover:bg-[#c81e32] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs text-zinc-400">{c.email_direct}</div>
-                  <div className="text-sm font-semibold text-white truncate">
-                    <EditableText
-                      contentKey="contact.email"
-                      defaultValue={CONTACT_EMAIL}
-                      shared
-                      label="Email агентства"
-                    />
-                  </div>
+                  <div className="text-sm font-semibold text-white truncate">{email}</div>
                 </div>
               </a>
 
@@ -304,14 +249,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs text-zinc-400">{c.phone_direct}</div>
-                    <div className="text-sm font-semibold text-white truncate">
-                      <EditableText
-                        contentKey="contact.phone"
-                        defaultValue={CONTACT_PHONE}
-                        shared
-                        label="Телефон агентства"
-                      />
-                    </div>
+                    <div className="text-sm font-semibold text-white truncate">{phone}</div>
                   </div>
                 </a>
                 <a
@@ -332,14 +270,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-white">{c.location_direct}</div>
-                  <div className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                    <EditableText
-                      contentKey="contact.serviceArea"
-                      defaultValue={c.location_value}
-                      multiline
-                      label="Зона обслуживания"
-                    />
-                  </div>
+                  <div className="text-xs text-zinc-400 mt-1 leading-relaxed">{c.location_value}</div>
                 </div>
               </div>
             </div>
@@ -412,9 +343,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
 
                   <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 max-w-md mx-auto text-left text-xs text-zinc-400 space-y-1">
-                    {referenceId && (
-                      <div><span className="text-zinc-200">{c.reference_id}</span> <span className="font-mono text-emerald-400">{referenceId}</span></div>
-                    )}
                     <div><span className="text-zinc-200">{language === 'de' ? 'Name:' : 'Name:'}</span> {formData.name}</div>
                     <div><span className="text-zinc-200">{language === 'de' ? 'E-Mail:' : 'Email:'}</span> {formData.email}</div>
                     {formData.phone && <div><span className="text-zinc-200">{language === 'de' ? 'Telefon:' : 'Phone:'}</span> {formData.phone}</div>}
@@ -436,7 +364,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       type="button"
                       onClick={() => {
                         setIsSuccess(false);
-                        setReferenceId('');
                         setFormData({
                           service: 'High-Converting Websites & Landingpages',
                           budget: '500 € – 1.500 €',

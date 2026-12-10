@@ -42,6 +42,7 @@ export interface ProjectCaseStudy {
   liveUrl?: string;
   pdfUrl?: string;
   metricsImage?: string;
+  hoverMetric?: string;
 }
 
 

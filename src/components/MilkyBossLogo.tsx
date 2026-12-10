@@ -28,20 +28,23 @@ export const MilkyBossLogo: React.FC<MilkyBossLogoProps> = ({
     xl: { title: 'text-4xl sm:text-5xl', badge: 'text-sm' },
   };
 
-  // Serve logo emblem at 308x168 display resolution (1x + 2x srcSet) with explicit dimensions
+  // Serve logo emblem responsively (160w/308w/616w) with explicit dimensions & sizes
   const renderResponsiveEmblem = (customClass: string) => (
     <picture className="inline-flex items-center shrink-0">
       <source
         type="image/avif"
-        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-1x.avif')} 1x, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.avif')} 2x`}
+        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-160.avif')} 160w, ${resolveAssetUrl('/assets/milkyboss-emblem-1x.avif')} 308w, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.avif')} 616w`}
+        sizes="(max-width: 640px) 160px, 308px"
       />
       <source
         type="image/webp"
-        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-1x.webp')} 1x, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.webp')} 2x`}
+        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-160.webp')} 160w, ${resolveAssetUrl('/assets/milkyboss-emblem-1x.webp')} 308w, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.webp')} 616w`}
+        sizes="(max-width: 640px) 160px, 308px"
       />
       <img
         src={resolveAssetUrl('/assets/milkyboss-emblem-1x.webp')}
-        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-1x.webp')} 1x, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.webp')} 2x`}
+        srcSet={`${resolveAssetUrl('/assets/milkyboss-emblem-160.webp')} 160w, ${resolveAssetUrl('/assets/milkyboss-emblem-1x.webp')} 308w, ${resolveAssetUrl('/assets/milkyboss-emblem-2x.webp')} 616w`}
+        sizes="(max-width: 640px) 160px, 308px"
         alt="Milky BOSS Agency Emblem"
         width={308}
         height={168}

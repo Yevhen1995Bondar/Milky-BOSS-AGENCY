@@ -21,6 +21,31 @@ export interface ServiceItem {
   idealFor: string;
 }
 
+export interface CaseStudyKpiCard {
+  label: string;
+  value: string;
+  detail?: string;
+}
+
+export interface CaseStudyPillar {
+  title: string;
+  desc: string;
+}
+
+export interface CaseStudyPresentation {
+  headerSubtitle?: string;
+  kpiCards: CaseStudyKpiCard[];
+  auditTitle: string;
+  auditPoints: string[];
+  strategyTitle: string;
+  strategyPillars: CaseStudyPillar[];
+  resultsTitle: string;
+  resultsSummary: string;
+  recommendations: string[];
+  ctaLabel: string;
+  ctaServiceTitle: string;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   title: string;
@@ -40,9 +65,9 @@ export interface ProjectCaseStudy {
   duration: string;
   year: string;
   liveUrl?: string;
-  pdfUrl?: string;
   metricsImage?: string;
   hoverMetric?: string;
+  caseStudyPresentation?: CaseStudyPresentation;
 }
 
 

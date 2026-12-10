@@ -62,7 +62,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   key={service.id}
                   type="button"
                   onClick={() => setActiveServiceId(service.id)}
-                  className={`w-full text-left p-5 rounded-xl border transition-all duration-200 flex items-start gap-4 cursor-pointer relative overflow-hidden ${
+                  className={`w-full text-left p-5 rounded-xl border transition-colors duration-200 flex items-start gap-4 cursor-pointer relative overflow-hidden ${
                     isActive
                       ? 'bg-white/[0.07] border-[#c81e32] shadow-lg shadow-[#c81e32]/10'
                       : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10'
@@ -164,7 +164,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   <button
                     type="button"
                     onClick={() => onSelectService(activeService.title)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-all shrink-0 whitespace-nowrap self-start sm:self-auto cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors shrink-0 whitespace-nowrap self-start sm:self-auto cursor-pointer"
                   >
                     <span>{dict.services_section.details_cta}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />

@@ -96,17 +96,17 @@ export const PROJECTS: ProjectCaseStudy[] = [
     id: 'caramel-beauty-space',
     title: 'Caramel Beauty Space — Social Media Strategy & Analytics',
     client: 'Caramel Beauty Space',
-    location: 'Duisburg, Deutschland',
+    location: 'Duisburg',
     category: 'smm',
     categoryLabel: 'SMM Strategy & Analytics',
     image: '/assets/projects/caramel-beauty-space.jpg',
-    pdfUrl: '/assets/aistudio/Portfolio_Case_Caramel_Beauty_99cfa625.pdf',
     metricsImage: '/assets/projects/caramel-beauty-metrics.jpg',
+    hoverMetric: '+27.000 Reichweite · Customer Journey Funnel',
     overview: 'Strategische Social-Media-Bestandsaufnahme und datenbasierte Analytics für ein lokales Beauty-Unternehmen in Duisburg: Entwicklung einer Customer-Journey-Content-Architektur (Aufmerksamkeit, Interesse, Vertrauen, Handlung) und Ableitung konkreter KPI-Entscheidungen.',
     challenge: 'Eine klare, wiedererkennbare Präsenz entwickeln, relevante Inhalte auffindbar machen und wiederkehrende Community-Interaktion fördern. Bewusst abgegrenzt: Ziel war die Reichweiten- und Wahrnehmungs-Systematisierung (nicht operativer Kundenservice oder Abverkauf).',
     solution: 'Entwicklung eines strukturierten Content-Systems (Beauty-Ergebnisse, Expertinnenwissen, Salon-Persönlichkeit, FAQs, Angebote) entlang der 4 Customer-Journey-Phasen. Analyse von 14 veröffentlichten Reels mit 27.000 Aufrufen und Definition valider Hypothesen für nachhaltige Reichweite.',
     results: [
-      { label: 'Reels-Aufrufe (60 Tage)', value: '27.000' },
+      { label: 'Reels-Aufrufe (60 Tage)', value: '+27.000' },
       { label: 'Ø Aufrufe pro Reel', value: '1.929' },
       { label: 'Unique Zuschauer', value: '5.200' },
       { label: 'Reels Interaktionen', value: '1.486+' },
@@ -114,6 +114,61 @@ export const PROJECTS: ProjectCaseStudy[] = [
     techStack: ['SMM Strategy & Analytics', 'Customer Journey Mapping', 'Content-Architektur', 'KPI-Auswertung & Muster', 'Reels Strategy'],
     duration: '60 Tage (03.09. – 02.11.2026)',
     year: '2026',
+    caseStudyPresentation: {
+      headerSubtitle: 'Caramel Beauty Space · Duisburg',
+      kpiCards: [
+        {
+          label: 'Reels-Aufrufe (60 Tage)',
+          value: '+27.000 Reichweite',
+          detail: 'Ø 1.929 Aufrufe je Reel über 14 Reels',
+        },
+        {
+          label: 'Regionale Reichweite',
+          value: 'Lokale Sichtbarkeit',
+          detail: '5.200 Unique Zuschauer aus Duisburg & Umgebung',
+        },
+        {
+          label: 'Content-Systematik',
+          value: 'Customer Journey Funnel',
+          detail: '4 Phasen · 1.486+ Interaktionen ohne Streuverlust',
+        },
+      ],
+      auditTitle: 'Ausgangslage',
+      auditPoints: [
+        'Fehlende inhaltliche Struktur: Posts entstanden situativ ohne erkennbare Verbindung zur lokalen Markenwahrnehmung in Duisburg.',
+        'Ungleichmäßige Auffindbarkeit neuer Behandlungen (Sugaring, Russische Maniküre, Brows & Lashes) bei Neukundinnen.',
+        'Klare Zielabgrenzung im Audit: Fokus auf organische Reichweiten-Systematisierung und Vertrauen statt blindem Sales-Push.',
+      ],
+      strategyTitle: 'Strategie & Content-Säulen',
+      strategyPillars: [
+        {
+          title: '1. Aufmerksamkeit (Discovery)',
+          desc: 'Kurze, kontrastreiche Vorher-Nachher-Reels & visuelle Studio-Hooks für lokale Erstkontakte in Duisburg.',
+        },
+        {
+          title: '2. Interesse (Education)',
+          desc: 'Expertinnenwissen zu Hautschonung, Hygiene-Standards und Behandlungsabläufen als speicherbare Guides.',
+        },
+        {
+          title: '3. Vertrauen (Authentizität)',
+          desc: 'Einblicke in Team-Persönlichkeit, echte Kundenstimmen und den Wohlfühl-Charakter des Salons.',
+        },
+        {
+          title: '4. Handlung (Conversion)',
+          desc: 'Klar strukturierte Angebots-Stories, FAQ-Beiträge und direkte Verlinkung auf Termin- & WhatsApp-Anfrage.',
+        },
+      ],
+      resultsTitle: 'Ergebnisse & Empfehlungen',
+      resultsSummary:
+        'Innerhalb von 60 Tagen erzielten 14 strategisch strukturierte Reels über 27.000 Aufrufe (Ø 1.929 pro Reel), 5.200 Unique Viewer und 1.486+ direkte Interaktionen bei stetig wachsender lokaler Markenbekanntheit.',
+      recommendations: [
+        'Gewinner-Formate (Vorher-Nachher & Studio-Einblicke mit >2.000 Views) 2× wöchentlich als feste Reels-Serie skalieren.',
+        'Lokale Meta Ads im 5–8 km Radius um Duisburg auf die stärksten Vertrauens-Reels schalten, um Termin-Anfragen direkt zu verdoppeln.',
+        'Highlights für Preise, Standort Moerserstr. 297 und FAQ permanent im Profil verankern.',
+      ],
+      ctaLabel: 'Ähnlichen SMM-Audit anfragen',
+      ctaServiceTitle: 'Social Media Strategie & 30-Tage-Plan',
+    },
   },
   {
     id: 'cafe-kundera',
@@ -123,8 +178,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'smm',
     categoryLabel: 'Local Awareness & Event Marketing',
     image: '/assets/projects/cafe-kundera.jpg',
-    pdfUrl: '/assets/aistudio/Cafe__Kundera___SMM_Portfolio_Case_V2_Local_Awareness___Events_71dd2728.pdf',
     metricsImage: '/assets/projects/cafe-kundera-metrics.jpg',
+    hoverMetric: '42,2× Reichweite · 95.136 Reach',
     overview: 'Lokale Markenbekanntheit und Event-Marketing für Café Kundera in Köln-Riehl: Anpassung der Social-Media-Strategie an das reale Offline-Geschäftsmodell (keine Website, keine Online-Reservierung) zur gezielten Bewerbung des 1. Jubiläums und Etablierung als lokaler Treffpunkt.',
     challenge: 'Keine eigene Website und keine Online-Reservierung — der gesamte Markenkontakt fand vor Ort oder auf Social Media statt. Ziel: maximale lokale Bekanntheit im Kölner Norden (Radius 2–4 km) aufbauen, um neue Gäste für Aktionen und Events zu gewinnen.',
     solution: 'Editorial Approach basierend auf sizilianischem Lebensgefühl (Kaffee, Wein, Atmosphäre, Kölner Alltag). Das 1. Jubiläum (20. Juni 2025) diente als Awareness-Anker. Gezielte Meta Ads mit A/B-Tests bei nur ca. 375 € Werbebudget generierten über 236k Aufrufe und 95k Reichweite.',
@@ -137,6 +192,61 @@ export const PROJECTS: ProjectCaseStudy[] = [
     techStack: ['Local Radius Meta Ads (2-4km)', 'Event Marketing (1. Jubiläum)', 'Editorial Storytelling', 'Community Management', 'Performance Analytics'],
     duration: 'April – Juli 2025',
     year: '2025',
+    caseStudyPresentation: {
+      headerSubtitle: 'Café & Weinbar Kundera · Köln-Riehl',
+      kpiCards: [
+        {
+          label: 'Reichweiten-Steigerung',
+          value: '42,2× (95.136)',
+          detail: '236.738 Gesamt-Aufrufe bei nur ~375 € Budget',
+        },
+        {
+          label: 'Hyper-Lokaler Fokus',
+          value: '75,8% Köln',
+          detail: 'Präzises 2–4 km Umkreis-Targeting in Köln-Riehl',
+        },
+        {
+          label: 'Community-Resonanz',
+          value: '11,0× Interaktionen',
+          detail: '1.331+ aktive Reaktionen, Saves & Shares',
+        },
+      ],
+      auditTitle: 'Ausgangslage',
+      auditPoints: [
+        'Reines Offline-Geschäftsmodell ohne Website oder Online-Reservierung — Instagram fungierte als einziger digitaler Touchpoint.',
+        'Wunsch nach spürbar höherer Sichtbarkeit im unmittelbaren Kiez (Köln-Riehl / Nippes) vor dem 1. Jubiläum.',
+        'Begrenztes Werbebudget (~375 €), das maximale lokale Streueffizienz ohne Verlust an Stammgast-Authentizität erforderte.',
+      ],
+      strategyTitle: 'Strategie & Content-Säulen',
+      strategyPillars: [
+        {
+          title: '1. Editorial Storytelling',
+          desc: 'Sizilianisches Lebensgefühl zwischen Espresso am Morgen, Naturwein am Abend und echtem Veedels-Alltag.',
+        },
+        {
+          title: '2. Event-Anker: 1. Jubiläum',
+          desc: 'Gezielte Countdown-Kommunikation rund um den 20. Juni 2025 als emotionaler Besuchsimpuls für Erstbesucher.',
+        },
+        {
+          title: '3. Hyper-Local Meta Ads',
+          desc: 'A/B-getestete Reels & Story-Ads im 2–4 km Umkreis um Köln-Riehl mit klarem Standort- und Event-Callout.',
+        },
+        {
+          title: '4. Community-Dialog',
+          desc: 'Schnelle Interaktion mit Nachbarschafts-Kommentaren und Reposts von Gäste-Momenten für organischen Schneeballeffekt.',
+        },
+      ],
+      resultsTitle: 'Ergebnisse & Empfehlungen',
+      resultsSummary:
+        'Die Reichweite vervielfachte sich um den Faktor 42,2× auf 95.136 erreichte Personen (236.738 Aufrufe) bei einer nachgewiesenen Kölner Zielgruppenquote von 75,8 % und vollem Haus zum Jubiläum.',
+      recommendations: [
+        'Saisonale Mikro-Events (Weinabende, Sommer-Specials) monatlich nach dem bewährten A/B-Ad-Muster bewerben.',
+        'One-Page-Landingpage mit Öffnungszeiten, Speisekarte & Google-Maps-Route ergänzen, um Suchanfragen zusätzlich abzufangen.',
+        'Stärkste atmosphärische Reels dauerhaft als lokale Evergreen-Kampagne mit Minimalbudget weiterführen.',
+      ],
+      ctaLabel: 'Ähnliche lokale Kampagne anfragen',
+      ctaServiceTitle: 'Social Media Strategie & 30-Tage-Plan',
+    },
   },
   {
     id: 'anastasiia-pmu-art',
@@ -146,8 +256,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'smm',
     categoryLabel: 'SMM Strategy & Business Goals',
     image: '/assets/projects/anastasiia-pmu-art.jpg',
-    pdfUrl: '/assets/aistudio/ANASTASIIA_PMU___SMM_STRATEGY_CASE_2026_updated_100_followers_2eb4affe.pdf',
     metricsImage: '/assets/projects/anastasiia-pmu-metrics.jpg',
+    hoverMetric: '+191% Umsatz · 7,21% CTR',
     overview: 'Founder-led Marketing und Business-Aufbau für eine neue lokale Beauty-Marke: Wie durch eine 4-stufige Content-Strategie (Discovery, Educate, Prove, Convert) und Meta Ads innerhalb von 3 Monaten die Studiomiete von 500 € nachhaltig gedeckt und verdoppelt wurde.',
     challenge: 'Konkrete Business-Frage: "Wie kann eine neue lokale Beauty-Marke in 3 Monaten genug Nachfrage aufbauen, um die 500 € Studiomiete zu tragen?" Hürden: 0 Bekanntheit, Risiko-Gefühl der Kundinnen vor permanenten Eingriffen und fehlender Social Proof.',
     solution: 'Positionierung "Natürlich. Präzise. Ohne Tattoo-Effekt." mit 4 Zielgruppen-Segmenten (First PMU, Old PMU, Natural, Repeat). 294 Stories & 48 Posts/Reels. Humor-Reel mit 22,1K Views als Discovery-Treiber, 7,21% CTR bei Meta Ads und Aufbau von 50 Folgebesuchen (49,5% Retention).',
@@ -160,6 +270,61 @@ export const PROJECTS: ProjectCaseStudy[] = [
     techStack: ['Founder-Led SMM Strategy', '4-Stage Content Funnel', 'High-CTR Meta Ads', 'CRM & Client Retention', 'Business Unit Economics'],
     duration: 'März – Oktober 2026',
     year: '2026',
+    caseStudyPresentation: {
+      headerSubtitle: 'Anastasiia PMU Art · NRW / Köln Region',
+      kpiCards: [
+        {
+          label: 'Mietziel Monat 3 (Mai)',
+          value: '885 € (177%)',
+          detail: '500 € Studio-Mietziel in 3 Monaten übertroffen',
+        },
+        {
+          label: 'Umsatzwachstum (März–Okt)',
+          value: '+191% Umsatz',
+          detail: '101 dokumentierte Termine · 49,5% Wiederkehr',
+        },
+        {
+          label: 'Performance Meta Ads',
+          value: '7,21% CTR',
+          detail: 'Nur 0,09 € CPC dank klarem Vertrauens-Funnel',
+        },
+      ],
+      auditTitle: 'Ausgangslage',
+      auditPoints: [
+        'Start bei null Bekanntheit und null lokalem Social Proof in der wettbewerbsintensiven PMU-Branche.',
+        'Hohe psychologische Kaufbarriere bei Permanent Make-up („Wird es zu künstlich oder wie ein altes Tattoo aussehen?“).',
+        'Klares wirtschaftliches Ziel: Innerhalb von 90 Tagen mindestens 500 € monatliche Studiomiete stabil erwirtschaften.',
+      ],
+      strategyTitle: 'Strategie & Content-Säulen',
+      strategyPillars: [
+        {
+          title: '1. Discovery (Reichweite)',
+          desc: 'Branchen-spezifische Humor- & Relatable-Reels (Spitzenreiter mit 22.100 organischen Views) als Erstkontakt.',
+        },
+        {
+          title: '2. Educate (Positionierung)',
+          desc: 'Klare Markenbotschaft „Natürlich. Präzise. Ohne Tattoo-Effekt.“ baut Ängste vor harten Balken-Brauen ab.',
+        },
+        {
+          title: '3. Prove (Social Proof)',
+          desc: '294 begleitende Stories & 48 Posts mit abgeheilten Ergebnissen (Healed Results) und Makro-Nahaufnahmen.',
+        },
+        {
+          title: '4. Convert & Retain',
+          desc: 'High-CTR Meta Ads (7,21 % CTR / 0,09 € CPC) in Kombination mit strukturiertem Follow-up-System (49,5 % Retention).',
+        },
+      ],
+      resultsTitle: 'Ergebnisse & Empfehlungen',
+      resultsSummary:
+        'Bereits in Monat 3 erreichte das Studio 885 € Monatsumsatz (177 % des Mietziels) und steigerte sich bis Oktober um +191 % bei 101 dokumentierten Terminen von 51 Kundinnen.',
+      recommendations: [
+        'Winning-Creatives mit 7 %+ CTR auf weitere Behandlungs-Segmente (Lip Blush & Wimpernkranz) ausweiten.',
+        'Dedizierte Buchungs-Landingpage mit Vorher-Nachher-Vergleich & Preiskalkulator vorschalten, um DM-Rückfragen zu automatisieren.',
+        'Empfehlungs-Vorteil für Stammkundinnen (49,5 % Retention-Basis) systematisch in der Follow-up-Nachricht verankern.',
+      ],
+      ctaLabel: 'Ähnliche Wachstums-Strategie anfragen',
+      ctaServiceTitle: 'Social Media Strategie & 30-Tage-Plan',
+    },
   },
   {
     id: 'kolos-innenausbau',

@@ -164,11 +164,11 @@ export const TestimonialsSection: React.FC = () => {
                       key={t.id}
                       type="button"
                       onClick={() => goToSlide(idx)}
-                      className="p-2 flex items-center justify-center min-w-[28px] min-h-[28px] rounded-full cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f43f5e]"
+                      className="p-2 flex items-center justify-center min-w-[28px] min-h-[28px] rounded-full cursor-pointer group transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f43f5e]"
                       aria-label={`Go to slide ${idx + 1}`}
                       aria-current={isActive ? 'true' : undefined}
                     >
-                      <span className="relative block w-6 h-2 rounded-full bg-white/20 overflow-hidden group-hover:bg-white/35 transition-opacity">
+                      <span className="relative block w-6 h-2 rounded-full bg-white/20 overflow-hidden group-hover:bg-white/35 transition-colors duration-300">
                         <span
                           className={`absolute inset-0 rounded-full bg-[#f43f5e] origin-left transition-[transform,opacity] duration-300 ${
                             isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'

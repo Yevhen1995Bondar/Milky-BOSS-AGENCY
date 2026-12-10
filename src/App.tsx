@@ -31,10 +31,6 @@ const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
 
-const SectionFallback: React.FC<{ id?: string; minHeight?: string }> = ({
-  id,
-  minHeight = 'min-h-[420px]',
-}) => <section id={id} aria-hidden="true" className={`${minHeight} bg-[#090a0f]`} />;
 
 function MainApplication() {
   const { language } = useLanguage();
@@ -124,37 +120,37 @@ function MainApplication() {
         <Marquee />
 
         {/* 3. Services / Leistungsbereiche (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="services" minHeight="min-h-[600px]" />}>
+        <Suspense fallback={null}>
           <ServicesSection onSelectService={handleSelectService} />
         </Suspense>
 
         {/* 4. Projects & Case Studies (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="projects" minHeight="min-h-[650px]" />}>
+        <Suspense fallback={null}>
           <PortfolioSection onRequestProject={handleSelectService} />
         </Suspense>
 
         {/* 5. Client Feedback & Testimonials Slider (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="testimonials" minHeight="min-h-[480px]" />}>
+        <Suspense fallback={null}>
           <TestimonialsSection />
         </Suspense>
 
         {/* 6. About Us / Local Cologne Team (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="about" minHeight="min-h-[560px]" />}>
+        <Suspense fallback={null}>
           <AboutSection />
         </Suspense>
 
         {/* 7. Pricing & Custom Budget Estimator (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="pricing" minHeight="min-h-[900px]" />}>
+        <Suspense fallback={null}>
           <PricingSection onSelectPlan={handleSelectPlan} />
         </Suspense>
 
         {/* 8. Frequently Asked Questions (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="faq" minHeight="min-h-[520px]" />}>
+        <Suspense fallback={null}>
           <FaqSection />
         </Suspense>
 
         {/* 9. Contact Form & Cologne Coordinates (lazy-loaded) */}
-        <Suspense fallback={<SectionFallback id="contact" minHeight="min-h-[720px]" />}>
+        <Suspense fallback={null}>
           <ContactSection
             prefilledService={contactService}
             prefilledMessage={contactMessage}
@@ -166,7 +162,7 @@ function MainApplication() {
       </main>
 
       {/* Footer (lazy-loaded) */}
-      <Suspense fallback={<div className="min-h-[280px] bg-[#07080c]" />}>
+      <Suspense fallback={null}>
         <Footer />
       </Suspense>
     </div>

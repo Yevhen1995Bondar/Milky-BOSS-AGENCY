@@ -58,14 +58,15 @@
     />
     <meta name="twitter:image" content="https://agency.milkyboss.de/assets/milkyboss-og.png" />
 
-    <!-- High-Priority LCP Image Preload (Responsive AVIF 1x/2x matching picture srcSet) -->
+    <!-- High-Priority LCP Image Preload (Responsive AVIF 160w/308w/616w matching picture srcSet) -->
     <link
       rel="preload"
       as="image"
       href="/assets/milkyboss-emblem-1x.avif"
       type="image/avif"
       fetchpriority="high"
-      imagesrcset="/assets/milkyboss-emblem-1x.avif 1x, /assets/milkyboss-emblem-2x.avif 2x"
+      imagesrcset="/assets/milkyboss-emblem-160.avif 160w, /assets/milkyboss-emblem-1x.avif 308w, /assets/milkyboss-emblem-2x.avif 616w"
+      imagesizes="(max-width: 640px) 160px, 308px"
     />
 
     <!-- Preload Only Primary Body/Heading WOFF2 Font (Plus Jakarta Sans 400 Latin) -->

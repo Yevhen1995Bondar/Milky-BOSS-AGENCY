@@ -115,7 +115,7 @@ export const AboutSection: React.FC = () => {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-md transition-all shadow-lg shadow-emerald-950/40 min-h-[44px] text-center"
+            className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-md transition-colors shadow-lg shadow-emerald-950/40 min-h-[44px] text-center"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{a.cta}</span>

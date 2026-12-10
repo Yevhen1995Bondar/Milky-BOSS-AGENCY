@@ -354,7 +354,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       href={directWhatsAppFormUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>{language === 'de' ? 'Zusätzlich per WhatsApp öffnen' : 'Also Open in WhatsApp'}</span>
@@ -637,7 +637,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/25 disabled:opacity-50"
+                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#c81e32]/25 disabled:opacity-50"
                       >
                         {isSubmitting ? (
                           <span>{c.submitting_btn}</span>
@@ -653,7 +653,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         href={directWhatsAppFormUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-all flex items-center justify-center gap-2 text-center"
+                        className="w-full py-4 px-5 rounded-md text-xs uppercase tracking-wider font-semibold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 transition-colors flex items-center justify-center gap-2 text-center"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>{language === 'de' ? 'Per WhatsApp senden' : 'Send via WhatsApp'}</span>

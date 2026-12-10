@@ -445,6 +445,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
         monthlyTotal: estimate.monthlyRetainer,
         source: 'calculator',
       });
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({
+        event: 'lead_form_submit',
+        form_location: 'agency_website',
+      });
       setCalcSubmitted(true);
       setShowCalcToast(true);
     } catch {

@@ -147,6 +147,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         message: formData.message.trim(),
         source: 'contact_form',
       });
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({
+        event: 'lead_form_submit',
+        form_location: 'agency_website',
+      });
       setIsSuccess(true);
       setShowToast(true);
     } catch {

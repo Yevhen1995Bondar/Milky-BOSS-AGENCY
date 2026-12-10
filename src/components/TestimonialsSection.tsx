@@ -103,7 +103,7 @@ export const TestimonialsSection: React.FC = () => {
                 <div className="w-10 h-10 rounded-lg bg-[#f43f5e]/15 text-[#f43f5e] flex items-center justify-center">
                   <Quote className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div className="flex items-center gap-1 text-amber-400" aria-label={`${current.rating || 5} von 5 Sternen`}>
+                <div role="img" className="flex items-center gap-1 text-amber-400" aria-label={`${current.rating || 5} von 5 Sternen`}>
                   {[...Array(current.rating || 5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" aria-hidden="true" />
                   ))}

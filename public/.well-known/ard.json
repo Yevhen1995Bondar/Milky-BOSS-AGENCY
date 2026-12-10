@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "MILKY BOSS Digital Agency",
+  "description": "Webdesign, Shopify Onlineshops, Performance Marketing & SEO aus Köln.",
+  "url": "https://agency.milkyboss.de",
+  "contact": {
+    "phone": "+49 157 302 257 86",
+    "whatsapp": "https://wa.me/4915730225786",
+    "location": "Köln, Deutschland"
+  },
+  "resources": [
+    { "name": "Services", "url": "https://agency.milkyboss.de/#services" },
+    { "name": "Portfolio", "url": "https://agency.milkyboss.de/#portfolio" },
+    { "name": "Pricing", "url": "https://agency.milkyboss.de/#pricing" },
+    { "name": "Project Terminal", "url": "https://agency.milkyboss.de/#terminal-section" }
+  ]
+}

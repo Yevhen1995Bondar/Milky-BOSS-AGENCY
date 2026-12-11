@@ -4,7 +4,9 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { CookieBanner } from './components/CookieBanner';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { getStoredConsent } from './utils/consent';
 
 const ServicesSection = lazy(() =>
   import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
@@ -30,6 +32,7 @@ const ContactSection = lazy(() =>
 const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
+const LegalModal = lazy(() => import('./components/LegalModal'));
 
 
 function MainApplication() {
@@ -39,6 +42,8 @@ function MainApplication() {
   const [contactBudget, setContactBudget] = useState<string>('500 € – 1.500 €');
   const [contactAddons, setContactAddons] = useState<string[]>([]);
   const [contactTotal, setContactTotal] = useState<number | undefined>(undefined);
+  const [legalModal, setLegalModal] = useState<'imprint' | 'privacy' | null>(null);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(() => getStoredConsent() === null);
 
   const scrollToContact = () => {
     const el = document.getElementById('contact');
@@ -163,8 +168,29 @@ function MainApplication() {
 
       {/* Footer (lazy-loaded) */}
       <Suspense fallback={null}>
-        <Footer />
+        <Footer
+          onOpenLegal={setLegalModal}
+          onOpenCookieSettings={() => setCookieBannerOpen(true)}
+        />
       </Suspense>
+
+      {/* Strict Opt-In DSGVO / TDDDG Cookie Consent Banner */}
+      <CookieBanner
+        isOpen={cookieBannerOpen}
+        onClose={() => setCookieBannerOpen(false)}
+        onOpenLegal={setLegalModal}
+      />
+
+      {/* Lazy-loaded Legal Modal (z-[60], accessible from both Footer and CookieBanner) */}
+      {legalModal && (
+        <Suspense fallback={null}>
+          <LegalModal
+            legalModal={legalModal}
+            language={language}
+            onClose={() => setLegalModal(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

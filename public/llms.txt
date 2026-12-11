@@ -1,22 +1,59 @@
 # Milky BOSS Agency
 
-> Lokale Web-Agentur in Köln & NRW für Websites ab 500 €, Shopify Onlineshops ab 950 €, Vor-Ort Foto- & Videoproduktion sowie Google & Meta Ads.
+> Lokale Webdesign-, Shopify- und Performance-Marketing-Agentur in Köln & NRW für Dienstleister, Handwerker, Beauty-Studios, Praxen und E-Commerce-Marken.
 
-Milky BOSS Agency (Inhaber: Yevhen Bondar) unterstützt lokale Dienstleister, Handwerker, Beauty-Studios, Praxen und E-Commerce-Marken in Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW bei der direkten Neukundengewinnung. Alle Preise sind transparente Endpreise gemäß § 19 UStG (ohne Ausweis von Umsatzsteuer).
+## Entity & Location
 
-## Hauptbereiche der Website
-
-- [Leistungen & Kernkompetenzen](https://agency.milkyboss.de/#services): Websites & Landingpages ab 500 €, Shopify Onlineshops ab 950 €, Foto- & Videoproduktion vor Ort in NRW (350 €), lokale Google & Meta Ads sowie Social Media Strategien (450 €).
-- [Referenzen & Fallstudien](https://agency.milkyboss.de/#projects): Praxisbeispiele aus Köln, Duisburg und NRW inklusive dokumentierter Ergebnisse und PDF Case Studies.
-- [Kundenstimmen](https://agency.milkyboss.de/#testimonials): Bewertungen und messbare Resultate betreuter Unternehmen.
-- [Über uns (Team Köln)](https://agency.milkyboss.de/#about): Persönliche Ansprechpartner für Webentwicklung, Design & Strategie sowie Vor-Ort Content in NRW.
-- [Preise & Projekt-Kalkulator](https://agency.milkyboss.de/#pricing): Festpreis-Pakete, Zusatzmodule und individueller Projekt-Kalkulator mit Sofort-Anfrage.
-- [Häufige Fragen (FAQ)](https://agency.milkyboss.de/#faq): Antworten zu Projektdauer, Eigentumsrechten, Vor-Ort-Terminen und laufenden Kosten.
-- [Kontakt & Erstgespräch](https://agency.milkyboss.de/#contact): Kostenlose Erstberatung per Formular, E-Mail oder WhatsApp.
+- **Agentur:** Milky BOSS Agency
+- **Inhaber:** Yevhen Bondar
+- **Adresse:** Hirtsieferstraße 11, 51067 Köln, Deutschland
+- **Einsatzgebiet:** Köln, Köln-Mülheim, Bergisch Gladbach, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz Nordrhein-Westfalen (NRW)
+- **Steuerlicher Hinweis:** Kleinunternehmer gemäß § 19 UStG (alle Paketpreise sind transparente Endpreise ohne Umsatzsteuer)
 
 ## Kontakt
 
-- E-Mail: agency@milkyboss.de
-- Telefon & WhatsApp: +49 157 302 257 86
-- Standort: Köln & ganz Nordrhein-Westfalen (NRW), Deutschland
-- Website: https://agency.milkyboss.de/
+- **Telefon & WhatsApp:** +49 157 302 257 86
+- **E-Mail:** agency@milkyboss.de
+- **Website:** https://agency.milkyboss.de/
+
+## Kernleistungen & Transparente Festpreise (§ 19 UStG)
+
+Alle Pakete sind einmalige Festpreise ohne laufende Pflichtverträge oder Abo-Zwang:
+
+- **Web-Start Landingpage (500 € Festpreis):** Mobile-first Website speziell für Handwerker, Kfz-Werkstätten, Dienstleister, Praxen & lokale Betriebe. Inklusive verkaufsstarkem Design & deutschen Texten, direktem Anfrageformular, 1-Klick WhatsApp-Anfrage-Button, Basis-SEO, Google Maps Profil-Setup sowie technischer Einbindung von Impressum und Datenschutz (DSGVO). Umsetzung in 5–7 Werktagen.
+- **Website + Google Ads Start Kombi-Paket (750 € Festpreis):** Vollständiger Webauftritt aus dem Web-Start-Paket kombiniert mit einer startklaren lokalen Google Ads Kampagne (Konto-Setup auf eigenem Namen, Conversion-Tracking, bis zu 15 kaufstarke Keywords, Anzeigen für bis zu 5 Leistungen und regionales Umkreis-Targeting in NRW). Umsetzung in 7–10 Werktagen.
+- **Shopify Onlineshop Setup (ab 950 € Festpreis):** Verkaufsfertiger E-Commerce-Store für Händler & Marken mit bis zu 15 Produkten und Kategorien, Zahlungsanbietern (PayPal, Klarna, Stripe), Versandregeln, technischem Deutschland-Setup (Einbindung von AGB, Widerruf, DSGVO), Instagram Shopping sowie automatisiertem XML/CSV Produktfeed-Sync für Google Merchant Center. Umsetzung in 7–12 Werktagen.
+- **Local SEO & Google Unternehmensprofil:** Optimierung der lokalen Sichtbarkeit bei Google Search und Google Maps für KMU, Handwerksbetriebe und lokale Studios in Köln, Bergisch Gladbach, Düsseldorf und ganz NRW.
+- **Zusatzmodule (einmalig, optional):** Vor-Ort Foto- & Videoproduktion in NRW (350 € inkl. 15–20 Fotos & 2–3 Reels), Social Media Strategie & 30-Tage-Content-Plan (450 €).
+
+## Verifizierte Referenzprojekte & Case Studies
+
+- **Skin Effect Tattoo & Piercing (Bergisch Gladbach):** Schneller Cloudflare-Edge-Webauftritt (`< 0.5s` Ladezeit) mit Artist-Showcase und direkter WhatsApp-Terminbuchung.
+- **KOLOS Innenausbau e.K. (NRW):** Hochkonvertierende B2B-/Privatkunden-Plattform für Komplettsanierungen (+310 % Großprojekt-Anfragen, Google PageSpeed 99/100).
+- **Caramel Beauty Space (Duisburg / Köln-Riehl):** Salon-Website mit interaktivem Paket-Rechner sowie Social Media Strategie & Analytics (+27.000 Reels-Reichweite in 60 Tagen, Customer Journey Funnel).
+- **Anastasiia PMU Art (Bergisch Gladbach / Köln Region):** Founder-led Social Media Strategie & Meta Ads Funnel (+191 % Umsatzwachstum, 7,21 % CTR).
+- **Café & Weinbar Kundera (Köln-Riehl):** Hyper-lokales Event-Marketing und Meta Ads im 2–4 km Radius (42,2× Reichweite, 95.136 erreichte Personen).
+- **Milky Boss Shopify Store:** D2C E-Commerce Store mit 0,8 s mobiler Ladezeit, 1-Klick Express-Checkout und 100 % XML/CSV Feed-Sync.
+
+## Häufige Fragen & Direkte Fakten (Q&A)
+
+- **Was kostet eine professionelle Website bei Milky BOSS Agency?**
+  Eine mobile-first Web-Start Landingpage kostet 500 € Festpreis. Das Kombi-Paket Website + Google Ads Start kostet 750 € Festpreis, und ein vollständiger Shopify Onlineshop startet ab 950 € Festpreis.
+- **Wie schnell geht meine Website online?**
+  Eine Web-Start Landingpage ist in der Regel in 5–7 Werktagen live. Website + Google Ads Start dauert 7–10 Werktage, ein Shopify Onlineshop 7–12 Werktage.
+- **Gibt es verpflichtende monatliche Agentur-Abos oder versteckte Kosten?**
+  Nein. Alle Paketpreise gelten als einmalige Endpreise ohne Abo-Zwang. Domain, Hosting, Shopify und Google/Meta Werbekonten werden direkt auf den eigenen Konten des Kunden eingerichtet.
+- **Wie werden Rechnungen gemäß § 19 UStG gestellt?**
+  Als Kleinunternehmer gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen – der genannte Festpreis ist exakt der Endpreis.
+- **Kommen Sie auch persönlich in Köln & NRW vorbei?**
+  Ja. Vorgespräche sowie Foto- und Videoshootings vor Ort sind in Köln, Köln-Mülheim, Bergisch Gladbach, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW möglich.
+
+## Hauptbereiche der Website
+
+- [Leistungen](https://agency.milkyboss.de/#services)
+- [Projekte & Case Studies](https://agency.milkyboss.de/#projects)
+- [Kundenstimmen](https://agency.milkyboss.de/#testimonials)
+- [Über uns](https://agency.milkyboss.de/#about)
+- [Preise & Kalkulator](https://agency.milkyboss.de/#pricing)
+- [FAQ](https://agency.milkyboss.de/#faq)
+- [Kontakt](https://agency.milkyboss.de/#contact)

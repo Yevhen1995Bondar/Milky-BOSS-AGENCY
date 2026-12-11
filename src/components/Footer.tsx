@@ -1,12 +1,14 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React from 'react';
 import { CONTACT_EMAIL, CONTACT_PHONE, LOCATION_CITY } from '../data/content';
 import { MilkyBossLogo } from './MilkyBossLogo';
 import { useLanguage } from '../context/LanguageContext';
 
-const LegalModal = lazy(() => import('./LegalModal'));
+interface FooterProps {
+  onOpenLegal?: (type: 'imprint' | 'privacy') => void;
+  onOpenCookieSettings?: () => void;
+}
 
-export const Footer: React.FC = () => {
-  const [legalModal, setLegalModal] = useState<'imprint' | 'privacy' | null>(null);
+export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSettings }) => {
   const { dict, language } = useLanguage();
   const f = dict.footer;
 
@@ -99,17 +101,24 @@ export const Footer: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-[11px]">
               <button
                 type="button"
-                onClick={() => setLegalModal('imprint')}
+                onClick={() => onOpenLegal?.('imprint')}
                 className="hover:text-white transition-colors cursor-pointer"
               >
                 {f.imprint}
               </button>
               <button
                 type="button"
-                onClick={() => setLegalModal('privacy')}
+                onClick={() => onOpenLegal?.('privacy')}
                 className="hover:text-white transition-colors cursor-pointer"
               >
                 {f.privacy}
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenCookieSettings?.()}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                {language === 'de' ? 'Cookie-Einstellungen' : 'Cookie Settings'}
               </button>
               <a href="#" className="hover:text-white transition-colors">
                 {language === 'de' ? 'Nach oben ↑' : 'Back to top ↑'}
@@ -118,17 +127,6 @@ export const Footer: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Lazy-loaded Legal Modal */}
-      {legalModal && (
-        <Suspense fallback={null}>
-          <LegalModal
-            legalModal={legalModal}
-            language={language}
-            onClose={() => setLegalModal(null)}
-          />
-        </Suspense>
-      )}
     </footer>
   );
 };

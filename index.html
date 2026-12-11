@@ -3,13 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MX2ZFWZN');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Google Consent Mode v2 (Strict Basic Opt-In / § 25 TDDDG) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      try {
+        if (window.localStorage.getItem('mb_cookie_consent') === 'granted') {
+          gtag('consent', 'update', {
+            analytics_storage: 'granted',
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+          (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+            w.__mbGtmLoaded = true;
+          })(window, document, 'script', 'dataLayer', 'GTM-MX2ZFWZN');
+        }
+      } catch (e) {}
+    </script>
+    <!-- End Google Consent Mode v2 -->
 
     <!-- Favicon & Brand Asset -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -106,8 +134,10 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": ["ProfessionalService", "LocalBusiness"],
+      "@id": "https://agency.milkyboss.de/#organization",
       "name": "Milky BOSS Agency",
+      "description": "Webdesign ab 500 €, Shopify Onlineshops ab 950 €, lokale Google & Meta Ads sowie Vor-Ort Foto- & Videoproduktion für Dienstleister, Handwerker und Shops in Köln und NRW.",
       "founder": {
         "@type": "Person",
         "name": "Yevhen Bondar"
@@ -116,13 +146,14 @@
       "url": "https://agency.milkyboss.de/",
       "telephone": "+49 157 302 257 86",
       "email": "agency@milkyboss.de",
-      "priceRange": "500 € – 950 €+",
+      "priceRange": "€€",
+      "currenciesAccepted": "EUR",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Hirtsieferstraße 11",
         "postalCode": "51067",
         "addressLocality": "Köln",
-        "addressRegion": "NRW",
+        "addressRegion": "Nordrhein-Westfalen",
         "addressCountry": "DE"
       },
       "geo": {
@@ -144,13 +175,40 @@
       },
       "areaServed": [
         { "@type": "City", "name": "Köln" },
+        { "@type": "City", "name": "Bergisch Gladbach" },
         { "@type": "City", "name": "Düsseldorf" },
-        { "@type": "City", "name": "Duisburg" },
-        { "@type": "City", "name": "Essen" },
-        { "@type": "City", "name": "Oberhausen" },
-        { "@type": "City", "name": "Dortmund" },
         { "@type": "AdministrativeArea", "name": "Nordrhein-Westfalen" }
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Webdesign, Google Ads & Shopify Festpreis-Pakete (§ 19 UStG)",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Web-Start Landingpage",
+            "description": "Mobile-first Website für Handwerker, Dienstleister & lokale Betriebe inkl. 1-Klick WhatsApp-Button, Google Maps Setup & DSGVO-Einbindung in 5–7 Werktagen.",
+            "price": "500",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Website + Google Ads Start",
+            "description": "Komplette Website inklusive startklarer lokaler Google Ads Kampagne, Conversion-Tracking, bis zu 15 Keywords und Umkreis-Targeting in NRW.",
+            "price": "750",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/#pricing"
+          },
+          {
+            "@type": "Offer",
+            "name": "Shopify Onlineshop Setup",
+            "description": "Verkaufsstarker Shopify Onlineshop inkl. bis zu 15 Produkten, Zahlungs- & Versand-Integration, DE-Setup und Google Merchant Center XML/CSV Feed-Sync.",
+            "price": "950",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/#pricing"
+          }
+        ]
+      },
       "knowsAbout": [
         "Webdesign für Dienstleister & Handwerker",
         "Shopify Onlineshops",
@@ -162,7 +220,7 @@
     }
     </script>
 
-    <!-- Schema.org JSON-LD: FAQPage -->
+    <!-- Schema.org JSON-LD: FAQPage (Synchronized with visible German FAQ) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -170,26 +228,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Bieten Sie auch persönliche Termine vor Ort in Köln und NRW an?",
+          "name": "Kommen Sie auch persönlich für Termine oder Shootings vorbei?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Als lokale Agentur aus Köln kommen wir für Vorgespräche sowie Foto- und Videoshootings direkt zu Ihnen nach Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW."
+            "text": "Ja, sehr gerne! Als lokale Agentur aus Köln besuchen wir Sie für Vorgespräche sowie Foto- und Videoshootings direkt vor Ort in Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW."
           }
         },
         {
           "@type": "Question",
-          "name": "Wie lange dauert die Umsetzung einer Website oder eines Onlineshops?",
+          "name": "Wie lange dauert es, bis meine Website oder mein Shop online ist?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eine Web-Start Landingpage ist in der Regel in 5 bis 7 Werktagen online. Das Paket Website + Google Ads Start dauert 7 bis 10 Werktage und ein Shopify Onlineshop 7 bis 12 Werktage."
+            "text": "Eine Web-Start Landingpage (500 €) geht innerhalb von 5–7 Werktagen live. Das Kombi-Paket Website + Google Ads Start (750 €) dauert 7–10 Werktage und ein vollständiger Shopify Onlineshop (ab 950 €) ca. 7–12 Werktage."
           }
         },
         {
           "@type": "Question",
-          "name": "Gibt es versteckte Kosten oder langfristige Verträge?",
+          "name": "Fallen neben den Paketpreisen versteckte Kosten oder Abos an?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Alle Paketpreise sind transparente Festpreise gemäß § 19 UStG ohne Mehrwertsteuer und ohne Abo-Zwang. Domain, Hosting oder Werbebudget laufen direkt über Ihre eigenen Konten."
+            "text": "Nein. Alle Paketpreise sind transparente Endpreise gemäß § 19 UStG ohne Mehrwertsteuer und ohne Abo-Zwang. Laufende Drittanbieterkosten wie Domain/Hosting (ca. 5–10 €/Monat), ein Shopify-Abo (ab ca. 27–36 €/Monat) oder Ihr Google-Ads-Werbebudget laufen direkt über Ihre eigenen Konten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gehören mir die Website, Domain und Werbekonten nach Fertigstellung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, zu 100 %. Wir richten Domain, Hosting, Shopify, Google Business Profile und Google/Meta Ads direkt auf Ihren eigenen Konten ein. Sie behalten jederzeit volle Kontrolle und Zugangsrechte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie schnell erhalten Sie im Projektalltag Rückmeldung von uns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sie haben bei uns keinen anonymen Support und kein Callcenter: Sie erreichen uns direkt per WhatsApp, Telefon oder E-Mail – werktags meist mit einer Rückmeldung innerhalb von 1–2 Stunden."
           }
         }
       ]
@@ -197,10 +271,38 @@
     </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX2ZFWZN"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Semantic HTML Fallback for Non-JS Crawlers & AI Scrapers -->
+    <noscript>
+      <main style="max-width:800px;margin:0 auto;padding:32px 20px;font-family:system-ui,-apple-system,sans-serif;color:#e2e8f0;background:#090a0f;line-height:1.6;">
+        <header>
+          <p><strong>Milky BOSS Agency</strong> · Webentwicklung &amp; E-Commerce Partner in Köln &amp; NRW</p>
+          <h1>Websites &amp; Onlineshops, die echte Kunden bringen.</h1>
+          <p>Bezahlbare Komplettlösungen für Dienstleister, Handwerker, Studios und Onlineshops in Köln, Bergisch Gladbach, Düsseldorf und ganz NRW. Alle Preise sind Endpreise gemäß § 19 UStG (keine Umsatzsteuer, kein Abo-Zwang).</p>
+        </header>
+        <section>
+          <h2>Leistungen &amp; Transparente Festpreise</h2>
+          <ul>
+            <li><strong>Web-Start Landingpage – 500 € Festpreis:</strong> Mobile-first Website in 5–7 Werktagen inkl. 1-Klick WhatsApp-Anfrage, Basis-SEO, Google Maps Einrichtung &amp; DSGVO-Einbindung.</li>
+            <li><strong>Website + Google Ads Start – 750 € Festpreis:</strong> Komplette Website inklusive startklarer lokaler Google Ads Kampagne, Conversion-Tracking und bis zu 15 Keywords.</li>
+            <li><strong>Shopify Onlineshop Setup – ab 950 € Festpreis:</strong> Verkaufsfertiger Store mit Zahlungs- &amp; Versand-Setup, technischem DE-Setup sowie Google Merchant Center XML/CSV Feed-Sync.</li>
+            <li><strong>Vor-Ort Foto- &amp; Videoproduktion (NRW) – 350 €:</strong> Authentische Fotos &amp; Reels direkt in Ihrem Betrieb.</li>
+            <li><strong>Social Media Strategie &amp; 30-Tage-Plan – 450 €:</strong> Kanal-Audit, Wettbewerbsanalyse und Content-Plan inkl. Skripten.</li>
+          </ul>
+        </section>
+        <footer>
+          <h2>Kontakt – Milky BOSS Agency Köln</h2>
+          <address style="font-style:normal;">
+            Inhaber: Yevhen Bondar<br />
+            Hirtsieferstraße 11, 51067 Köln, Deutschland<br />
+            Telefon &amp; WhatsApp: <a href="tel:+4915730225786" style="color:#f43f5e;">+49 157 302 257 86</a><br />
+            E-Mail: <a href="mailto:agency@milkyboss.de" style="color:#f43f5e;">agency@milkyboss.de</a><br />
+            Website: <a href="https://agency.milkyboss.de/" style="color:#f43f5e;">https://agency.milkyboss.de/</a>
+          </address>
+        </footer>
+      </main>
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

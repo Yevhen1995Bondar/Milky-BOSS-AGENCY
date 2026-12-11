@@ -24,7 +24,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ legalModal, language, on
       aria-modal="true"
       aria-labelledby="legal-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -140,12 +140,25 @@ export const LegalModal: React.FC<LegalModalProps> = ({ legalModal, language, on
               <div>
                 <h4 className="text-white font-semibold mb-1">4. Lokale Speicherung im Browser (localStorage)</h4>
                 <p>
-                  Wir verwenden keine unnötigen Werbe- oder Tracking-Cookies. Zur Speicherung Ihrer gewählten Anzeigesprache (Deutsch / Englisch) nutzt Ihr Browser ausschließlich die lokale Speicherfunktion (<code className="text-zinc-200">localStorage</code>). Diese Einstellung bleibt rein lokal auf Ihrem Endgerät und wird nicht an Werbenetzwerke übertragen.
+                  Zur Speicherung Ihrer gewählten Anzeigesprache (Deutsch / Englisch) sowie Ihrer Datenschutz-Auswahl (<code className="text-zinc-200">mb_cookie_consent</code>) nutzt Ihr Browser die lokale Speicherfunktion (<code className="text-zinc-200">localStorage</code>). Diese technisch erforderlichen Einstellungen bleiben lokal auf Ihrem Endgerät und werden nicht ohne Ihre Einwilligung an Drittanbieter übertragen.
                 </p>
               </div>
 
               <div>
-                <h4 className="text-white font-semibold mb-1">5. Ihre Rechte als betroffene Person</h4>
+                <h4 className="text-white font-semibold mb-1">5. Google Tag Manager &amp; Google Analytics 4 (G-38PVK9VT6H)</h4>
+                <p>
+                  Sofern Sie über unseren Cookie-Banner ausdrücklich einwilligen (Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO i. V. m. § 25 Abs. 1 TDDDG), setzen wir den Google Tag Manager (<code className="text-zinc-200">GTM-MX2ZFWZN</code>) sowie Google Analytics 4 (<code className="text-zinc-200">G-38PVK9VT6H</code>) der Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) ein, um Seitenaufrufe sowie Interaktionen (z. B. Klicks auf WhatsApp-Buttons oder Formularanfragen) statistisch auszuwerten.
+                </p>
+                <p className="mt-2">
+                  Wir nutzen den <strong>Google Consent Mode v2</strong> im strikten Opt-In-Modus: Solange Sie nicht auf „Alle akzeptieren“ klicken, bleiben alle Signale (<code className="text-zinc-200">analytics_storage</code>, <code className="text-zinc-200">ad_storage</code>, <code className="text-zinc-200">ad_user_data</code>, <code className="text-zinc-200">ad_personalization</code>) auf <code className="text-zinc-200">denied</code> gesetzt und es werden keinerlei Google-Tag-Manager- oder Analytics-Skripte geladen.
+                </p>
+                <p className="mt-2">
+                  <strong>Widerruf jederzeit möglich:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über den Link <strong>„Cookie-Einstellungen“</strong> im Footer dieser Website widerrufen oder anpassen. Bei einem Widerruf auf „Nur notwendige“ werden gesetzte Google-Analytics-Cookies (<code className="text-zinc-200">_ga*</code>) automatisch gelöscht.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-white font-semibold mb-1">6. Ihre Rechte als betroffene Person</h4>
                 <p>
                   Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten (Art. 15 DSGVO), deren Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde (Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen – LDI NRW) zu.
                 </p>

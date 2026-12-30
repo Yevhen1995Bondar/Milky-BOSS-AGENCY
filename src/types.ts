@@ -65,6 +65,8 @@ export interface ProjectCaseStudy {
   duration: string;
   year: string;
   liveUrl?: string;
+  linkRel?: string;
+  ownershipBadge?: string;
   metricsImage?: string;
   hoverMetric?: string;
   caseStudyPresentation?: CaseStudyPresentation;
@@ -161,3 +163,10 @@ export interface UserProfileRecord {
   role: 'client' | 'admin';
 }
 
+export interface ContactPrefillState {
+  service?: string;
+  message?: string;
+  budget?: string;
+  addons?: string[];
+  total?: number;
+}

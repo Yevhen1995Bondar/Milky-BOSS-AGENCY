@@ -6,6 +6,7 @@ export interface MilkyBossLogoProps {
   variant?: 'full' | 'horizontal' | 'stacked' | 'mark' | 'badge';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showTagline?: boolean;
+  priority?: boolean;
 }
 
 export const MilkyBossLogo: React.FC<MilkyBossLogoProps> = ({
@@ -13,6 +14,7 @@ export const MilkyBossLogo: React.FC<MilkyBossLogoProps> = ({
   variant = 'horizontal',
   size = 'md',
   showTagline = true,
+  priority = true,
 }) => {
   const emblemSizeMap = {
     sm: 'h-8 sm:h-9 w-auto',
@@ -48,8 +50,8 @@ export const MilkyBossLogo: React.FC<MilkyBossLogoProps> = ({
         alt="Milky BOSS Agency Emblem"
         width={308}
         height={168}
-        fetchPriority="high"
-        loading="eager"
+        {...(priority ? { fetchPriority: 'high' as const } : {})}
+        loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         className={`${customClass} object-contain`}
       />
@@ -64,7 +66,7 @@ export const MilkyBossLogo: React.FC<MilkyBossLogoProps> = ({
           alt="Milky BOSS Agency"
           width={128}
           height={128}
-          loading="eager"
+          loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           className={`${emblemSizeMap[size]} object-contain rounded-2xl transition-transform duration-200 hover:scale-105`}
         />

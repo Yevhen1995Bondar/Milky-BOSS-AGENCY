@@ -1,14 +1,14 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL, CONTACT_PHONE, LOCATION_CITY } from '../data/content';
 import { MilkyBossLogo } from './MilkyBossLogo';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onOpenLegal?: (type: 'imprint' | 'privacy') => void;
   onOpenCookieSettings?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSettings }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenCookieSettings }) => {
   const { dict, language } = useLanguage();
   const f = dict.footer;
 
@@ -21,45 +21,50 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSetting
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
-            <a href="#" className="inline-flex items-center group" aria-label="Milky BOSS Agency Home">
-              <MilkyBossLogo size="md" />
-            </a>
+            <Link to="/" className="inline-flex items-center group" aria-label="Milky BOSS Agency Home">
+              <MilkyBossLogo size="md" priority={false} />
+            </Link>
             <p className="text-zinc-400 max-w-sm leading-relaxed block">{f.desc}</p>
             <div className="text-zinc-400">
               {language === 'de' ? 'Standort:' : 'Region:'} {LOCATION_CITY}
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Dedicated Service Links */}
           <div className="md:col-span-3 space-y-3">
             <div className="text-white font-semibold uppercase tracking-wider text-[11px]">
               {f.services_title}
             </div>
             <ul className="space-y-2">
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link to="/leistungen/webdesign-koeln/" className="hover:text-white transition-colors">
                   {language === 'de' ? 'Websites & Landingpages' : 'Websites & Landing Pages'}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link to="/leistungen/shopify-onlineshop/" className="hover:text-white transition-colors">
                   {language === 'de' ? 'Shopify Onlineshops' : 'Shopify Online Stores'}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link to="/leistungen/foto-video-nrw/" className="hover:text-white transition-colors">
                   {language === 'de' ? 'Foto & Video vor Ort (NRW)' : 'On-Site Photo & Video (NRW)'}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link to="/leistungen/google-meta-ads-koeln/" className="hover:text-white transition-colors">
                   {language === 'de' ? 'Google & Meta Ads Lokal' : 'Local Google & Meta Ads'}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <Link to="/leistungen/social-media-strategie-nrw/" className="hover:text-white transition-colors">
+                  {language === 'de' ? 'Social Media Strategie' : 'Social Media Strategy'}
+                </Link>
+              </li>
+              <li>
+                <Link to="/ueber-uns/" className="hover:text-white transition-colors">
                   {language === 'de' ? 'Über uns (Team Köln)' : 'About Us (Cologne Team)'}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -82,6 +87,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSetting
                   {phone}
                 </a>
               </div>
+              <div className="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                <Link to="/projekte/" className="text-zinc-300 hover:text-white transition-colors underline underline-offset-4">
+                  {language === 'de' ? 'Projekte' : 'Projects'}
+                </Link>
+                <Link to="/tarife/" className="text-zinc-300 hover:text-white transition-colors underline underline-offset-4">
+                  {language === 'de' ? 'Tarife & Kalkulator' : 'Pricing & Calculator'}
+                </Link>
+                <Link to="/kontakt/" className="text-zinc-300 hover:text-white transition-colors underline underline-offset-4">
+                  {language === 'de' ? 'Kontakt' : 'Contact'}
+                </Link>
+              </div>
               <div className="text-zinc-400 text-[11px] pt-1">
                 {language === 'de'
                   ? 'Kostenlose Erstberatung (ca. 20 Min. per Telefon oder WhatsApp)'
@@ -99,20 +115,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSetting
               &copy; {new Date().getFullYear()} Milky BOSS Agency · Yevhen Bondar. {f.rights}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-[11px]">
-              <button
-                type="button"
-                onClick={() => onOpenLegal?.('imprint')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              <Link to="/impressum/" className="hover:text-white transition-colors">
                 {f.imprint}
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenLegal?.('privacy')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              </Link>
+              <Link to="/datenschutz/" className="hover:text-white transition-colors">
                 {f.privacy}
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={() => onOpenCookieSettings?.()}
@@ -120,9 +128,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onOpenCookieSetting
               >
                 {language === 'de' ? 'Cookie-Einstellungen' : 'Cookie Settings'}
               </button>
-              <a href="#" className="hover:text-white transition-colors">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
                 {language === 'de' ? 'Nach oben ↑' : 'Back to top ↑'}
-              </a>
+              </button>
             </div>
           </div>
         </div>

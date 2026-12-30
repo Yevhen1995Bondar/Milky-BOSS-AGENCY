@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { ShoppingBag, Target, BarChart3, Bot, Check, ArrowRight, Megaphone, Share2, Compass, Camera } from 'lucide-react';
 import { ServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { SERVICE_ROUTE_MAP } from '../data/servicePages';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
@@ -54,12 +55,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Interactive Service Switcher & Bento Presentation */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Service Selector Tabs */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-5 space-y-3" role="tablist" aria-label={dict.services_section.heading}>
             {services.map((service: ServiceItem) => {
               const isActive = service.id === activeServiceId;
               return (
                 <button
                   key={service.id}
+                  id={`service-tab-${service.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`service-panel-${service.id}`}
                   type="button"
                   onClick={() => setActiveServiceId(service.id)}
                   className={`w-full text-left p-5 rounded-xl border transition-colors duration-200 flex items-start gap-4 cursor-pointer relative overflow-hidden ${
@@ -102,76 +107,94 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             })}
           </div>
 
-          {/* Right: Detailed Deep-Dive Card */}
+          {/* Right: Detailed Deep-Dive Panels (all 5 mounted in DOM for SEO; inactive hidden via CSS) */}
           <div className="lg:col-span-7 min-w-0">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeService.id + language}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-                className="rounded-2xl border border-white/10 bg-[#11141c] p-6 sm:p-9 shadow-2xl relative min-w-0"
-              >
-                {/* Metric Highlight Header */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f43f5e]/10 border border-[#f43f5e]/30 text-xs font-semibold text-[#f43f5e] mb-6 max-w-full">
-                  <span className="shrink-0" aria-hidden="true">●</span>
-                  <span className="break-words">{activeService.metricsHighlight}</span>
-                </div>
-
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold font-display text-white mb-4 block">
-                    {activeService.title}
-                  </h3>
-                  <p className="text-zinc-300 leading-relaxed text-base block">
-                    {activeService.fullDescription}
-                  </p>
-                </div>
-
-                {/* Deliverables */}
-                <div className="mt-8">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    {dict.services_section.deliverables_label}
-                  </h4>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {activeService.deliverables.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                        <Check className="w-4 h-4 text-[#f43f5e] shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+            {services.map((service: ServiceItem) => {
+              const isActive = service.id === activeService.id;
+              return (
+                <div
+                  key={service.id}
+                  id={`service-panel-${service.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`service-tab-${service.id}`}
+                  hidden={!isActive}
+                  className={
+                    isActive
+                      ? 'rounded-2xl border border-white/10 bg-[#11141c] p-6 sm:p-9 shadow-2xl relative min-w-0'
+                      : 'hidden'
+                  }
+                >
+                  {/* Metric Highlight Header */}
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f43f5e]/10 border border-[#f43f5e]/30 text-xs font-semibold text-[#f43f5e] mb-6 max-w-full">
+                    <span className="shrink-0" aria-hidden="true">●</span>
+                    <span className="break-words">{service.metricsHighlight}</span>
                   </div>
-                </div>
 
-                {/* Tech Stack & Target audience */}
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-5 min-w-0">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs text-zinc-400 font-medium">
-                      {language === 'de' ? 'Leistungsfokus:' : 'Key Focus:'}
-                    </div>
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {activeService.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-zinc-300"
-                        >
-                          {tech}
-                        </span>
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-white mb-4 block">
+                      {service.title}
+                    </h3>
+                    <p className="text-zinc-300 leading-relaxed text-base block">
+                      {service.fullDescription}
+                    </p>
+                  </div>
+
+                  {/* Deliverables */}
+                  <div className="mt-8">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      {dict.services_section.deliverables_label}
+                    </h4>
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {service.deliverables.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                          <Check className="w-4 h-4 text-[#f43f5e] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{item}</span>
+                        </div>
                       ))}
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(activeService.title)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors shrink-0 whitespace-nowrap self-start sm:self-auto cursor-pointer"
-                  >
-                    <span>{dict.services_section.details_cta}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
+                  {/* Tech Stack & Target audience */}
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-5 min-w-0">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs text-zinc-400 font-medium">
+                        {language === 'de' ? 'Leistungsfokus:' : 'Key Focus:'}
+                      </div>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        {service.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 shrink-0 self-start sm:self-auto">
+                      {SERVICE_ROUTE_MAP[service.id] && (
+                        <Link
+                          to={SERVICE_ROUTE_MAP[service.id]}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs uppercase tracking-wider font-semibold text-zinc-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-md transition-colors whitespace-nowrap"
+                        >
+                          <span>{language === 'de' ? 'Mehr Infos' : 'Details'}</span>
+                        </Link>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service.title)}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white bg-[#c81e32] hover:bg-[#b01829] rounded-md transition-colors shrink-0 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>{dict.services_section.details_cta}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              );
+            })}
           </div>
         </div>
       </div>

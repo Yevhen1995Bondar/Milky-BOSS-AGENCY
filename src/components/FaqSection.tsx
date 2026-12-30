@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -29,15 +28,19 @@ export const FaqSection: React.FC = () => {
         <div className="mt-12 space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
+            const buttonId = `faq-button-${idx}`;
+            const panelId = `faq-panel-${idx}`;
             return (
               <div
                 key={idx}
                 className="rounded-xl border border-white/10 bg-[#11141c] overflow-hidden transition-colors"
               >
                 <button
+                  id={buttonId}
                   type="button"
                   onClick={() => toggle(idx)}
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   className="w-full text-left p-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-white/[0.02]"
                 >
                   <span className="text-base font-semibold text-white font-display">
@@ -51,20 +54,20 @@ export const FaqSection: React.FC = () => {
                   />
                 </button>
 
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="px-6 pb-6 text-sm text-zinc-300 leading-relaxed border-t border-white/5 pt-4">
-                        <p>{faq.a}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 text-sm text-zinc-300 leading-relaxed border-t border-white/5 pt-4">
+                      <p>{faq.a}</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -73,3 +76,4 @@ export const FaqSection: React.FC = () => {
     </section>
   );
 };
+

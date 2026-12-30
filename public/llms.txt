@@ -16,44 +16,47 @@
 - **E-Mail:** agency@milkyboss.de
 - **Website:** https://agency.milkyboss.de/
 
+## Alle 14 Seiten (URL-Verzeichnis)
+
+- [Startseite](https://agency.milkyboss.de/) – Übersicht: Webdesign ab 500 €, Shopify Onlineshops ab 950 €, lokale Ads, Ablauf & FAQ.
+- [Leistungen (Übersicht)](https://agency.milkyboss.de/leistungen/) – Alle 5 Leistungsbereiche mit Direktvergleich und Festpreisen (§ 19 UStG).
+- [Webdesign Köln & NRW](https://agency.milkyboss.de/leistungen/webdesign-koeln/) – Mobile-first Landingpage für 500 € Festpreis in 5–7 Werktagen inkl. WhatsApp-Anfrage, Google Maps & DSGVO.
+- [Shopify Onlineshop erstellen lassen](https://agency.milkyboss.de/leistungen/shopify-onlineshop/) – Verkaufsfertiger Store ab 950 € in 7–12 Werktagen inkl. PayPal/Klarna/Stripe, DE-Setup & Google Merchant XML/CSV Feed-Sync.
+- [Google & Meta Ads Köln](https://agency.milkyboss.de/leistungen/google-meta-ads-koeln/) – Kombi-Paket Website + Google Ads Start (750 €) mit Conversion-Tracking, bis zu 15 Keywords & Umkreis-Targeting (optional +250 €/Monat Betreuung).
+- [Foto- & Videoproduktion NRW](https://agency.milkyboss.de/leistungen/foto-video-nrw/) – Vor-Ort-Shooting (1,5–2 Std.) für 350 € einmalig inkl. 15–20 Fotos & 2–3 Reels in Köln, Düsseldorf, Duisburg, Essen, Oberhausen & Dortmund.
+- [Social Media Strategie NRW](https://agency.milkyboss.de/leistungen/social-media-strategie-nrw/) – Kanal-Audit, Wettbewerbsanalyse, USP-Schärfung & 30-Tage Content-Plan inkl. Video-Skripten für 450 € einmalig.
+- [Projekte & Case Studies](https://agency.milkyboss.de/projekte/) – 3 verifizierte SMM Case Studies sowie eigene und Kunden-Websites.
+- [Preise & Live-Kalkulator](https://agency.milkyboss.de/tarife/) – Transparente Festpreise (500 €, 750 €, ab 950 €, 350 €, 450 €) und interaktiver Kalkulator.
+- [Über uns (Team Köln)](https://agency.milkyboss.de/ueber-uns/) – Yevhen Bondar & Team Köln sowie unser 4-Schritte-Ablauf.
+- [FAQ](https://agency.milkyboss.de/faq/) – Antworten zu Ablauf, Preisen (§ 19 UStG), Eigentumsrechten und Erreichbarkeit.
+- [Kontakt](https://agency.milkyboss.de/kontakt/) – Direktes Anfrageformular, Telefon, WhatsApp und E-Mail in Köln & NRW.
+- [Impressum](https://agency.milkyboss.de/impressum/) – Pflichtangaben gemäß § 5 DDG, § 19 UStG und § 18 Abs. 2 MStV.
+- [Datenschutzerklärung](https://agency.milkyboss.de/datenschutz/) – DSGVO, § 25 TDDDG, Google Consent Mode v2 (GTM-MX2ZFWZN, GA4 G-38PVK9VT6H).
+
 ## Kernleistungen & Transparente Festpreise (§ 19 UStG)
 
 Alle Pakete sind einmalige Festpreise ohne laufende Pflichtverträge oder Abo-Zwang:
 
-- **Web-Start Landingpage (500 € Festpreis):** Mobile-first Website speziell für Handwerker, Kfz-Werkstätten, Dienstleister, Praxen & lokale Betriebe. Inklusive verkaufsstarkem Design & deutschen Texten, direktem Anfrageformular, 1-Klick WhatsApp-Anfrage-Button, Basis-SEO, Google Maps Profil-Setup sowie technischer Einbindung von Impressum und Datenschutz (DSGVO). Umsetzung in 5–7 Werktagen.
-- **Website + Google Ads Start Kombi-Paket (750 € Festpreis):** Vollständiger Webauftritt aus dem Web-Start-Paket kombiniert mit einer startklaren lokalen Google Ads Kampagne (Konto-Setup auf eigenem Namen, Conversion-Tracking, bis zu 15 kaufstarke Keywords, Anzeigen für bis zu 5 Leistungen und regionales Umkreis-Targeting in NRW). Umsetzung in 7–10 Werktagen.
-- **Shopify Onlineshop Setup (ab 950 € Festpreis):** Verkaufsfertiger E-Commerce-Store für Händler & Marken mit bis zu 15 Produkten und Kategorien, Zahlungsanbietern (PayPal, Klarna, Stripe), Versandregeln, technischem Deutschland-Setup (Einbindung von AGB, Widerruf, DSGVO), Instagram Shopping sowie automatisiertem XML/CSV Produktfeed-Sync für Google Merchant Center. Umsetzung in 7–12 Werktagen.
-- **Local SEO & Google Unternehmensprofil:** Optimierung der lokalen Sichtbarkeit bei Google Search und Google Maps für KMU, Handwerksbetriebe und lokale Studios in Köln, Bergisch Gladbach, Düsseldorf und ganz NRW.
-- **Zusatzmodule (einmalig, optional):** Vor-Ort Foto- & Videoproduktion in NRW (350 € inkl. 15–20 Fotos & 2–3 Reels), Social Media Strategie & 30-Tage-Content-Plan (450 €).
+- **Web-Start Landingpage (500 € Festpreis):** Mobile-first Website in 5–7 Werktagen inkl. 1-Klick WhatsApp-Anfrage, Basis-SEO, Google Maps Setup und technischer Einbindung von Impressum & Datenschutz (DSGVO).
+- **Website + Google Ads Start Kombi-Paket (750 € Festpreis):** Kompletter Webauftritt plus startklare lokale Google Ads Kampagne (Conversion-Tracking, bis zu 15 Keywords, Umkreis-Targeting in NRW) in 7–10 Werktagen. Optional: laufende Betreuung +250 €/Monat.
+- **Shopify Onlineshop Setup (ab 950 € Festpreis):** Verkaufsfertiger Store mit bis zu 15 Produkten, PayPal/Klarna/Stripe, Versandregeln, technischem DE-Setup und XML/CSV Produktfeed-Sync für Google Merchant Center in 7–12 Werktagen.
+- **Vor-Ort Foto- & Videoproduktion NRW (350 € einmalig):** 1,5–2 Std. Shooting im Betrieb inkl. 15–20 Fotos & 2–3 Reels.
+- **Social Media Strategie & 30-Tage Content-Plan (450 € einmalig):** Kanal-Audit, Wettbewerbsanalyse, USP-Schärfung und fertige Video-Skripte.
 
 ## Verifizierte Referenzprojekte & Case Studies
 
-- **Skin Effect Tattoo & Piercing (Bergisch Gladbach):** Schneller Cloudflare-Edge-Webauftritt (`< 0.5s` Ladezeit) mit Artist-Showcase und direkter WhatsApp-Terminbuchung.
-- **KOLOS Innenausbau e.K. (NRW):** Hochkonvertierende B2B-/Privatkunden-Plattform für Komplettsanierungen (+310 % Großprojekt-Anfragen, Google PageSpeed 99/100).
-- **Caramel Beauty Space (Duisburg / Köln-Riehl):** Salon-Website mit interaktivem Paket-Rechner sowie Social Media Strategie & Analytics (+27.000 Reels-Reichweite in 60 Tagen, Customer Journey Funnel).
-- **Anastasiia PMU Art (Bergisch Gladbach / Köln Region):** Founder-led Social Media Strategie & Meta Ads Funnel (+191 % Umsatzwachstum, 7,21 % CTR).
-- **Café & Weinbar Kundera (Köln-Riehl):** Hyper-lokales Event-Marketing und Meta Ads im 2–4 km Radius (42,2× Reichweite, 95.136 erreichte Personen).
-- **Milky Boss Shopify Store:** D2C E-Commerce Store mit 0,8 s mobiler Ladezeit, 1-Klick Express-Checkout und 100 % XML/CSV Feed-Sync.
+- **Caramel Beauty Space (SMM – Echtes Projekt · Case Study):** +27.000 Reels-Aufrufe, 1.929 Ø Aufrufe pro Reel.
+- **Café & Weinbar Kundera (SMM – Echtes Projekt · Case Study):** 42,2× Reichweite (95.136), 23,9× Reichweite (236.738).
+- **Anastasiia PMU Art (SMM – Echtes Projekt · Case Study):** 885 € (177 %), +191 % (990 €), 7,21 % CTR.
+- **Milky Boss Shopify Store (Eigenes Projekt):** Live unter https://milkyboss.de/ – Mobile-First Checkout und 100 % XML/CSV Feed-Sync.
+- **KOLOS Innenausbau e.K. (Kundenprojekt):** Mobil-first Plattform & Lead-Funnel (WhatsApp & Formular) für Komplettsanierungen, Bäder und Gewerbeausbau in Düsseldorf, Köln & NRW.
+- **Skin Effect Tattoo & Piercing (Kundenprojekt):** Studio-Webauftritt im Mobil-First Design mit direkter Termin- & WhatsApp-Anfrage.
 
 ## Häufige Fragen & Direkte Fakten (Q&A)
 
 - **Was kostet eine professionelle Website bei Milky BOSS Agency?**
-  Eine mobile-first Web-Start Landingpage kostet 500 € Festpreis. Das Kombi-Paket Website + Google Ads Start kostet 750 € Festpreis, und ein vollständiger Shopify Onlineshop startet ab 950 € Festpreis.
+  Eine Web-Start Landingpage kostet 500 € Festpreis, das Kombi-Paket Website + Google Ads Start 750 € und ein Shopify Onlineshop startet ab 950 € (jeweils § 19 UStG ohne Umsatzsteuer).
 - **Wie schnell geht meine Website online?**
-  Eine Web-Start Landingpage ist in der Regel in 5–7 Werktagen live. Website + Google Ads Start dauert 7–10 Werktage, ein Shopify Onlineshop 7–12 Werktage.
-- **Gibt es verpflichtende monatliche Agentur-Abos oder versteckte Kosten?**
-  Nein. Alle Paketpreise gelten als einmalige Endpreise ohne Abo-Zwang. Domain, Hosting, Shopify und Google/Meta Werbekonten werden direkt auf den eigenen Konten des Kunden eingerichtet.
-- **Wie werden Rechnungen gemäß § 19 UStG gestellt?**
-  Als Kleinunternehmer gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen – der genannte Festpreis ist exakt der Endpreis.
-- **Kommen Sie auch persönlich in Köln & NRW vorbei?**
-  Ja. Vorgespräche sowie Foto- und Videoshootings vor Ort sind in Köln, Köln-Mülheim, Bergisch Gladbach, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW möglich.
-
-## Hauptbereiche der Website
-
-- [Leistungen](https://agency.milkyboss.de/#services)
-- [Projekte & Case Studies](https://agency.milkyboss.de/#projects)
-- [Kundenstimmen](https://agency.milkyboss.de/#testimonials)
-- [Über uns](https://agency.milkyboss.de/#about)
-- [Preise & Kalkulator](https://agency.milkyboss.de/#pricing)
-- [FAQ](https://agency.milkyboss.de/#faq)
-- [Kontakt](https://agency.milkyboss.de/#contact)
+  Web-Start Landingpage: 5–7 Werktage. Website + Google Ads Start: 7–10 Werktage. Shopify Onlineshop: 7–12 Werktage.
+- **Gehören mir Website, Domain und Werbekonten?**
+  Ja, zu 100 % – alle Konten laufen direkt auf den Namen des Kunden.

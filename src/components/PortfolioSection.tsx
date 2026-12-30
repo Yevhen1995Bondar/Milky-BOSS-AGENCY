@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useState } from 'react';
-import { motion } from 'motion/react';
 import { ProjectCaseStudy } from '../types';
 import { ArrowUpRight, BookOpen, ExternalLink, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -70,12 +69,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
         {/* Uniform Project Cards Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {filteredProjects.map((project) => (
-            <motion.div
+            <div
               key={project.id}
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35 }}
               className="group h-full rounded-2xl border border-white/10 bg-[#11141c] overflow-hidden flex flex-col hover:border-[#f43f5e]/50 transition-[border-color,box-shadow] duration-300 shadow-xl"
             >
               {/* Thumbnail Image + Glassmorphism Pills + Holographic Hover Overlay */}
@@ -84,7 +79,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel={project.linkRel || 'noopener noreferrer nofollow'}
                     aria-label={`${project.title} – ${language === 'de' ? 'Live-Website öffnen' : 'Open live website'}`}
                     className="block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f43f5e]"
                   >
@@ -133,7 +128,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                       <a
                         href={project.liveUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={project.linkRel || 'noopener noreferrer nofollow'}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Live-Website: ${project.client}`}
                         className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#c81e32] hover:bg-[#e5253e] text-white shadow-lg shadow-[#c81e32]/40 flex items-center gap-1 transition-colors shrink-0"
@@ -192,13 +187,28 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                     <span className="text-zinc-600" aria-hidden="true">·</span>
                     <span className="text-zinc-400 normal-case">{project.location}</span>
                   </div>
+                  {project.ownershipBadge && (
+                    <div className="mt-1.5">
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide border ${
+                          project.category === 'smm'
+                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                            : project.id === 'milkyboss-dog-streetwear'
+                              ? 'bg-rose-500/10 text-rose-300 border-rose-500/25'
+                              : 'bg-white/[0.06] text-zinc-300 border-white/15'
+                        }`}
+                      >
+                        {project.ownershipBadge}
+                      </span>
+                    </div>
+                  )}
 
                   {project.liveUrl ? (
                     <h3 className="text-lg font-bold text-white font-display mt-1.5">
                       <a
                         href={project.liveUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={project.linkRel || 'noopener noreferrer nofollow'}
                         className="group-hover:text-rose-400 hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1.5"
                       >
                         <span>{project.title}</span>
@@ -252,7 +262,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                         <a
                           href={project.liveUrl}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel={project.linkRel || 'noopener noreferrer nofollow'}
                           aria-label={`Live-Website öffnen: ${project.client}`}
                           className="text-xs px-2.5 py-1.5 rounded bg-[#c81e32]/20 hover:bg-[#c81e32] text-white border border-[#c81e32]/40 transition-colors inline-flex items-center gap-1 font-medium"
                         >
@@ -282,7 +292,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onRequestPro
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

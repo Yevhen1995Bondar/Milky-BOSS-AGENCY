@@ -1,0 +1,553 @@
+{
+  "siteOrigin": "https://agency.milkyboss.de",
+  "organizationId": "https://agency.milkyboss.de/#organization",
+  "organization": {
+    "@context": "https://schema.org",
+    "@type": ["ProfessionalService", "LocalBusiness"],
+    "@id": "https://agency.milkyboss.de/#organization",
+    "name": "Milky BOSS Agency",
+    "description": "Webdesign ab 500 €, Shopify Onlineshops ab 950 €, lokale Google & Meta Ads sowie Vor-Ort Foto- & Videoproduktion für Dienstleister, Handwerker und Shops in Köln und NRW.",
+    "founder": {
+      "@type": "Person",
+      "name": "Yevhen Bondar"
+    },
+    "image": "https://agency.milkyboss.de/assets/milkyboss-og.png",
+    "url": "https://agency.milkyboss.de/",
+    "telephone": "+49 157 302 257 86",
+    "email": "agency@milkyboss.de",
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hirtsieferstraße 11",
+      "postalCode": "51067",
+      "addressLocality": "Köln",
+      "addressRegion": "Nordrhein-Westfalen",
+      "addressCountry": "DE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 50.9413,
+      "longitude": 6.9583
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Köln" },
+      { "@type": "City", "name": "Bergisch Gladbach" },
+      { "@type": "City", "name": "Düsseldorf" },
+      { "@type": "City", "name": "Duisburg" },
+      { "@type": "AdministrativeArea", "name": "Nordrhein-Westfalen" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Webdesign, Google Ads & Shopify Festpreis-Pakete (§ 19 UStG)",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Web-Start Landingpage",
+          "description": "Mobile-first Website für Handwerker, Dienstleister & lokale Betriebe inkl. 1-Klick WhatsApp-Button, Google Maps Setup & DSGVO-Einbindung in 5–7 Werktagen.",
+          "price": "500",
+          "priceCurrency": "EUR",
+          "url": "https://agency.milkyboss.de/leistungen/webdesign-koeln/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Website + Google Ads Start",
+          "description": "Komplette Website inklusive startklarer lokaler Google Ads Kampagne, Conversion-Tracking, bis zu 15 Keywords und Umkreis-Targeting in NRW.",
+          "price": "750",
+          "priceCurrency": "EUR",
+          "url": "https://agency.milkyboss.de/leistungen/google-meta-ads-koeln/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Shopify Onlineshop Setup",
+          "description": "Verkaufsstarker Shopify Onlineshop inkl. bis zu 15 Produkten, Zahlungs- & Versand-Integration, DE-Setup und Google Merchant Center XML/CSV Feed-Sync.",
+          "price": "950",
+          "priceCurrency": "EUR",
+          "url": "https://agency.milkyboss.de/leistungen/shopify-onlineshop/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Vor-Ort Foto- & Videoproduktion (NRW)",
+          "description": "1,5–2 Std. Shooting vor Ort in NRW inkl. 15–20 bearbeiteten Fotos und 2–3 Reels.",
+          "price": "350",
+          "priceCurrency": "EUR",
+          "url": "https://agency.milkyboss.de/leistungen/foto-video-nrw/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Social Media Strategie & 30-Tage-Plan",
+          "description": "Kanal-Audit, Wettbewerbsanalyse, USP-Schärfung und 30-Tage-Content-Plan inkl. Video-Skripten.",
+          "price": "450",
+          "priceCurrency": "EUR",
+          "url": "https://agency.milkyboss.de/leistungen/social-media-strategie-nrw/"
+        }
+      ]
+    },
+    "knowsAbout": [
+      "Webdesign für Dienstleister & Handwerker",
+      "Shopify Onlineshops",
+      "Lokale Google Ads Kampagnen",
+      "Instagram & Facebook Ads",
+      "Vor-Ort Foto- & Videoproduktion in NRW",
+      "WhatsApp-Anfragen & Lead-Generierung"
+    ]
+  },
+  "routes": [
+    {
+      "path": "/",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "title": "Milky BOSS Agency | Websites & Onlineshops in Köln & NRW",
+      "description": "Websites ab 500 €, Shopify Onlineshops ab 950 € und lokale Google Ads für Dienstleister, Handwerker & Studios in Köln und NRW. Transparente Festpreise.",
+      "eyebrow": "Webentwicklung & E-Commerce Partner · Köln & NRW",
+      "h1": "Websites & Onlineshops, die echte Kunden bringen.",
+      "summary": "Bezahlbare Komplettlösungen für Dienstleister, Handwerker, Studios und Onlineshops in Köln, Bergisch Gladbach, Düsseldorf und ganz NRW. Alle Preise sind Endpreise gemäß § 19 UStG ohne Umsatzsteuer und ohne Abo-Zwang.",
+      "breadcrumbs": [],
+      "fallbackHtml": "<section><h2>Leistungen &amp; Transparente Festpreise (§ 19 UStG)</h2><ul><li><a href=\"/leistungen/webdesign-koeln/\">Websites &amp; Landingpages in Köln &amp; NRW (ab 500 €)</a> – Mobile-first Umsetzung in 5–7 Werktagen inkl. 1-Klick WhatsApp-Anfrage &amp; Google Maps Setup.</li><li><a href=\"/leistungen/shopify-onlineshop/\">Shopify Onlineshop Setup (ab 950 €)</a> – Verkaufsfertiger Store mit PayPal, Klarna, Stripe &amp; Google Merchant Center XML/CSV Feed-Sync.</li><li><a href=\"/leistungen/google-meta-ads-koeln/\">Lokale Google Ads &amp; Meta Ads (Kombi ab 750 €)</a> – Conversion-Tracking, bis zu 15 Keywords &amp; regionales Umkreis-Targeting.</li><li><a href=\"/leistungen/foto-video-nrw/\">Vor-Ort Foto- &amp; Videoproduktion NRW (350 €)</a> – 1,5–2 Std. Shooting inkl. 15–20 Fotos &amp; 2–3 Reels.</li><li><a href=\"/leistungen/social-media-strategie-nrw/\">Social Media Strategie &amp; 30-Tage-Plan (450 €)</a> – Kanal-Audit, Wettbewerbsanalyse &amp; Video-Skripte.</li></ul></section><section><h2>Klarer Ablauf in 4 Schritten</h2><ol><li>Kostenloses Erstgespräch (15 Min.)</li><li>Entwurf &amp; Umsetzung</li><li>Feedback &amp; Feinschliff</li><li>Live-Schaltung &amp; Übergabe auf Ihren eigenen Konten</li></ol></section><nav aria-label=\"Wichtige Seiten\"><ul><li><a href=\"/projekte/\">Projekte &amp; Case Studies</a></li><li><a href=\"/tarife/\">Tarife &amp; Live-Kalkulator</a></li><li><a href=\"/ueber-uns/\">Über uns</a></li><li><a href=\"/faq/\">FAQ</a></li><li><a href=\"/kontakt/\">Kontakt</a></li><li><a href=\"/impressum/\">Impressum</a></li><li><a href=\"/datenschutz/\">Datenschutz</a></li></ul></nav>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Kommen Sie auch persönlich für Termine oder Shootings vorbei?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja, sehr gerne! Als lokale Agentur aus Köln besuchen wir Sie für Vorgespräche sowie Foto- und Videoshootings direkt vor Ort in Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie lange dauert es, bis meine Website oder mein Shop online ist?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Eine Web-Start Landingpage (500 €) geht innerhalb von 5–7 Werktagen live. Das Kombi-Paket Website + Google Ads Start (750 €) dauert 7–10 Werktage und ein vollständiger Shopify Onlineshop (ab 950 €) ca. 7–12 Werktage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Fallen neben den Paketpreisen versteckte Kosten oder Abos an?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. Alle Paketpreise sind transparente Endpreise gemäß § 19 UStG ohne Mehrwertsteuer und ohne Abo-Zwang. Laufende Drittanbieterkosten wie Domain/Hosting (ca. 5–10 €/Monat), ein Shopify-Abo (ab ca. 27–36 €/Monat) oder Ihr Google-Ads-Werbebudget laufen direkt über Ihre eigenen Konten."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Gehören mir die Website, Domain und Werbekonten nach Fertigstellung?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja, zu 100 %. Wir richten Domain, Hosting, Shopify, Google Business Profile und Google/Meta Ads direkt auf Ihren eigenen Konten ein. Sie behalten jederzeit volle Kontrolle und Zugangsrechte."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie schnell erhalten Sie im Projektalltag Rückmeldung von uns?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sie haben bei uns keinen anonymen Support und kein Callcenter: Sie erreichen uns direkt per WhatsApp, Telefon oder E-Mail – werktags meist mit einer Rückmeldung innerhalb von 1–2 Stunden."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Leistungen: Webdesign, Shopify & Ads | Milky BOSS Köln",
+      "description": "Alle Leistungen aus einer Hand: Websites ab 500 €, Shopify Onlineshops ab 950 €, Google & Meta Ads, Foto/Video vor Ort in NRW & Social Media Strategie.",
+      "eyebrow": "Leistungsübersicht · Köln & NRW",
+      "h1": "Leistungen für Ihren digitalen Vertrieb in Köln & NRW",
+      "summary": "Fünf klar geschnittene Leistungspakete zu transparenten Festpreisen gemäß § 19 UStG – kombinierbar, ohne Agentur-Abos und direkt auf Ihren eigenen Konten umgesetzt.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" }
+      ],
+      "fallbackHtml": "<section><h2>Unsere 5 Leistungsbereiche</h2><ul><li><a href=\"/leistungen/webdesign-koeln/\">01. Websites &amp; Landingpages (ab 500 €)</a> – Mobile-first Design, deutsche Texte, WhatsApp-Button, Google Maps &amp; DSGVO in 5–7 Werktagen.</li><li><a href=\"/leistungen/shopify-onlineshop/\">02. Shopify Onlineshops (ab 950 €)</a> – Bis zu 15 Produkte, PayPal/Klarna/Stripe, DE-Setup &amp; XML/CSV Feed-Sync in 7–12 Werktagen.</li><li><a href=\"/leistungen/foto-video-nrw/\">03. Vor-Ort Foto- &amp; Videoproduktion (350 €)</a> – 1,5–2 Std. Shooting in NRW inkl. 15–20 Fotos &amp; 2–3 Reels.</li><li><a href=\"/leistungen/google-meta-ads-koeln/\">04. Lokale Google Ads &amp; Meta Ads (Kombi 750 €)</a> – Conversion-Tracking, bis zu 15 Keywords, Umkreis-Targeting &amp; optional +250 €/Monat Betreuung.</li><li><a href=\"/leistungen/social-media-strategie-nrw/\">05. Social Media Strategie &amp; 30-Tage-Plan (450 €)</a> – Kanal-Audit, Wettbewerbsanalyse, USP &amp; Content-Plan inkl. Video-Skripten.</li></ul><p><a href=\"/tarife/\">Zu den Tarifen &amp; Live-Kalkulator</a> · <a href=\"/kontakt/\">Erstgespräch anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Webdesign, Shopify, Performance Ads & Content-Produktion",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": "Nordrhein-Westfalen",
+          "url": "https://agency.milkyboss.de/leistungen/"
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/webdesign-koeln/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Webdesign Köln ab 500 € | Websites & Landingpages in NRW",
+      "description": "Mobile-first Websites & Landingpages für Handwerker, Kfz-Betriebe & Studios in Köln und NRW ab 500 € Festpreis. In 5–7 Werktagen live inkl. WhatsApp.",
+      "eyebrow": "01 · Webdesign Köln & NRW",
+      "h1": "Websites & Landingpages für lokale Betriebe in Köln & NRW",
+      "summary": "Schnelle, mobil-optimierte Websites speziell für Handwerker, Kfz-Werkstätten, Dienstleister, Praxen und Studios – zum einmaligen Festpreis ab 500 € (§ 19 UStG) in 5–7 Werktagen live.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" },
+        { "name": "Webdesign Köln", "path": "/leistungen/webdesign-koeln/" }
+      ],
+      "fallbackHtml": "<section><h2>Was im Web-Start Paket (500 €) enthalten ist</h2><ul><li>Individuelles Mobile-first Design inkl. verständlicher deutscher Texte</li><li>1-Klick WhatsApp-Anfrage-Button &amp; direktes Kontaktformular</li><li>Basis-SEO, Google Analytics &amp; Search Console Einrichtung</li><li>Google Unternehmensprofil (Maps) Setup für Köln &amp; NRW</li><li>Technische Einbindung von Impressum &amp; Datenschutzerklärung (DSGVO)</li><li>Live-Schaltung in 5–7 Werktagen, 100 % Eigentum an Domain &amp; Konten</li></ul><p><a href=\"/tarife/\">Pakete vergleichen &amp; kalkulieren</a> · <a href=\"/kontakt/\">Unverbindlich anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Webdesign & Landingpages",
+          "name": "Websites & Landingpages für lokale Betriebe in Köln & NRW",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": ["Köln", "Bergisch Gladbach", "Düsseldorf", "Duisburg", "Nordrhein-Westfalen"],
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/leistungen/webdesign-koeln/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/shopify-onlineshop/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Shopify Onlineshop erstellen lassen | Milky BOSS Köln",
+      "description": "Shopify Onlineshop Setup ab 950 € Festpreis in Köln & DE: PayPal, Klarna, Stripe, Google Merchant Center XML/CSV Feed-Sync & DE-Setup in 7–12 Tagen.",
+      "eyebrow": "02 · Shopify E-Commerce",
+      "h1": "Shopify Onlineshop erstellen lassen (Köln & DE)",
+      "summary": "Verkaufsfertiger Shopify Onlineshop ab 950 € Festpreis (§ 19 UStG) in 7–12 Werktagen – inklusive Zahlungsanbietern, Versandregeln, deutschem Technik-Setup und Google Merchant Center Feed-Sync.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" },
+        { "name": "Shopify Onlineshop", "path": "/leistungen/shopify-onlineshop/" }
+      ],
+      "fallbackHtml": "<section><h2>Leistungsumfang Shopify Setup (ab 950 €)</h2><ul><li>Individuelles Shopify-Design &amp; mobile Checkout-Optimierung</li><li>Einrichtung von bis zu 15 Produkten und Kategorien</li><li>Zahlungs- &amp; Versand-Integration (PayPal, Klarna, Stripe)</li><li>Automatisierter Google Merchant Center XML/CSV Feed-Sync &amp; Instagram Shopping</li><li>Technisches Deutschland-Setup (AGB, Widerruf, DSGVO)</li><li>Referenz: <a href=\"https://milkyboss.de/\" rel=\"noopener noreferrer\">Milky Boss Brand Store</a> · <a href=\"/projekte/\">Alle Projekte ansehen</a></li></ul><p><a href=\"/tarife/\">Preise &amp; Kalkulator öffnen</a> · <a href=\"/kontakt/\">Shop-Projekt anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Shopify Onlineshop Entwicklung",
+          "name": "Shopify Onlineshop erstellen lassen (Köln & DE)",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": ["Köln", "Nordrhein-Westfalen", "Deutschland"],
+          "offers": {
+            "@type": "Offer",
+            "price": "950",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/leistungen/shopify-onlineshop/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/google-meta-ads-koeln/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Google & Meta Ads Köln & NRW | Lokale Kampagnen ab 750 €",
+      "description": "Lokale Google Ads & Meta Ads für Betriebe in Köln & NRW: Website + Google Ads Kombi ab 750 €, Conversion-Tracking, 15 Keywords & Umkreis-Targeting.",
+      "eyebrow": "03 · Performance Ads",
+      "h1": "Lokale Google Ads & Meta Ads für Betriebe in Köln & NRW",
+      "summary": "Gezielte lokale Kundengewinnung über Google Search, Instagram & Facebook. Als Kombi-Paket Website + Google Ads Start für 750 € Festpreis (§ 19 UStG) – optional laufende Betreuung ab 250 €/Monat.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" },
+        { "name": "Google & Meta Ads", "path": "/leistungen/google-meta-ads-koeln/" }
+      ],
+      "fallbackHtml": "<section><h2>Was im Kombi-Paket (750 €) enthalten ist</h2><ul><li>Komplette Web-Start Landingpage inklusive</li><li>Google Ads Konto-Setup direkt auf Ihrem eigenen Namen</li><li>Conversion-Tracking (Formular- &amp; WhatsApp-Anfragen)</li><li>Bis zu 15 kaufstarke Keywords &amp; Anzeigen für bis zu 5 Leistungen</li><li>Regionales Umkreis-Targeting in Köln, Düsseldorf &amp; NRW</li><li>Optionales laufendes Kampagnen-Management (+250 €/Monat, monatlich kündbar)</li></ul><p><a href=\"/tarife/\">Budget &amp; Optionen berechnen</a> · <a href=\"/kontakt/\">Ads-Gespräch buchen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Google Ads & Meta Ads",
+          "name": "Lokale Google Ads & Meta Ads für Betriebe in Köln & NRW",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": ["Köln", "Bergisch Gladbach", "Düsseldorf", "Duisburg", "Nordrhein-Westfalen"],
+          "offers": {
+            "@type": "Offer",
+            "price": "750",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/leistungen/google-meta-ads-koeln/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/foto-video-nrw/",
+      "priority": "0.85",
+      "changefreq": "monthly",
+      "title": "Foto & Videoproduktion NRW | Vor-Ort Shooting für 350 €",
+      "description": "Authentische Vor-Ort Foto- & Videoproduktion in Köln, Düsseldorf, Duisburg, Essen & Dortmund: 1,5–2 Std., 15–20 Fotos & 2–3 Reels für 350 € einmalig.",
+      "eyebrow": "04 · Vor-Ort Content NRW",
+      "h1": "Vor-Ort Foto- & Videoproduktion in NRW",
+      "summary": "Echte Fotos Ihres Betriebs, Ihres Teams und Ihrer Arbeit statt anonymer Stockbilder. Für einmalig 350 € (§ 19 UStG) kommen wir 1,5–2 Stunden direkt zu Ihnen nach Köln, Düsseldorf, Duisburg, Essen, Oberhausen oder Dortmund.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" },
+        { "name": "Foto & Video NRW", "path": "/leistungen/foto-video-nrw/" }
+      ],
+      "fallbackHtml": "<section><h2>Paketdetails Vor-Ort Shooting (350 € einmalig)</h2><ul><li>1,5–2 Stunden Shooting direkt in Ihrem Betrieb oder Studio</li><li>15–20 professionell bearbeitete Fotos für Website &amp; Google Maps</li><li>2–3 geschnittene Kurzvideos / Reels für Instagram, TikTok &amp; Meta Ads</li><li>Einsatzgebiet inkl. Anfahrt: Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund &amp; NRW</li></ul><p><a href=\"/tarife/\">Mit Website oder Ads kombinieren</a> · <a href=\"/kontakt/\">Shooting-Termin anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Foto- & Videoproduktion vor Ort",
+          "name": "Vor-Ort Foto- & Videoproduktion in NRW",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": ["Köln", "Düsseldorf", "Duisburg", "Essen", "Oberhausen", "Dortmund"],
+          "offers": {
+            "@type": "Offer",
+            "price": "350",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/leistungen/foto-video-nrw/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/leistungen/social-media-strategie-nrw/",
+      "priority": "0.85",
+      "changefreq": "monthly",
+      "title": "Social Media Strategie & 30-Tage-Plan | 450 € in NRW",
+      "description": "Social Media Strategie für lokale Marken in NRW: Kanal-Audit, Wettbewerbsanalyse, USP-Schärfung & 30-Tage-Content-Plan inkl. Skripten für 450 €.",
+      "eyebrow": "05 · Social Media Strategie",
+      "h1": "Social Media Strategie & 30-Tage Content-Plan",
+      "summary": "Schluss mit planlosem Posten: Für einmalig 450 € (§ 19 UStG) erhalten Sie eine datenbasierte Tiefenprüfung Ihrer Kanäle, Wettbewerbsanalyse, klare USP-Positionierung und einen umsetzbaren 30-Tage-Content-Plan inkl. Video-Skripten.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Leistungen", "path": "/leistungen/" },
+        { "name": "Social Media Strategie", "path": "/leistungen/social-media-strategie-nrw/" }
+      ],
+      "fallbackHtml": "<section><h2>Das Ergebnis Ihrer 450 € Strategie</h2><ul><li>Kanal-Audit für Instagram &amp; TikTok inkl. Potenzialanalyse</li><li>Lokale Wettbewerbsanalyse &amp; Schärfung Ihres Angebots (USP)</li><li>Maßgeschneiderter 30-Tage-Content-Plan mit Video-Skripten &amp; Hooks</li><li>3 verifizierte Case Studies ansehen: <a href=\"/projekte/\">Caramel Beauty Space, Café Kundera &amp; Anastasiia PMU Art</a></li></ul><p><a href=\"/tarife/\">Preise &amp; Kalkulator öffnen</a> · <a href=\"/kontakt/\">Strategie-Audit anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Social Media Strategie & Audit",
+          "name": "Social Media Strategie & 30-Tage Content-Plan",
+          "provider": { "@id": "https://agency.milkyboss.de/#organization" },
+          "areaServed": ["Köln", "Duisburg", "Düsseldorf", "Nordrhein-Westfalen"],
+          "offers": {
+            "@type": "Offer",
+            "price": "450",
+            "priceCurrency": "EUR",
+            "url": "https://agency.milkyboss.de/leistungen/social-media-strategie-nrw/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/projekte/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Projekte & Case Studies | Milky BOSS Agency Köln & NRW",
+      "description": "Referenzen & 3 verifizierte SMM Case Studies aus Köln, Duisburg & NRW: Websites, Shopify Stores & lokale Kampagnen mit echten, dokumentierten Zahlen.",
+      "eyebrow": "Referenzen & Case Studies",
+      "h1": "Praxisbeispiele & verifizierte Case Studies",
+      "summary": "Transparente Übersicht unserer Eigenprojekte, Kundenwebsites und 3 real dokumentierten SMM Case Studies aus Köln, Duisburg, Bergisch Gladbach und NRW.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Projekte", "path": "/projekte/" }
+      ],
+      "fallbackHtml": "<section><h2>3 Verifizierte SMM Case Studies</h2><ul><li>Caramel Beauty Space (Duisburg) – +27.000 Reels-Aufrufe in 60 Tagen, Ø 1.929 Aufrufe pro Reel.</li><li>Café &amp; Weinbar Kundera (Köln-Riehl) – 42,2× Reichweite (95.136), 23,9× Gesamt-Aufrufe (236.738).</li><li>Anastasiia PMU Art (NRW / Region Köln) – 885 € (177 %) Mietziel, +191 % Umsatzwachstum (990 €), 7,21 % CTR.</li></ul><h2>Website- &amp; Shop-Projekte</h2><ul><li>Milky Boss Brand (Eigenes Projekt) – <a href=\"https://milkyboss.de/\" rel=\"noopener noreferrer\">milkyboss.de</a> · 100 % XML/CSV Feed-Sync, Mobile-First.</li><li>KOLOS Innenausbau e.K. (Kundenprojekt) – Mobil-First, Direkt-Anfrage per WhatsApp &amp; Formular.</li><li>Skin Effect Tattoo &amp; Piercing (Kundenprojekt) – Mobil-First Studio-Design, Termin &amp; WhatsApp.</li><li>CARAME’L beauty space (Kundenprojekt) – Bis 15 % Kombi-Rabatt Rechner, Online-Buchung.</li></ul></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Projekte & Case Studies – Milky BOSS Agency",
+          "url": "https://agency.milkyboss.de/projekte/",
+          "isPartOf": { "@id": "https://agency.milkyboss.de/#organization" }
+        }
+      ]
+    },
+    {
+      "path": "/tarife/",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Tarife, Festpreise & Live-Kalkulator | Milky BOSS Köln",
+      "description": "Transparente Festpreise gem. § 19 UStG ohne Abo-Zwang: Landingpage 500 €, Website + Google Ads 750 €, Shopify ab 950 € & Live-Projekt-Kalkulator.",
+      "eyebrow": "Preise & Kalkulator",
+      "h1": "Transparente Festpreise & Live-Projekt-Kalkulator",
+      "summary": "Alle Preise sind Endpreise gemäß § 19 UStG (keine Umsatzsteuer, kein Abo-Zwang). Stellen Sie Ihr Wunschprojekt interaktiv zusammen und fragen Sie direkt per Formular oder WhatsApp an.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Tarife", "path": "/tarife/" }
+      ],
+      "fallbackHtml": "<section><h2>Paketpreise im Überblick (§ 19 UStG)</h2><ul><li>Web-Start Landingpage: 500 € einmalig (5–7 Werktage)</li><li>Website + Google Ads Start: 750 € einmalig (7–10 Werktage)</li><li>Shopify Onlineshop: ab 950 € einmalig (7–12 Werktage)</li><li>Vor-Ort Foto- &amp; Videoproduktion (NRW): 350 € einmalig</li><li>Social Media Strategie &amp; 30-Tage-Plan: 450 € einmalig</li></ul><p><a href=\"/kontakt/\">Direkt unverbindlich anfragen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Tarife & Live-Kalkulator – Milky BOSS Agency",
+          "url": "https://agency.milkyboss.de/tarife/",
+          "mainEntity": { "@id": "https://agency.milkyboss.de/#organization" }
+        }
+      ]
+    },
+    {
+      "path": "/ueber-uns/",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "title": "Über uns: Yevhen Bondar & Team | Milky BOSS Agency Köln",
+      "description": "Persönliche Webdesign-Agentur aus Köln-Mülheim: Yevhen Bondar & Team setzen auf direkten WhatsApp-Kontakt, klaren 4-Schritte-Ablauf & 100 % Eigentum.",
+      "eyebrow": "Über uns · Köln & NRW",
+      "h1": "Yevhen Bondar & das Team hinter Milky BOSS Agency",
+      "summary": "Persönliche, transparente Webentwicklung & Performance-Marketing aus Köln – ohne anonymes Callcenter, mit klarem 4-Schritte-Ablauf und 100 % Eigentum auf Ihren eigenen Konten.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Über uns", "path": "/ueber-uns/" }
+      ],
+      "fallbackHtml": "<section><h2>Direkter Kontakt in Köln</h2><p>Inhaber: Yevhen Bondar, Hirtsieferstraße 11, 51067 Köln. Wir arbeiten direkt mit Dienstleistern, Handwerkern, Studios und E-Commerce-Marken in ganz NRW zusammen.</p><h2>Klarer Ablauf in 4 Schritten</h2><ol><li>Kostenloses Erstgespräch (15 Min.)</li><li>Entwurf &amp; Umsetzung</li><li>Feedback &amp; Feinschliff</li><li>Live-Schaltung &amp; Übergabe</li></ol><p><a href=\"/projekte/\">Projekte ansehen</a> · <a href=\"/kontakt/\">Kontakt aufnehmen</a></p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "name": "Über uns – Milky BOSS Agency Köln",
+          "url": "https://agency.milkyboss.de/ueber-uns/",
+          "mainEntity": { "@id": "https://agency.milkyboss.de/#organization" }
+        }
+      ]
+    },
+    {
+      "path": "/faq/",
+      "priority": "0.8",
+      "changefreq": "monthly",
+      "title": "Häufige Fragen (FAQ) | Milky BOSS Agency Köln & NRW",
+      "description": "Antworten zu Preisen (§ 19 UStG), Laufzeiten (5–12 Werktage), Vor-Ort-Terminen in NRW, Konten-Eigentum & direkter Erreichbarkeit per WhatsApp.",
+      "eyebrow": "Häufige Fragen",
+      "h1": "Antworten zu Preisen, Ablauf & Zusammenarbeit",
+      "summary": "Alle wichtigen Fragen rund um Festpreise gemäß § 19 UStG, Projektlaufzeiten, Eigentum an Domain & Werbekonten sowie Vor-Ort-Termine in Köln und ganz NRW.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "FAQ", "path": "/faq/" }
+      ],
+      "fallbackHtml": "<section><h2>FAQ – Häufige Fragen</h2><dl><dt>Kommen Sie auch persönlich für Termine oder Shootings vorbei?</dt><dd>Ja, als lokale Agentur aus Köln besuchen wir Sie direkt vor Ort in Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW.</dd><dt>Wie lange dauert es, bis meine Website oder mein Shop online ist?</dt><dd>Web-Start Landingpage (500 €): 5–7 Werktage. Website + Google Ads Start (750 €): 7–10 Werktage. Shopify Onlineshop (ab 950 €): 7–12 Werktage.</dd><dt>Fallen neben den Paketpreisen versteckte Kosten oder Abos an?</dt><dd>Nein. Alle Paketpreise sind transparente Endpreise gemäß § 19 UStG ohne Mehrwertsteuer und ohne Abo-Zwang.</dd><dt>Gehören mir die Website, Domain und Werbekonten nach Fertigstellung?</dt><dd>Ja, zu 100 %. Alles wird direkt auf Ihren eigenen Konten eingerichtet.</dd><dt>Wie schnell erhalten Sie im Projektalltag Rückmeldung von uns?</dt><dd>Direkt per WhatsApp, Telefon oder E-Mail – werktags meist innerhalb von 1–2 Stunden.</dd></dl></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Kommen Sie auch persönlich für Termine oder Shootings vorbei?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja, sehr gerne! Als lokale Agentur aus Köln besuchen wir Sie für Vorgespräche sowie Foto- und Videoshootings direkt vor Ort in Köln, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund und ganz NRW."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie lange dauert es, bis meine Website oder mein Shop online ist?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Eine Web-Start Landingpage (500 €) geht innerhalb von 5–7 Werktagen live. Das Kombi-Paket Website + Google Ads Start (750 €) dauert 7–10 Werktage und ein vollständiger Shopify Onlineshop (ab 950 €) ca. 7–12 Werktage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Fallen neben den Paketpreisen versteckte Kosten oder Abos an?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. Alle Paketpreise sind transparente Endpreise gemäß § 19 UStG ohne Mehrwertsteuer und ohne Abo-Zwang. Laufende Drittanbieterkosten wie Domain/Hosting (ca. 5–10 €/Monat), ein Shopify-Abo (ab ca. 27–36 €/Monat) oder Ihr Google-Ads-Werbebudget laufen direkt über Ihre eigenen Konten."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Gehören mir die Website, Domain und Werbekonten nach Fertigstellung?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja, zu 100 %. Wir richten Domain, Hosting, Shopify, Google Business Profile und Google/Meta Ads direkt auf Ihren eigenen Konten ein. Sie behalten jederzeit volle Kontrolle und Zugangsrechte."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie schnell erhalten Sie im Projektalltag Rückmeldung von uns?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sie haben bei uns keinen anonymen Support und kein Callcenter: Sie erreichen uns direkt per WhatsApp, Telefon oder E-Mail – werktags meist mit einer Rückmeldung innerhalb von 1–2 Stunden."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/kontakt/",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "title": "Kontakt & Erstgespräch anfragen | Milky BOSS Agency Köln",
+      "description": "Kostenloses Erstgespräch (15 Min.) für Website, Shopify Shop oder Google Ads in Köln & NRW: Direktkontakt per Formular, Telefon, E-Mail & WhatsApp.",
+      "eyebrow": "Kontakt & Erstgespräch",
+      "h1": "Projekt unverbindlich anfragen",
+      "summary": "Schildern Sie uns kurz Ihr Vorhaben – wir melden uns werktags meist innerhalb von 1–2 Stunden per Telefon, E-Mail oder WhatsApp für ein kostenloses 15-Minuten-Erstgespräch.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Kontakt", "path": "/kontakt/" }
+      ],
+      "fallbackHtml": "<section><h2>Direkter Kontakt – Milky BOSS Agency Köln</h2><address>Inhaber: Yevhen Bondar<br/>Hirtsieferstraße 11, 51067 Köln, Deutschland<br/>Telefon &amp; WhatsApp: <a href=\"tel:+4915730225786\">+49 157 302 257 86</a><br/>E-Mail: <a href=\"mailto:agency@milkyboss.de\">agency@milkyboss.de</a></address><p>Servicegebiet: Köln, Bergisch Gladbach, Düsseldorf, Duisburg, Essen, Oberhausen, Dortmund &amp; NRW.</p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Kontakt – Milky BOSS Agency Köln",
+          "url": "https://agency.milkyboss.de/kontakt/",
+          "mainEntity": { "@id": "https://agency.milkyboss.de/#organization" }
+        }
+      ]
+    },
+    {
+      "path": "/impressum/",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "title": "Impressum & Pflichtangaben (§ 5 DDG) | Milky BOSS Köln",
+      "description": "Impressum der Milky BOSS Agency, Inhaber Yevhen Bondar, Hirtsieferstraße 11, 51067 Köln. Angaben gemäß § 5 DDG, § 19 UStG und § 18 Abs. 2 MStV.",
+      "eyebrow": "Rechtliche Hinweise",
+      "h1": "Impressum (Angaben gemäß § 5 DDG)",
+      "summary": "Gesetzliche Pflichtangaben und Kontaktdaten der Milky BOSS Agency, Inhaber Yevhen Bondar, 51067 Köln.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Impressum", "path": "/impressum/" }
+      ],
+      "fallbackHtml": "<section><h2>Angaben gemäß § 5 DDG</h2><p>Milky BOSS Agency<br/>Inhaber: Yevhen Bondar<br/>Hirtsieferstraße 11<br/>51067 Köln, Deutschland</p><h2>Kontakt</h2><p>Telefon / WhatsApp: +49 157 302 257 86<br/>E-Mail: agency@milkyboss.de</p><h2>Umsatzsteuer-Hinweis (§ 19 UStG)</h2><p>Kleinunternehmer gemäß § 19 UStG (es wird keine Umsatzsteuer berechnet oder ausgewiesen).</p><h2>Verantwortlich nach § 18 Abs. 2 MStV</h2><p>Yevhen Bondar, Hirtsieferstraße 11, 51067 Köln.</p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Impressum – Milky BOSS Agency",
+          "url": "https://agency.milkyboss.de/impressum/"
+        }
+      ]
+    },
+    {
+      "path": "/datenschutz/",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "title": "Datenschutzerklärung (DSGVO) | Milky BOSS Agency Köln",
+      "description": "Informationen zum Datenschutz gemäß DSGVO & § 25 TDDDG: Hosting, Kontaktformular, WhatsApp, Google Consent Mode v2 (GTM-MX2ZFWZN) & Widerrufsrecht.",
+      "eyebrow": "Datenschutz & Privatsphäre",
+      "h1": "Datenschutzerklärung (DSGVO)",
+      "summary": "Informationen zur Verarbeitung personenbezogener Daten, lokalem Speicher, Google Consent Mode v2 (GTM-MX2ZFWZN / GA4 G-38PVK9VT6H) und Ihren Rechten gemäß DSGVO und § 25 TDDDG.",
+      "breadcrumbs": [
+        { "name": "Startseite", "path": "/" },
+        { "name": "Datenschutz", "path": "/datenschutz/" }
+      ],
+      "fallbackHtml": "<section><h2>1. Verantwortlicher</h2><p>Yevhen Bondar (Milky BOSS Agency), Hirtsieferstraße 11, 51067 Köln, E-Mail: agency@milkyboss.de, Telefon: +49 157 302 257 86.</p><h2>2. Google Tag Manager &amp; Google Analytics 4</h2><p>Google Tag Manager (GTM-MX2ZFWZN) und Google Analytics 4 (G-38PVK9VT6H) werden erst nach ausdrücklicher Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO i. V. m. § 25 Abs. 1 TDDDG aktiviert (Google Consent Mode v2, Default denied).</p><h2>3. Ihre Rechte</h2><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch sowie Beschwerderecht bei der LDI NRW.</p></section>",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Datenschutzerklärung – Milky BOSS Agency",
+          "url": "https://agency.milkyboss.de/datenschutz/"
+        }
+      ]
+    }
+  ]
+}

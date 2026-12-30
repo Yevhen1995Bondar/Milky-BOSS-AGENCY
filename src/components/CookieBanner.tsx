@@ -78,7 +78,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ isOpen, onClose }) =
   }
 
   return (
-    <aside
+    <div
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
@@ -150,7 +150,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ isOpen, onClose }) =
           {isDe ? 'Alle akzeptieren' : 'Accept all'}
         </button>
       </div>
-    </aside>
+    </div>
   );
 };
 
